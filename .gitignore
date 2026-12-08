@@ -1,0 +1,12 @@
+node_modules/
+.next/
+out/
+coverage/
+playwright-report/
+test-results/
+.env*.local
+.env
+CLAUDE.local.md
+.claude/settings.local.json
+*.tsbuildinfo
+.vercel
