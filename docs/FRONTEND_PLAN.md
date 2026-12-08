@@ -2,7 +2,7 @@
 
 Repo: https://github.com/sbukhari23/educonnect-frontend (empty at plan time)
 Team: Syed Muneeb Ur Rehman Bukhari (frontend), Hassan Shahid (backend, separate Express repo)
-Source of truth for behaviour: SRS v1.0 and SDS v1.0 (team copies, kept outside the repo; requirement ids are quoted in `docs/design/`). Source of truth for looks: Figma Product file `lPovce8G2CjXawkPX7pVic` and the PNG exports.
+Source of truth for behaviour: SRS v1.0 and SDS v1.0 (Markdown reference copies in `docs/specs/`; the Word files are the official versions). Source of truth for looks: Figma Product file `lPovce8G2CjXawkPX7pVic` and the PNG exports.
 
 ## How to use this file
 
@@ -358,7 +358,7 @@ Done when: every route in the table renders a placeholder with the right shell, 
 ## 7. Phase 5: Features
 
 ### 7.1 Recipe for every feature task (follow exactly)
-1. `grep` the screen rows in `docs/design/SCREENS.md` and the matching `UI_Specification.md` section; view the Mobile and Desktop PNGs; grep the cited FR ids in the SRS only if behaviour is unclear (ask the team rather than opening the .docx).
+1. `grep` the screen rows in `docs/design/SCREENS.md` and the matching `UI_Specification.md` section; view the Mobile and Desktop PNGs; grep the cited FR ids in `docs/specs/SRS.md` only if behaviour is unclear, and read only the matching lines.
 2. List the states to build (5 standard + extras) at the top of the PR description.
 3. Add or confirm endpoints in CONTRACT.md and MSW handlers.
 4. Build in `features/<area>/`: `components/`, `hooks/`, `api.ts`, `schemas.ts`; route file in `app/` stays thin.

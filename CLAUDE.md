@@ -7,7 +7,8 @@ Next.js (App Router) + TypeScript (strict) + Tailwind v3 web client for EduConne
 2. `docs/TRACKER.md`: find the first `[~]` task, else the first `[ ]` task. Note the plan file it cites.
 3. That ONE plan file in `docs/plan/`. Read only the section for the task (use grep or line ranges).
 4. For a screen task: `grep "S-xx" docs/design/SCREENS.md` and the matching `docs/design/UI_Specification.md` section, then view the screen PNG(s) in `docs/design/screens/`.
-5. `docs/DECISIONS.md` only if the task touches an open question (`Q-`) or an earlier decision (grep first).
+5. Behaviour unclear: `grep -n "FR-0xx" docs/specs/SRS.md` (or SDS.md for design/data), then read only those lines. Never load a whole spec.
+6. `docs/DECISIONS.md` only if the task touches an open question (`Q-`) or an earlier decision (grep first).
 Then say in one line which task you are starting, and start.
 
 ## Token rules

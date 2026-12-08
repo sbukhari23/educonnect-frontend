@@ -1,7 +1,7 @@
 ## 7. Phase 5: Features
 
 ### 7.1 Recipe for every feature task (follow exactly)
-1. `grep` the screen rows in `docs/design/SCREENS.md` and the matching `UI_Specification.md` section; view the Mobile and Desktop PNGs; grep the cited FR ids in the SRS only if behaviour is unclear (ask the team rather than opening the .docx).
+1. `grep` the screen rows in `docs/design/SCREENS.md` and the matching `UI_Specification.md` section; view the Mobile and Desktop PNGs; grep the cited FR ids in `docs/specs/SRS.md` only if behaviour is unclear, and read only the matching lines.
 2. List the states to build (5 standard + extras) at the top of the PR description.
 3. Add or confirm endpoints in CONTRACT.md and MSW handlers.
 4. Build in `features/<area>/`: `components/`, `hooks/`, `api.ts`, `schemas.ts`; route file in `app/` stays thin.
