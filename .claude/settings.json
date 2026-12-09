@@ -1,13 +1,13 @@
 {
   "permissions": {
     "deny": [
-      "Read(./node_modules/**)",
-      "Read(./.next/**)",
-      "Read(./coverage/**)",
-      "Read(./playwright-report/**)",
-      "Read(./pnpm-lock.yaml)",
-      "Read(./.env)",
-      "Read(./.env.*)"
+      "Read(./node_modules/**)", "Read(./.next/**)", "Read(./coverage/**)",
+      "Read(./playwright-report/**)", "Read(./test-results/**)", "Read(./pnpm-lock.yaml)",
+      "Read(./.env)", "Read(./.env.*)",
+      "Read(../educonnect-backend/node_modules/**)", "Read(../educonnect-backend/dist/**)",
+      "Read(../educonnect-backend/.env)", "Read(../educonnect-backend/.env.*)",
+      "Edit(../educonnect-backend/**)", "Write(../educonnect-backend/**)"
     ]
-  }
+  },
+  "includeCoAuthoredBy": false
 }
