@@ -9,3 +9,4 @@ Old plan files to delete (P0.11): docs/plan/03-scaffold.md 04-ui-kit.md 05-shell
 2026-12-09 · P0.11 settings + old plan files removed (chore/p0-11); P1.1 Next 16.5.1 app scaffolded, typecheck/lint/build pass; backend cloned, CONTEXT updated · next P1.2 Tailwind v3 + tokens · human: commit + push both branches; run pnpm approve-builds if pnpm warns
 2026-12-09 · P1.2 Tailwind 3.4 + tokens.css + Inter/JetBrains Mono via next/font; build passes · next P1.3 · human: none
 2026-12-09 · P1.3 ESLint (a11y, import sort), Prettier+Tailwind, noUncheckedIndexedAccess, Vitest token-rules test, scripts incl. check · next P1.4 · human: none
+2026-12-09 · P1.4 Vitest 5 + jsdom + Testing Library + user-event + vitest-axe, smoke test passes · next P1.5 · human: none
