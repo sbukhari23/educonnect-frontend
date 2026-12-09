@@ -8,7 +8,7 @@
 - [x] P1.2 Tailwind v3 + tokens.css + fonts
 - [x] P1.3 Lint, format, strict TS, aliases, scripts, no-arbitrary-values check
 - [x] P1.4 Vitest + Testing Library + vitest-axe
-- [ ] P1.5 Playwright + axe (mock and live projects)
+- [x] P1.5 Playwright + axe (mock and live projects)
 - [ ] P1.6 Env validation + /api rewrite to BACKEND_ORIGIN + security headers
 - [ ] P1.7 GitHub Actions CI
 - [ ] P1.8 Vercel project (human step) → docs/DEPLOY.md
