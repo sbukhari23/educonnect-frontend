@@ -1,12 +1,32 @@
 # DECISIONS
-- 2026-12-08 · Tailwind v3, reusing docs/design/tailwind.config.ts and tokens.css as-is · handoff was built for v3; avoids re-mapping tokens
-- 2026-12-08 · Frontend develops against MSW mocks behind NEXT_PUBLIC_API_MOCK until the backend routes exist · backend is built in parallel
-- 2026-12-08 · SRS wins over screen images. Known mismatches: S-22 shows a downvote → build upvotes only (FR-029); S-25 → accept PDF, DOCX, PPTX, TXT, ZIP, JPG, PNG, MP4 up to 25 MB, topic and alt text optional unless an image (FR-043); S-37 → course OR topic (FR-070); S-02 → no university affiliation step (FR-004 deferred); S-42 → thresholds come from the API (FR-089) · SRS v1.0
+Format: date · decision · why. Close a C-/Q- line by moving it to Decisions with the answer and who gave it.
+
+## Decisions
+- 2026-12-08 · Tailwind v3, reusing docs/design/tailwind.config.ts and tokens.css as-is · handoff was built for v3
+- 2026-12-08 · Frontend develops against MSW mocks behind NEXT_PUBLIC_API_MOCK until each backend phase exists · backend is built in parallel
+- 2026-12-08 · SRS wins over screen images. Known image mismatches (S-22 downvote is now correct, see 2026-12-09): S-25 file list and optional fields (FR-043); S-37 course OR topic (FR-070); S-02 no affiliation step (FR-004 deferred); S-42 thresholds from the API (FR-089) · SRS v1.0
 - 2026-12-08 · Yellow TBD notes in screen images are design notes, not UI · user decision
-- 2026-12-08 · Limits: title 5–200, body ≤ 20,000, message ≤ 2,000, bio ≤ 1,000 chars; 5 failed logins → 15-min lock; 30-min inactivity timeout; mentorship request expires after 72 h; 50 AI requests per user per day · SRS/SDS
-- 2026-12-08 · If the AI service is down: posts stay hidden (pending), search falls back to keyword with a banner (FR-040); a chat message is delivered, then withdrawn if flagged · SRS/SDS
-- 2026-12-08 · SRS and SDS added as Markdown reference copies in docs/specs (figures in docs/specs/media, screen figures link to docs/design/screens) · quick grep access for sessions; Word files stay official
-## Open
-- Q-1 · Where the auth token lives. Default until Hassan answers: access token in memory, refresh token in an httpOnly Secure SameSite=None cookie set by the API; 401 → one silent refresh → else log out
-- Q-2 · API base URL per environment and CORS origins (Vercel preview + prod)
-- Q-3 · Who owns docs/api/CONTRACT.md; default: frontend drafts, Hassan confirms each route group
+- 2026-12-08 · Limits: title 5–200, body ≤ 20,000, message ≤ 2,000, bio ≤ 1,000 chars; 5 failed logins → 15-min lock; 30-min idle timeout; 72-h mentorship request expiry; 50 AI requests per user per day · SRS/SDS; mirror the backend's limits.ts once synced
+- 2026-12-08 · SRS and SDS added as Markdown reference copies in docs/specs · quick grep access; Word files stay official
+- 2026-12-09 · Plan revision 2: frontend MVP mirrors the backend MVP (auth without email verification, communities, Q&A, resources, search); everything else is post-MVP behind lib/features.ts flags · Hassan's backend implementation_plan.md
+- 2026-12-09 · Auth = Better Auth cookie sessions via the Better Auth React client; browser calls go through a same-origin Next.js rewrite (/api/* → BACKEND_ORIGIN) so cookies are first-party; no tokens in JS storage · replaces old Q-1 (token storage) · backend uses Better Auth
+- 2026-12-09 · Content publishes immediately in the MVP; no held state · backend MVP deviation 2
+- 2026-12-09 · Node 22 and Zod 4, matching the backend · shared conventions
+- 2026-12-09 · API contract is synced read-only from a sibling clone ../educonnect-backend (routes, Zod schemas, constants), recording the backend commit · avoids guessing and drift
+
+- 2026-12-09 · SRS conformed to the backend MVP: votes +1/−1, changeable and removable, not on own answers (FR-029, FR-030, BR-3, NFR-27); no ZIP (FR-044, TBD-4); closed or locked questions refuse answers (FR-026); EIR-16 names Better Auth. Email verification and post-MVP text unchanged · user decision
+
+## Conflicts (raise with Hassan)
+- C-4 · Terms acceptance: SDS stores terms version and time; backend adds only role and status. Frontend shows the checkbox; ask if the backend records it
+- C-5 · MVP drops email verification and moderation (FR-003, BR-1, SS-9). Frontend follows; SRS stays the full target
+- C-6 · No endpoint for recent/unanswered questions across a user's courses; MVP Home shows My Courses and search. Ask for a feed endpoint
+
+- C-7 · Password hashing: SRS NFR-14 requires bcrypt or Argon2; Better Auth hashes with scrypt by default. Ask the backend to configure Argon2/bcrypt or agree to change NFR-14
+
+## Open questions
+- Q-2 · Backend origins per environment (local port, Render URL) for BACKEND_ORIGIN
+- Q-3 · Better Auth settings: basePath (default /api/auth?), trustedOrigins to include frontend local/preview/production origins, password reset email link must open the frontend /reset-password?token=
+- Q-4 · Error codes and HTTP status for lockout (with time left?), suspended account, AI quota exceeded, not a member, duplicate code
+- Q-5 · Pagination style (page/limit or cursor) and parameter names for lists
+- Q-6 · Post body format: plain Markdown text stored as-is? (frontend renders sanitised Markdown)
+- Q-7 · Search response must say which mode ran (semantic or keyword) and why (AI unavailable or quota used), ideally with remaining quota

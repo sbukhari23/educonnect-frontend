@@ -1,108 +1,86 @@
-# EduConnect Frontend: Build Plan for Claude Code
+# EduConnect Frontend: Build Plan for Claude Code (revision 2)
 
-Repo: https://github.com/sbukhari23/educonnect-frontend (empty at plan time)
-Team: Syed Muneeb Ur Rehman Bukhari (frontend), Hassan Shahid (backend, separate Express repo)
-Source of truth for behaviour: SRS v1.0 and SDS v1.0 (Markdown reference copies in `docs/specs/`; the Word files are the official versions). Source of truth for looks: Figma Product file `lPovce8G2CjXawkPX7pVic` and the PNG exports.
+Repo: https://github.com/sbukhari23/educonnect-frontend · Backend: `educonnect-backend` (separate repo, Hassan)
+Behaviour sources: `docs/specs/SRS.md`, `docs/specs/SDS.md` (reference copies of v1.0) and the backend MVP plan (`educonnect-backend/docs/implementation_plan.md`). Looks: `docs/design/` (Figma exports).
+
+Revision 2 (2026-12-09) aligns the plan with the backend MVP: Better Auth cookie sessions, no email verification, direct publishing, and an MVP limited to auth, communities, Q&A, resources and search. Everything else is post-MVP and is built only after the MVP release.
 
 ## How to use this file
 
-1. Put this file in the repo at `docs/FRONTEND_PLAN.md` and commit it (see Phase 0).
-2. Open Claude Code in the repo and paste:
-
-   > Read `docs/FRONTEND_PLAN.md` sections 0 and 1 only, then execute Phase 0 exactly. Stop after P0.9 and report.
-
-3. Every later session starts with only:
-
-   > Start session.
-
-   The session protocol in `CLAUDE.md` does the rest.
-
-After Phase 0, Claude Code never reads this whole file again. It reads the split files in `docs/plan/`.
+- Claude Code never reads this whole file. It reads `CLAUDE.md`, then `CONTEXT.md`, then the next task in `docs/TRACKER.md`, then the one split file in `docs/plan/` that the task cites.
+- After editing this file, re-split it with the script in `docs/plan/00-bootstrap.md` and commit both.
+- Order of authority when sources disagree: the backend's actual MVP behaviour for MVP features (log the conflict) → SRS → SDS → screen images. Never silently pick; write a line in `docs/DECISIONS.md`.
 
 <!-- split: docs/plan/00-bootstrap.md -->
-## 0. Phase 0: Bootstrap docs and context system
+## 0. Bootstrap (done) and maintenance
 
-Goal: create the files that give every future session fast, cheap context. Do these steps in order.
+P0 is complete: plan, context files, tracker files, design inputs (`docs/design/`) and spec copies (`docs/specs/`) are in the repo.
 
-**P0.1 Design inputs (done).** These are already in the repo, copied from the team's Figma handoff. Everyone works from these repo copies, never from a personal folder:
-
-| File | Contents |
-| --- | --- |
-| `docs/design/tokens.css` | Design tokens (CSS variables, light and dark) |
-| `docs/design/tailwind.config.ts` | Tailwind v3 theme built on the tokens |
-| `docs/design/UI_Specification.md` | Per-screen objects, actions, responses, FR ids |
-| `docs/design/screens/` | 96 PNGs: `S-xx_Name_Mobile|Desktop_State.png` |
-| `docs/design/SCREENS.md` | Screen inventory S-01 to S-48 with FR traces |
-| `docs/design/FLOWS.md` | User flows F1 to F10 |
-| `docs/design/A11Y_CONTENT.md` | Accessibility and copy rules |
-
-If a design file changes in Figma, re-export it into `docs/design/` in a PR and log it in DECISIONS.md.
-
-**P0.2 Split this plan.** Run once from the repo root:
+**Re-split after editing `docs/FRONTEND_PLAN.md`** (run from the repo root):
 
 ```bash
-node -e "const fs=require('fs');const t=fs.readFileSync('docs/FRONTEND_PLAN.md','utf8');const parts=t.split(/<!-- split: (.+?) -->\n/);for(let i=1;i<parts.length;i+=2){fs.mkdirSync(require('path').dirname(parts[i]),{recursive:true});fs.writeFileSync(parts[i],parts[i+1].trim()+'\n');}console.log((parts.length-1)/2,'files');"
+node -e "const fs=require('fs'),p=require('path');const t=fs.readFileSync('docs/FRONTEND_PLAN.md','utf8');const s=t.split(/<!-- split: (.+?) -->\n/);for(let i=1;i<s.length;i+=2){fs.mkdirSync(p.dirname(s[i]),{recursive:true});fs.writeFileSync(s[i],s[i+1].trim()+'\n');}console.log((s.length-1)/2,'files');"
 ```
 
-Expect 12 files in `docs/plan/`.
+**Sibling backend clone (read-only).** Each developer clones both repos side by side:
 
-**P0.3 Create `CLAUDE.md`** at the repo root with exactly the template in section 1.1. Keep it under 100 lines, because Claude Code loads it in every session.
+```
+<any folder>/educonnect-frontend
+<any folder>/educonnect-backend
+```
 
-**P0.4 Create `CONTEXT.md`** at the repo root from template 1.2.
-
-**P0.5 Create `docs/TRACKER.md`** from template 1.3 (the full task list).
-
-**P0.6 Create `docs/DECISIONS.md`, `docs/LOG.md`, `docs/ISSUES.md`** from templates 1.4, 1.5 and 1.6. Seed DECISIONS.md with the rows in 1.4.
-
-**P0.7 Create `.claude/settings.json`** from template 1.7 (blocks reads of build output and lockfiles).
-
-**P0.8 Create `.gitignore`** with: `node_modules/ .next/ out/ coverage/ playwright-report/ test-results/ .env*.local .env CLAUDE.local.md .claude/settings.local.json *.tsbuildinfo .vercel`
-
-**P0.9 Commit** on a branch `chore/bootstrap`: "docs: add plan, context and tracking files". Mark P0.x `[x]`, add a LOG line, stop.
+Claude Code may read `../educonnect-backend` only to sync the API contract (section 3.4). It never edits, commits or runs migrations there. If the folder is missing, it asks for the contract detail instead of guessing.
 
 <!-- split: docs/plan/01-templates.md -->
-## 1. File templates
+## 1. File templates (current versions; keep the repo files in sync with these)
 
 ### 1.1 `CLAUDE.md`
 
 ```markdown
 # EduConnect frontend: rules for Claude Code
 
-Next.js (App Router) + TypeScript (strict) + Tailwind v3 web client for EduConnect, a course-based peer-learning platform. The backend is a separate Express API (Hassan). This repo is frontend only.
+Next.js (App Router) + TypeScript strict + Tailwind v3 web client for EduConnect, a course-based peer-learning platform. Backend: separate Express 5 API with Better Auth (Hassan), at `../educonnect-backend` (read-only for you). This repo is frontend only.
 
-## Session start (do this, in order, then stop reading)
+## Session start (in order, then stop reading)
 1. `CONTEXT.md` (whole file, short).
-2. `docs/TRACKER.md`: find the first `[~]` task, else the first `[ ]` task. Note the plan file it cites.
-3. That ONE plan file in `docs/plan/`. Read only the section for the task (use grep or line ranges).
-4. For a screen task: `grep "S-xx" docs/design/SCREENS.md` and the matching `docs/design/UI_Specification.md` section, then view the screen PNG(s) in `docs/design/screens/`.
-5. `docs/DECISIONS.md` only if the task touches an open question (`Q-`) or an earlier decision (grep first).
-Then say in one line which task you are starting, and start.
+2. `docs/TRACKER.md`: first `[~]` task, else first `[ ]` task whose dependencies are met. Note the plan file it cites.
+3. That ONE plan file in `docs/plan/`; only the task's section (grep / line ranges).
+4. Screen task: `grep "S-xx" docs/design/SCREENS.md` + the matching `docs/design/UI_Specification.md` section + the screen PNG(s). Only the MVP parts listed in the task apply.
+5. API detail: `docs/api/CONTRACT.md` (grep the route group). If a route is DRAFT or missing, sync it from `../educonnect-backend` per plan 3.4.
+6. Behaviour unclear: `grep -n "FR-0xx" docs/specs/SRS.md`, read only those lines. Never load a whole spec.
+7. `docs/DECISIONS.md` only when the task touches a conflict (`C-`) or question (`Q-`) id (grep).
+Then state in one line which task you are starting, and start.
 
 ## Token rules
-- Never read whole folders "for context". Never re-read a file you read this session. Never print file contents back in chat.
-- Use `grep -n`/`rg` and line ranges. Never open node_modules, .next, lockfiles or coverage output.
-- Run only the tests for the files you changed (`pnpm vitest run <path>`); run the full suite at phase ends.
-- Chat replies: what changed, what's next, what needs a human. No recaps, no restating the plan.
+- Never read folders "for context", never re-read a file this session, never print file contents back.
+- grep/rg + line ranges. Never open node_modules, .next, lockfiles, coverage, or the backend's node_modules/dist.
+- Run only tests for files you changed; full suite at phase ends.
+- Library docs: when first using an API of Next.js, Better Auth, TanStack Query, MSW or Tailwind v3 (or on an unexpected error), check current docs (Context7 if available). Do not rely on memory for version-specific APIs.
+- Replies: what changed, what's next, what needs a human. No recaps.
 
 ## Code rules
-- Design tokens only: Tailwind theme classes from `tailwind.config.ts`. No raw hex, no arbitrary values (`p-[13px]`), spacing on the 4-px scale.
-- Use components from `components/ui` before writing new markup; add new primitives there, not inside features.
-- Server state via TanStack Query hooks in `features/<name>/api.ts`; never call fetch from components.
-- All API calls through `lib/api/client.ts`; types in `lib/api/types.ts`; never invent an endpoint. If one is missing, add it to `docs/api/CONTRACT.md` marked DRAFT and log Q- in DECISIONS.md.
-- Forms: React Hook Form + Zod; limits come from `lib/limits.ts`.
-- Every screen ships 5 states: default, loading (skeleton), empty, error, success, plus any extra states listed for it (held, locked, disabled, expired…).
-- Accessibility: semantic HTML, labels on every input, focus visible, targets >= 44 px, contrast from tokens, status never by colour alone, dialogs trap focus and close on Esc.
-- Copy: never name a specific university in UI text; label all AI output as AI-generated; plain language.
-- If a screen image and the SRS disagree, follow the SRS and log it in DECISIONS.md.
+- Design tokens only (Tailwind theme classes). No raw hex, no arbitrary values, 4-px spacing scale.
+- Reuse `components/ui`; new primitives go there.
+- Auth only via `lib/auth/client.ts` (Better Auth client). Other API calls only via `lib/api/client.ts`; server state via TanStack Query hooks in `features/<area>/api.ts`.
+- Browser calls go to same-origin `/api/...` (Next.js rewrite to the backend). Never hard-code the backend URL in components.
+- Never invent an endpoint, field, error code or limit. Mirror them from the backend into `docs/api/CONTRACT.md`, `lib/api/types.ts`, `lib/api/error-codes.ts`, `lib/limits.ts`, recording the backend commit synced from.
+- Features outside the MVP stay hidden behind `lib/features.ts` flags; no dead links in navigation.
+- Forms: React Hook Form + Zod 4; every field has a label and an error message; drafts of long text autosave.
+- Every screen ships default, loading, empty, error and success states plus its extra states.
+- Accessibility: semantic HTML, visible focus, targets >= 44 px, status never by colour alone, dialogs trap focus and close on Esc.
+- Copy: no university names in UI text; label AI-derived results; plain language.
+- Conflicts between sources: follow the order in the plan header and log a `C-` line in DECISIONS.md.
+
+## Git identity
+Commits and pushes carry only the repo owner's git identity (the existing `git config user.name`/`user.email`; never change it or pass `--author`). No Claude attribution anywhere: no `Co-Authored-By` trailers, no "Generated with Claude" lines, in commits, PR descriptions or code comments.
 
 ## Never
-Commit secrets or `.env*`; push to `main` directly; delete tests to make them pass; change the API contract without logging it; disable lint/type rules without a DECISIONS line.
+Edit the backend repo; commit secrets or `.env*` (except `.env.example`); push, merge or force-push without the user's approval; delete or skip tests to pass; disable lint/type rules without a DECISIONS line; build post-MVP features before P9 unless the user asks.
 
 ## End of every task
-1. Run typecheck, lint and the related tests. Fix failures.
-2. `docs/TRACKER.md`: set the status (`[x]`, or `[!] reason`).
-3. Update `CONTEXT.md` only if a fact in it changed.
-4. Add one line to `docs/LOG.md`. Commit with a conventional message. Stop.
+1. typecheck + lint + related tests pass.
+2. TRACKER status (`[x]`, or `[!] reason`); CONTEXT.md only if a fact changed; one LOG line.
+3. Commit on the task branch with a conventional message. Do not push; tell the user it is ready. Stop.
 ```
 
 ### 1.2 `CONTEXT.md` (max 60 lines; rewrite, don't append)
@@ -112,321 +90,319 @@ Commit secrets or `.env*`; push to `main` directly; delete tests to make them pa
 Updated: <date> after <task id>
 
 ## Status
-Phase: P0 · Next task: P1.1 · Blocked: none
+Phase: <P#> · Next task: <id> · Blocked: <ids or none>
+Backend MVP progress (from Hassan's progress.md, as last checked <date>): P1 done · P2 auth <status> · P3 communities <status> · P4 Q&A <status> · P5 search <status> · P6 resources <status>
 
-## Stack (versions recorded in DECISIONS.md)
-Next.js App Router · TS strict · Tailwind v3 (tokens.css vars) · TanStack Query · RHF + Zod · Radix primitives · socket.io-client · @jitsi/react-sdk · MSW (mocks) · Vitest + Testing Library · Playwright + axe · pnpm
+## Stack
+Next.js App Router · React · TS strict · Tailwind v3 (tokens.css) · Better Auth client · TanStack Query · RHF + Zod 4 · Radix primitives · MSW · Vitest + Testing Library · Playwright + axe · pnpm · Node 22
+
+## Architecture in one line
+Browser → same-origin /api/* (Next rewrite) → Express /api/v1/* and Better Auth /api/auth/* (cookie session). MSW replaces the backend when NEXT_PUBLIC_API_MOCK=1.
 
 ## Where things are
-app/(public) app/(workspace) app/(admin) · components/ui (primitives) · components/layout (shells) · features/<area>/ (screens, hooks, api) · lib/api (client, types, socket) · mocks/ (MSW) · docs/plan (phase files) · docs/design (screens, spec, tokens) · docs/api/CONTRACT.md
+app/(public) app/(workspace) app/(admin) · components/ui · components/layout · features/<area>/ · lib/api · lib/auth · lib/features.ts · lib/limits.ts · mocks/ · docs/plan · docs/design · docs/specs · docs/api/CONTRACT.md
 
 ## Run
-pnpm dev · pnpm typecheck · pnpm lint · pnpm test · pnpm e2e · NEXT_PUBLIC_API_MOCK=1 uses MSW
+pnpm dev · pnpm typecheck · pnpm lint · pnpm test · pnpm e2e (mocks) · pnpm e2e:live (local backend) · BACKEND_ORIGIN in .env.local
 
 ## Built so far
-(one line per finished area, e.g. "UI kit: Button, Input, ... in /dev/components")
+<one line per finished area>
 
-## Open questions (details in DECISIONS.md)
-Q-1 auth token storage · Q-2 API base URL and CORS · Q-3 contract owner
+## Open conflicts / questions (details in DECISIONS.md)
+<ids only>
 ```
 
-### 1.3 `docs/TRACKER.md`
+### 1.3 Tracker, decisions, log, issues
 
-Status marks: `[ ]` todo, `[~]` in progress, `[x]` done, `[!]` blocked (+ reason). One line per task, form `- [ ] ID Title → plan file`. Copy the task list in section 2 exactly.
+- `docs/TRACKER.md`: `[ ]` todo, `[~]` in progress, `[x]` done, `[!]` blocked (+ reason). One line per task. Task list in section 2. Lines may carry `needs: B-P3` (backend phase) or `needs: P4.3` (frontend task).
+- `docs/DECISIONS.md`: one line each, `date · decision · why`. Sections: Decisions, Conflicts (`C-n`), Open questions (`Q-n`). Close a C/Q by moving it to Decisions with the answer and who gave it.
+- `docs/LOG.md`: `date · done · next · human needed`; keep the last 15 lines, fold older ones into one summary line.
+- `docs/ISSUES.md`: `id · screen/area · severity 0–4 · description · status`; mark `fixed`, never delete.
 
-### 1.4 `docs/DECISIONS.md` (one line each: date · decision · why)
-
-Seed with:
-
-```markdown
-# DECISIONS
-- <date> · Tailwind v3, reusing docs/design/tailwind.config.ts and tokens.css as-is · handoff was built for v3; avoids re-mapping tokens
-- <date> · Frontend develops against MSW mocks behind NEXT_PUBLIC_API_MOCK until the backend routes exist · backend is built in parallel
-- <date> · SRS wins over screen images. Known mismatches: S-22 shows a downvote → build upvotes only (FR-029); S-25 → accept PDF, DOCX, PPTX, TXT, ZIP, JPG, PNG, MP4 up to 25 MB, topic and alt text optional unless an image (FR-043); S-37 → course OR topic (FR-070); S-02 → no university affiliation step (FR-004 deferred); S-42 → thresholds come from the API (FR-089) · SRS v1.0
-- <date> · Yellow TBD notes in screen images are design notes, not UI · user decision
-- <date> · Limits: title 5–200, body ≤ 20,000, message ≤ 2,000, bio ≤ 1,000 chars; 5 failed logins → 15-min lock; 30-min inactivity timeout; mentorship request expires after 72 h; 50 AI requests per user per day · SRS/SDS
-- <date> · If the AI service is down: posts stay hidden (pending), search falls back to keyword with a banner (FR-040); a chat message is delivered, then withdrawn if flagged · SRS/SDS
-## Open
-- Q-1 · Where the auth token lives. Default until Hassan answers: access token in memory, refresh token in an httpOnly Secure SameSite=None cookie set by the API; 401 → one silent refresh → else log out
-- Q-2 · API base URL per environment and CORS origins (Vercel preview + prod)
-- Q-3 · Who owns docs/api/CONTRACT.md; default: frontend drafts, Hassan confirms each route group
-```
-
-### 1.5 `docs/LOG.md`
-
-`date · task ids done · next · human needed` (one line per session). Keep the last 15 lines; fold older lines into one summary line at the top.
-
-### 1.6 `docs/ISSUES.md`
-
-Table: `id · screen/area · severity 0–4 · description · status (open/fixed)`. Close by marking `fixed`, never delete.
-
-### 1.7 `.claude/settings.json`
+### 1.4 `.claude/settings.json`
 
 ```json
 {
   "permissions": {
     "deny": [
-      "Read(./node_modules/**)",
-      "Read(./.next/**)",
-      "Read(./coverage/**)",
-      "Read(./playwright-report/**)",
-      "Read(./pnpm-lock.yaml)",
-      "Read(./.env)",
-      "Read(./.env.*)"
+      "Read(./node_modules/**)", "Read(./.next/**)", "Read(./coverage/**)",
+      "Read(./playwright-report/**)", "Read(./test-results/**)", "Read(./pnpm-lock.yaml)",
+      "Read(./.env)", "Read(./.env.*)",
+      "Read(../educonnect-backend/node_modules/**)", "Read(../educonnect-backend/dist/**)",
+      "Read(../educonnect-backend/.env)", "Read(../educonnect-backend/.env.*)",
+      "Edit(../educonnect-backend/**)", "Write(../educonnect-backend/**)"
     ]
-  }
+  },
+  "includeCoAuthoredBy": false
 }
 ```
 
 <!-- split: docs/plan/02-tasks.md -->
-## 2. Task list (copy into docs/TRACKER.md)
+## 2. Task list (docs/TRACKER.md)
+
+`B-Pn` = backend phase n in Hassan's progress file (B-P2 auth, B-P3 communities, B-P4 Q&A, B-P5 search, B-P6 resources). A "Wire" task can start only when its backend phase is done; until then mark it `[!] waiting B-Pn`.
 
 ```markdown
 # TRACKER
 ## P0 Bootstrap → 00-bootstrap.md
-- [ ] P0.1 Copy design inputs into docs/design
-- [ ] P0.2 Split plan into docs/plan
-- [ ] P0.3 CLAUDE.md
-- [ ] P0.4 CONTEXT.md
-- [ ] P0.5 TRACKER.md
-- [ ] P0.6 DECISIONS, LOG, ISSUES
-- [ ] P0.7 .claude/settings.json
-- [ ] P0.8 .gitignore
-- [ ] P0.9 Commit bootstrap
-## P1 Scaffold and tooling → 03-scaffold.md
-- [ ] P1.1 Create Next.js app (TS, App Router, ESLint, pnpm)
+- [x] P0.1–P0.9 Docs, context system, design inputs, specs
+- [x] P0.10 Plan revision 2 (backend MVP alignment)
+## P1 Scaffold and tooling → 04-scaffold.md
+- [ ] P1.1 Next.js app (TS, App Router, ESLint, pnpm, Node 22)
 - [ ] P1.2 Tailwind v3 + tokens.css + fonts
-- [ ] P1.3 Lint, format, strict TS, path aliases, scripts
-- [ ] P1.4 Vitest + Testing Library
-- [ ] P1.5 Playwright + axe
-- [ ] P1.6 Env handling (lib/env.ts)
+- [ ] P1.3 Lint, format, strict TS, aliases, scripts, no-arbitrary-values check
+- [ ] P1.4 Vitest + Testing Library + vitest-axe
+- [ ] P1.5 Playwright + axe (mock and live projects)
+- [ ] P1.6 Env validation + /api rewrite to BACKEND_ORIGIN + security headers
 - [ ] P1.7 GitHub Actions CI
-- [ ] P1.8 Vercel project + preview deploys
-## P2 UI kit → 04-ui-kit.md
-- [ ] P2.1 /dev/components gallery route (dev only)
+- [ ] P1.8 Vercel project (human step) → docs/DEPLOY.md
+## P2 UI kit → 05-ui-kit.md
+- [ ] P2.1 /dev/components gallery (dev only)
 - [ ] P2.2 Button, IconButton, Link
-- [ ] P2.3 Text field, Password field, Textarea, Select, Checkbox, Radio, Switch, Field error
-- [ ] P2.4 Inline alert, Toast, Banner, Badge, Status chip, AI label
-- [ ] P2.5 Card, Avatar, Tag/Chip, Empty state, Skeleton, Spinner, Progress bar
-- [ ] P2.6 Dialog, Confirm dialog, Sheet, Popover, Menu, Tabs, Breadcrumbs, Pagination
-- [ ] P2.7 File dropzone, Vote control, Rich-text editor (minimal), Date/time input
-- [ ] P2.8 Kit review: a11y + 360 px + dark mode
-## P3 Shells and routing → 05-shells.md
-- [ ] P3.1 Route map and folders
+- [ ] P2.3 Form fields: Text, Password, Textarea (with counter), Select, Checkbox, Radio, Switch, Field error
+- [ ] P2.4 Feedback: Inline alert, Toast, Banner, Badge, Status chip, AI label
+- [ ] P2.5 Display: Card, Avatar, Tag, Empty state, Skeleton, Spinner, Progress bar
+- [ ] P2.6 Overlays and navigation: Dialog, Confirm dialog, Sheet, Popover, Menu, Tabs, Breadcrumbs, Pagination/Load more
+- [ ] P2.7 Domain: File dropzone, Vote control, Markdown editor + safe renderer
+- [ ] P2.8 Kit review (a11y, 360 px, dark)
+## P3 Shells and routing → 06-shells.md
+- [ ] P3.1 Route map, feature flags (lib/features.ts)
 - [ ] P3.2 Public shell
-- [ ] P3.3 Workspace shell (top bar, sidebar, bottom tabs, avatar menu)
+- [ ] P3.3 Workspace shell (MVP navigation)
 - [ ] P3.4 Admin shell
-- [ ] P3.5 Auth guard, role gate, session timeout
-- [ ] P3.6 Global loading, error, not-found pages
-## P4 Data layer → 06-data.md
-- [ ] P4.1 docs/api/CONTRACT.md draft from SDS Table 5.5
-- [ ] P4.2 lib/api client, errors, types
-- [ ] P4.3 Auth session handling (per Q-1)
-- [ ] P4.4 TanStack Query setup + query keys
-- [ ] P4.5 MSW mocks + seed data
-- [ ] P4.6 Socket.IO client + event types
-## P5 Features → 07-features.md (each: build all states, tests, a11y check)
-- [ ] P5.1 Auth: S-01 Landing, S-02 Register, S-03 Check email, S-04 Verified/expired
-- [ ] P5.2 Auth: S-05 Log in, S-06 Forgot/reset, S-07 Suspended, S-08 Legal pages
-- [ ] P5.3 Onboarding S-09 (3 steps)
-- [ ] P5.4 Profile: S-10, S-11, S-12
-- [ ] P5.5 Settings S-13
-- [ ] P5.6 Home S-14
-- [ ] P5.7 Search S-15, S-16
-- [ ] P5.8 Communities S-17, S-18, S-19
-- [ ] P5.9 Q&A list and ask: S-20, S-21
-- [ ] P5.10 Thread S-22, held state S-23
-- [ ] P5.11 Resources S-24, S-25, S-26
-- [ ] P5.12 Groups S-27, S-28, S-29, S-31
-- [ ] P5.13 Goals and tasks S-30
-- [ ] P5.14 Sessions S-32, S-33 (Jitsi), S-34
-- [ ] P5.15 Mentors S-35, S-36, S-37
-- [ ] P5.16 Mentorships S-38, Mentor hub S-39
-- [ ] P5.17 Messages S-40 (realtime)
-- [ ] P5.18 Notifications S-41 + top-bar bell
-- [ ] P5.19 Reputation S-42, Report/Block/Appeal S-43
-- [ ] P5.20 Admin dashboard S-44
-- [ ] P5.21 Moderation queue S-45 (keyboard A/R/D)
-- [ ] P5.22 Mentor verification S-46
-- [ ] P5.23 Users and communities S-47
-- [ ] P5.24 Point rules + audit log S-48
-## P6 Backend integration → 08-integration.md
-- [ ] P6.1 Contract check with Hassan, route group by route group
-- [ ] P6.2 Switch auth to real API
-- [ ] P6.3 Switch each feature (mock flag per area)
-- [ ] P6.4 Socket.IO against real server
-- [ ] P6.5 Uploads against Supabase Storage flow
-## P7 Quality → 09-quality.md
-- [ ] P7.1 E2E: flows F1–F10
-- [ ] P7.2 Accessibility audit (axe + keyboard + screen reader spot check)
-- [ ] P7.3 Performance budgets (Lighthouse, bundle size)
-- [ ] P7.4 Responsive sweep 360 / 768 / 1440
-- [ ] P7.5 Security review (XSS, tokens, headers)
-- [ ] P7.6 Requirement trace table
-## P8 Release → 10-release.md
-- [ ] P8.1 Production deploy
-- [ ] P8.2 README + developer guide
-- [ ] P8.3 Evidence pack for the FYP report
+- [ ] P3.5 Route guards (middleware cookie check + server session check), role gate
+- [ ] P3.6 Loading, error, not-found, offline and "server waking" states
+## P4 Data layer → 07-data.md
+- [ ] P4.1 docs/api/CONTRACT.md: conventions + all MVP route groups (synced from backend where built, DRAFT otherwise)
+- [ ] P4.2 lib/api client, ApiError, error-codes, limits
+- [ ] P4.3 Better Auth client + session hooks
+- [ ] P4.4 TanStack Query setup, keys, invalidation map
+- [ ] P4.5 MSW handlers + seed data for all MVP groups, state switches
+- [ ] P4.6 Upload helper with progress, cancel and retry
+## P5 MVP Auth → 08-mvp-features.md (needs B-P2 to wire)
+- [ ] P5.1 Build S-01 Landing, S-02 Register, S-05 Log in, S-06 Forgot + reset, S-07 Suspended, S-08 Legal (mocks)
+- [ ] P5.2 Wire auth to backend; e2e live: register → log in → reset → log out; lockout; 401/403 handling
+## P6 MVP Communities → 08-mvp-features.md (needs B-P3 to wire)
+- [ ] P6.1 Build S-17 Browse, S-18 Community home (Q&A and Resources tabs), My Courses in nav, S-14 Home (MVP)
+- [ ] P6.2 Build admin communities: create, edit, archive (S-47 communities tab)
+- [ ] P6.3 Wire communities + admin; e2e live
+## P7 MVP Q&A → 08-mvp-features.md (needs B-P4 to wire)
+- [ ] P7.1 Build S-20 Question list (sort, unanswered filter)
+- [ ] P7.2 Build S-21 Ask question (draft autosave, limits)
+- [ ] P7.3 Build S-22 Thread: answers, comments, votes, accept, edit/delete, closed/locked state
+- [ ] P7.4 Wire Q&A; e2e live
+## P8 MVP Resources and Search → 08-mvp-features.md (needs B-P6, B-P5 to wire)
+- [ ] P8.1 Build S-24 Resource library (type filter)
+- [ ] P8.2 Build S-25 Upload (two-step, progress, retry keeps metadata)
+- [ ] P8.3 Build S-26 Resource detail (preview, download, edit/delete own)
+- [ ] P8.4 Build S-15 Search + S-16 No results (semantic/keyword mode banner, quota message, filters)
+- [ ] P8.5 Wire resources; e2e live
+- [ ] P8.6 Wire search; e2e live incl. keyword fallback
+## PQ MVP quality and release → 10-quality-release.md
+- [ ] PQ.1 E2E smoke flow (backend plan section 5) against local backend
+- [ ] PQ.2 Accessibility audit (axe + keyboard + screen reader spot check)
+- [ ] PQ.3 Performance (Lighthouse, bundle budgets)
+- [ ] PQ.4 Responsive sweep 360 / 768 / 1440
+- [ ] PQ.5 Security review
+- [ ] PQ.6 Requirement trace (MVP FRs)
+- [ ] PQ.7 Production deploy (Vercel + Render + Supabase), smoke test, tag v0.1.0-mvp
+## P9 Post-MVP (only after PQ.7, one area at a time, each needs its backend phase) → 09-post-mvp.md
+- [ ] P9.1 Email verification S-03, S-04 + affiliation (when backend adds it)
+- [ ] P9.2 Profiles, onboarding, settings S-09 to S-13
+- [ ] P9.3 Community requests S-19; Q&A extras: verification badge, attachments, similar questions, AI summary, auto-tags
+- [ ] P9.4 Moderation for authors S-23, report/block/appeal S-43
+- [ ] P9.5 Study groups and sessions S-27 to S-34
+- [ ] P9.6 Mentorship S-35 to S-39
+- [ ] P9.7 Messages and notifications S-40, S-41 (Socket.IO)
+- [ ] P9.8 Reputation S-42
+- [ ] P9.9 Admin: dashboard, moderation, verification, users, rules, audit S-44 to S-48
 ```
 
-<!-- split: docs/plan/03-scaffold.md -->
-## 3. Phase 1: Scaffold and tooling
+<!-- split: docs/plan/03-backend.md -->
+## 3. Backend alignment (read for any data, auth or wiring task)
 
-**P1.1** `pnpm create next-app@latest .` with: TypeScript yes, ESLint yes, App Router yes, `src/` no, Turbopack default, import alias `@/*`, **Tailwind no** (added in P1.2 as v3). Record the Next.js, React and Node versions in DECISIONS.md. Add `"engines"` and `.nvmrc` with the Node LTS used.
+### 3.1 MVP scope (frontend mirrors the backend MVP)
 
-**P1.2** `pnpm add -D tailwindcss@3 postcss autoprefixer`. Copy `docs/design/tailwind.config.ts` to the root and `docs/design/tokens.css` to `app/tokens.css`. Fix the `content` globs to include `features/**` and `app/**`. Import `tokens.css` first in `app/globals.css`, then the three `@tailwind` directives. Load Inter and JetBrains Mono with `next/font` and map them to `--font-sans` and `--font-mono`. Dark mode is the `.dark` class (toggle comes later in S-13).
-
-**P1.3** ESLint: next + `@typescript-eslint/strict` + `jsx-a11y` + `import/order`; Prettier with `prettier-plugin-tailwindcss`. Add a lint rule or test that fails on arbitrary Tailwind values (`-\[`) in `app/`, `components/`, `features/`. `tsconfig`: `strict`, `noUncheckedIndexedAccess`. Scripts: `dev, build, start, typecheck, lint, format, test, e2e`.
-
-**P1.4** Vitest + jsdom + `@testing-library/react` + `@testing-library/user-event` + `vitest-axe`. One smoke test.
-
-**P1.5** Playwright (Chromium, Firefox, WebKit; projects for 360×800 mobile and 1440×900 desktop) + `@axe-core/playwright`. One smoke e2e that loads `/`.
-
-**P1.6** `lib/env.ts` validates env with Zod: `NEXT_PUBLIC_API_URL`, `NEXT_PUBLIC_SOCKET_URL`, `NEXT_PUBLIC_JITSI_DOMAIN`, `NEXT_PUBLIC_API_MOCK`. Add `.env.example` (committed) with dummy values.
-
-**P1.7** `.github/workflows/ci.yml`: on PR and push to main → install (pnpm cache) → typecheck → lint → test → build. E2E runs on PRs to main only.
-
-**P1.8** Human step: connect the repo to Vercel, set env vars per environment, protect `main` (PR + CI required). Claude Code writes the steps into `docs/DEPLOY.md` and marks P1.8 `[!] needs repo owner` until done.
-
-Done when: `pnpm build` passes in CI and the Vercel preview shows the default page with Inter loaded and a token colour applied.
-
-<!-- split: docs/plan/04-ui-kit.md -->
-## 4. Phase 2: UI kit (design system in code)
-
-Source: `docs/design/tokens.css`, `tailwind.config.ts`, and the components visible in the screen PNGs. If the Figma MCP server is connected, `get_design_context`/`get_screenshot` on the DS file `I7THiExtxZ5Jj0DUXdJEnF` may be used read-only for exact specs; never edit Figma.
-
-Rules for every component:
-- File `components/ui/<Name>.tsx`, a story-like demo block in `app/dev/components/page.tsx` (route returns `notFound()` in production), and `<Name>.test.tsx` covering render, keyboard use and `axe` with no violations.
-- Build on Radix primitives where behaviour is complex (Dialog, Popover, DropdownMenu, Tabs, Switch, Checkbox, RadioGroup, Select, Toast). Style with tokens only.
-- Variants with `class-variance-authority`; merge classes with `tailwind-merge`.
-- Sizes: interactive targets ≥ 44 px. States: default, hover, focus-visible, active, disabled, loading where relevant, error where relevant.
-- Light and dark both checked.
-
-P2.2–P2.7 list the components. Names follow the Figma layer names (`Button/primary`, `Text field`, `Password field`, `Inline alert`, `File dropzone`, `Confirm dialog`, `Top bar`, `Bottom tab bar`, `Resource card`, `Progress bar`, `Breadcrumbs`). Notes:
-- **AI label**: a small badge "AI-generated" plus a "Report" link slot; used by every AI output.
-- **Status chip**: icon + text (never colour only) for pending, held, published, removed, expired, accepted, verified.
-- **Vote control**: upvote only, shows count, disabled with a reason tooltip on own posts.
-- **Rich-text editor**: minimal (bold, italic, code, list, link) using a light library (e.g. Tiptap starter kit); output sanitised Markdown or HTML (decide in DECISIONS).
-- **File dropzone**: shows accepted types and 25 MB limit, keyboard operable, emits validated files.
-
-**P2.8** review: open `/dev/components` at 360 px and 1440 px, light and dark; run axe; log failures in ISSUES.md and fix before `[x]`.
-
-<!-- split: docs/plan/05-shells.md -->
-## 5. Phase 3: App shells and routing
-
-**P3.1 Route map** (URLs mirror the hierarchy; max depth 3; breadcrumbs from depth 2):
-
-| Route group | Routes | Screens |
+| Area | In MVP | Not in MVP (hidden by flags) |
 | --- | --- | --- |
-| `(public)` | `/` `/register` `/register/check-email` `/verify/[token]` `/login` `/forgot-password` `/reset-password/[token]` `/suspended` `/legal/[terms|privacy|guidelines]` | S-01 to S-08 |
-| `(workspace)` | `/onboarding/[step]` `/home` `/search` `/me` `/me/edit` `/u/[id]` `/settings` | S-09 to S-16 |
-| | `/c` `/c/request` `/c/[code]` `/c/[code]/ask` `/c/[code]/q/[id]` `/c/[code]/resources` `/c/[code]/resources/upload` `/c/[code]/resources/[id]` | S-17 to S-26 |
-| | `/groups` `/groups/new` `/groups/[id]` `/groups/[id]/goals` `/groups/[id]/members` `/groups/[id]/sessions/new` `/groups/[id]/sessions/[sid]` `/groups/[id]/sessions/[sid]/end` | S-27 to S-34 |
-| | `/mentors` `/mentors/[id]` `/mentorships` `/mentor-hub` `/messages` `/messages/[cid]` `/notifications` `/reputation` | S-35 to S-42 |
-| `(admin)` | `/admin` `/admin/moderation` `/admin/verification` `/admin/users` `/admin/communities` `/admin/rules` `/admin/audit` | S-44 to S-48 |
+| Auth | Register as Student or Peer Mentor (active at once, no email verification), log in, log out, forgot/reset password by email, 30-min idle expiry, 5-failure 15-min lockout, suspended message | Email verification, affiliation, profiles, privacy, onboarding, settings, account deletion |
+| Communities | Browse/search active courses with member counts, details, join/leave, My Courses, member-only posting; Admin create/edit/archive | Community requests |
+| Q&A | Ask, answer, comment, vote up or down on answers (change or remove; not own), one accepted answer, author edit (edited badge) and delete, sort recent/votes, unanswered filter | Verification badges, attachments, similar-question check, AI summary/tags, reporting |
+| Resources | Two-step upload ≤ 25 MB (PDF, DOCX, PPTX, TXT, PNG, JPEG, MP4), retry keeps metadata, list with type filter, preview and download by signed URL, edit/delete own | Similar-file warning, topic collections, status notifications |
+| Search | Semantic search (questions, answers, resources) with course and type filters; keyword fallback when AI is unavailable or the 50/day quota is used | Summaries, suggestions of peers or groups |
+| Everything else | — | Groups, sessions, mentorship, chat, notifications, reputation, moderation, admin beyond communities |
 
-S-37 (request mentorship) and S-43 (report/block/appeal) are sheets/dialogs, not routes. Use parallel or intercepting routes only if needed; plain client-side dialogs are fine.
+Content is published at once in the MVP (no held state). Posts and resources still carry `status` so the held state can return later.
 
-**P3.2 Public shell**: header (logo, Log in / Register), footer links (Terms, Privacy, Guidelines). No main navigation.
+### 3.2 Auth model
 
-**P3.3 Workspace shell**: top bar (logo, global search, notification bell with unread count, avatar menu → Profile, Settings, Log out); desktop sidebar (Home, My Courses expandable, Study Groups, Mentors or Mentor hub by role, Messages, Notifications); mobile bottom tabs (Home, Courses, Groups, Mentors, Messages) with badges. Skip link to main content.
+- Better Auth with database sessions in an httpOnly cookie. No JWT or tokens in JavaScript; nothing auth-related goes in localStorage.
+- **Same-origin proxy**: `next.config` rewrites `/api/:path*` → `${BACKEND_ORIGIN}/api/:path*`. The browser only talks to the frontend origin, so the session cookie is first-party (avoids Safari/Firefox third-party cookie blocking) and CORS is not needed for browser calls. Backend `trustedOrigins` must include the frontend origins (local, preview, production) — Q-3.
+- Client: `createAuthClient` from `better-auth/react` in `lib/auth/client.ts` with `inferAdditionalFields` for `role` and `status`. Use its `signUp.email`, `signIn.email`, `signOut`, `useSession`, password reset request and reset calls (confirm exact names in current docs).
+- Guards: `middleware.ts` only checks for the session cookie (`getSessionCookie` from `better-auth/cookies`) and redirects to `/login?next=`. Real checks happen server-side: a server helper calls `/api/auth/get-session` with the incoming cookie for layouts that need the user and role. The backend enforces everything; UI gating is only for clarity.
+- Expiry: on any 401 from the API, clear the query cache, keep form drafts (autosaved), and go to `/login?reason=expired&next=…`. No client idle timer in the MVP.
+- Lockout and suspension: map the backend's error codes (Q-4) to the lockout message (with time left if provided) and to `/suspended`.
+- Reset link: the email link must open the frontend `/reset-password?token=…` (backend `redirectTo`/reset URL setting — Q-3).
 
-**P3.4 Admin shell**: visibly different header ("Administrator"), own navigation, link back to the workspace.
+### 3.3 API conventions (fill from the backend; mark each line CONFIRMED when checked)
 
-**P3.5 Guards**: middleware redirects unauthenticated users from `(workspace)` and `(admin)` to `/login?next=`. Role gate hides navigation and shows 403 for wrong roles, but the server still enforces access. Suspended → `/suspended`. Inactivity: warn at 28 min, log out at 30 min (NFR). Onboarding not finished → `/onboarding/1`.
+- Base: `/api/v1` for app routes, Better Auth under its own base path (default `/api/auth`).
+- Envelope: success and error shapes from `src/utils/api-response.ts`; error codes from `src/constants/error-codes.ts`; limits from `src/constants/limits.ts`; messages from `src/constants/messages.ts` (do not copy wording blindly; UI copy follows `docs/design/A11Y_CONTENT.md`).
+- IDs are UUIDs. Times are UTC ISO strings; display in the user's local time.
+- Pagination, sorting and filter parameter names: copy exactly from the route schemas (Q-5).
+- Validation errors: map field-level details onto form fields; unknown errors show a generic message with a retry.
+- `GET /api/v1/health` is used for the "server waking" check (Render free instances sleep).
 
-**P3.6** `loading.tsx` skeletons per shell, `error.tsx` with retry, `not-found.tsx`.
+### 3.4 Contract sync procedure (task P4.1 and every Wire task)
 
-Done when: every route in the table renders a placeholder with the right shell, title and breadcrumbs, and e2e checks redirect rules.
+1. In `../educonnect-backend`, read only `src/routes/index.ts` and, for the route group in hand, `src/modules/<module>/*routes*`, `*schema*` (Zod) and the service function that shapes responses. Plus the three `src/constants/` files once.
+2. Update the group's section in `docs/api/CONTRACT.md`: method, path, auth/role/membership guard, request (params, query, body), response, errors. Add `Synced from backend <short commit hash> on <date>`.
+3. Update `lib/api/types.ts`, the Zod response schemas, `lib/api/error-codes.ts`, `lib/limits.ts` and the MSW handlers to match. Response schemas parse in development and tests, so drift fails loudly.
+4. Routes the backend has not built yet stay `DRAFT` with names taken from the backend plan; when they are built, re-sync before wiring.
+5. Any mismatch with the SRS goes to DECISIONS.md as a `C-` line for the team; the frontend follows the backend for MVP behaviour unless the user says otherwise.
 
-<!-- split: docs/plan/06-data.md -->
-## 6. Phase 4: Data layer
+### 3.5 Known conflicts to raise with Hassan (seed of DECISIONS.md)
 
-**P4.1 `docs/api/CONTRACT.md`**: one section per SDS route group (Authentication, User Profiles, Communities and Q&A, Resources, Study Groups and Sessions, Mentorship, Search and AI, Messaging and Notifications, Reputation, Moderation and Administration). For each endpoint: method, path, auth, request, response, errors. Mark every endpoint `DRAFT` until Hassan confirms; then `CONFIRMED <date>`. Socket events listed separately (message new/withdrawn, notification new, presence, session state). Do not guess field names silently: follow the SDS data dictionary (Table 5.3) names, camel-cased.
+- Resolved 2026-12-09 (SRS updated to match the backend): votes are +1 or −1, changeable and removable, not on own answers (FR-029); no ZIP (FR-044); closed and locked questions both refuse new answers (FR-026).
+- C-4 Terms: SDS stores terms version and acceptance time; backend user extension adds only role and status. Frontend shows the Terms checkbox; ask whether the backend records it.
+- C-5 Email verification and moderation are excluded in the MVP (FR-003, BR-1, SS-9). Frontend follows; the SRS stays as the full target.
+- C-6 Home: no endpoint lists recent or unanswered questions across a user's courses. MVP Home shows My Courses and search; ask for a feed endpoint.
 
-**P4.2 `lib/api/client.ts`**: fetch wrapper with base URL from env, JSON, bearer token, 30 s timeout, typed `ApiError { status, code, message, fieldErrors? }`, one retry for idempotent GETs on network errors. `lib/api/types.ts` holds DTO types; Zod schemas parse responses in development.
+<!-- split: docs/plan/04-scaffold.md -->
+## 4. Phase 1: Scaffold and tooling
 
-**P4.3 Auth session** per Q-1 default: `AuthProvider` keeps the access token in memory; on 401 call refresh once, then retry; on failure clear the session and go to `/login`. Log out calls the API and clears query cache.
+**P1.1** `pnpm create next-app@latest .` → TypeScript, ESLint, App Router, no `src/`, alias `@/*`, **no Tailwind** (added as v3 next). `.nvmrc` 22, `engines.node >=22`. Record Next.js and React versions in DECISIONS.md.
 
-**P4.4** `QueryClientProvider` with sensible `staleTime`; query keys in `lib/api/keys.ts`; optimistic updates only for votes, task ticks, mark-read.
+**P1.2** `pnpm add -D tailwindcss@3 postcss autoprefixer`; copy `docs/design/tailwind.config.ts` to the root and `docs/design/tokens.css` to `app/tokens.css`; add `features/**` and `app/**` to `content`; import tokens first in `globals.css`; load Inter and JetBrains Mono with `next/font`; dark mode via `.dark`.
 
-**P4.5 MSW**: handlers in `mocks/handlers/<group>.ts` matching CONTRACT.md exactly; seed data in `mocks/data/` (generic names and course codes, no real university). Enable in browser and in Vitest when `NEXT_PUBLIC_API_MOCK=1`. Include error, empty and slow variants switchable by query string (`?mock=empty|error|slow`) so every state can be shown.
+**P1.3** ESLint (next, typescript strict, jsx-a11y, import order), Prettier + Tailwind plugin, `strict` + `noUncheckedIndexedAccess`, scripts `dev build start typecheck lint format test e2e e2e:live check` (`check` = typecheck + lint + format check + test, like the backend's `npm run check`). A test fails on arbitrary Tailwind values in `app/ components/ features/`.
 
-**P4.6 Socket**: `lib/realtime/socket.ts` single connection after login, typed events, reconnect with backoff, exposes connection status for the "disconnected" banner; feeds Query cache updates.
+**P1.4** Vitest + jsdom + Testing Library + user-event + vitest-axe; one smoke test.
 
-<!-- split: docs/plan/07-features.md -->
-## 7. Phase 5: Features
+**P1.5** Playwright: projects `mobile-360` and `desktop-1440` against mocks; a `live` project (`pnpm e2e:live`) against a locally running backend; `@axe-core/playwright`.
 
-### 7.1 Recipe for every feature task (follow exactly)
-1. `grep` the screen rows in `docs/design/SCREENS.md` and the matching `UI_Specification.md` section; view the Mobile and Desktop PNGs; grep the cited FR ids in `docs/specs/SRS.md` only if behaviour is unclear, and read only the matching lines.
-2. List the states to build (5 standard + extras) at the top of the PR description.
-3. Add or confirm endpoints in CONTRACT.md and MSW handlers.
-4. Build in `features/<area>/`: `components/`, `hooks/`, `api.ts`, `schemas.ts`; route file in `app/` stays thin.
-5. Tests: unit for schemas and hooks; component test per state with axe; one Playwright path for the main action.
-6. Check at 360 px and 1440 px; keyboard only; dark mode.
-7. Self-review checklist (below). Failures → ISSUES.md, fix, then `[x]`.
+**P1.6** `lib/env.ts` (Zod): server `BACKEND_ORIGIN`; public `NEXT_PUBLIC_API_MOCK`, `NEXT_PUBLIC_APP_URL`. `next.config`: rewrite `/api/:path*` to `${BACKEND_ORIGIN}/api/:path*` (skipped when mocks are on), security headers (CSP, frame-ancestors, referrer, permissions). `.env.example` committed.
 
-**Self-review checklist:** FR ids covered · all states · tokens only, no arbitrary values · labels, focus, 44 px targets, Esc closes dialogs · no overflow at 360 · copy plain, no university name, AI labelled · errors say what happened and what to do · no console errors.
+**P1.7** CI on PR and main: install (pnpm cache) → `check` → build → e2e (mocks). Live e2e is local-only until a shared backend preview exists.
 
-### 7.2 Feature notes (only what the screens and spec don't already say)
+**P1.8** Human: Vercel project, env vars per environment, branch protection. Claude writes `docs/DEPLOY.md` and marks `[!] needs repo owner` until done.
 
-| Task | Notes |
+Done when CI is green and the preview deploy shows a token-styled page.
+
+<!-- split: docs/plan/05-ui-kit.md -->
+## 5. Phase 2: UI kit
+
+Source: `docs/design/tokens.css`, `tailwind.config.ts`, the screen PNGs. If the Figma MCP server is connected, the DS file `I7THiExtxZ5Jj0DUXdJEnF` may be read (never edited).
+
+Every component: `components/ui/<Name>.tsx`, a demo on `/dev/components` (404 in production), a test for render, keyboard and axe. Radix for complex behaviour, `class-variance-authority` for variants, `tailwind-merge` for classes. Targets ≥ 44 px; states default, hover, focus-visible, active, disabled, loading, error; light and dark.
+
+Notes:
+- **Textarea** shows a live character counter tied to `lib/limits.ts` (title 5–200, body ≤ 20,000).
+- **Vote control**: upvote and downvote buttons around the score; pressed state shows the current vote; pressing it again removes the vote; pressing the other switches it; disabled with a reason on own answers; each button has an accessible name and the score is announced.
+- **Markdown editor + renderer**: plain textarea with a small toolbar (bold, italic, code, list, link) and a Preview tab; render with a Markdown library and sanitise (no raw HTML). Agree storage format with the backend (plain Markdown text) — Q-6.
+- **File dropzone**: keyboard operable; shows accepted types and 25 MB; validates before upload.
+- **Status chip**: icon + text, never colour only. **AI label**: "AI-ranked" / "Keyword results" badges for search mode.
+
+P2.8: review `/dev/components` at 360 and 1440, light and dark, axe; log and fix issues before `[x]`.
+
+<!-- split: docs/plan/06-shells.md -->
+## 6. Phase 3: Shells and routing
+
+**P3.1 Routes** (MVP rows are built now; the rest are created only in P9):
+
+| Group | MVP routes | Screens |
+| --- | --- | --- |
+| `(public)` | `/` `/register` `/login` `/forgot-password` `/reset-password` `/suspended` `/legal/[doc]` | S-01, S-02, S-05 to S-08 |
+| `(workspace)` | `/home` `/search` `/c` `/c/[code]` `/c/[code]/ask` `/c/[code]/q/[id]` `/c/[code]/resources` `/c/[code]/resources/upload` `/c/[code]/resources/[id]` | S-14 to S-18, S-20 to S-22, S-24 to S-26 |
+| `(admin)` | `/admin/communities` | S-47 (communities tab) |
+| post-MVP | `/register/check-email` `/verify/[token]` `/onboarding/[step]` `/me` `/u/[id]` `/settings` `/c/request` `/groups/**` `/mentors/**` `/mentorships` `/mentor-hub` `/messages/**` `/notifications` `/reputation` `/admin/**` | others |
+
+`lib/features.ts` exports flags (`verification`, `profiles`, `groups`, `mentorship`, `messaging`, `notifications`, `reputation`, `moderation`, `aiSummaries`, `communityRequests`), all `false` for the MVP. Navigation, buttons and tabs read these flags.
+
+**P3.2 Public shell**: logo, Log in / Register, footer links to legal pages.
+**P3.3 Workspace shell**: top bar (logo, global search, avatar menu with name, role and Log out); sidebar on desktop: Home, My Courses (expandable), Browse courses, Admin (admins only); bottom tabs on mobile: Home, Courses, Search, Menu. Skip link. Bell, Groups, Mentors and Messages are hidden until their flags turn on.
+**P3.4 Admin shell**: distinct "Administrator" header and navigation, link back to the workspace.
+**P3.5 Guards**: see 3.2. Admin routes check the role server-side and render 403 otherwise. Suspended → `/suspended`.
+**P3.6** `loading.tsx` skeletons, `error.tsx` with retry, `not-found.tsx`, offline banner, and a "Starting the server, this can take up to a minute" state when `/api/v1/health` is slow on first load.
+
+<!-- split: docs/plan/07-data.md -->
+## 7. Phase 4: Data layer
+
+**P4.1 CONTRACT.md**: conventions (3.3) + one section per MVP route group: Auth (Better Auth endpoints used), Communities, Q&A, Resources, Search, Health. Follow 3.4. Backend P1 (health, storage) is built; P2 onward may be DRAFT.
+
+**P4.2 `lib/api/client.ts`**: `fetch` to same-origin `/api/v1`, `credentials: 'include'`, JSON, 30 s timeout with AbortController, typed `ApiError { status, code, message, details? }`, one retry for GETs on network errors only, 401 handler (3.2), 429 handler (lockout or AI quota). `lib/api/error-codes.ts` and `lib/limits.ts` mirror the backend constants with a comment naming the source commit.
+
+**P4.3 Auth**: `lib/auth/client.ts` (Better Auth client), `useCurrentUser()` (name, email, role, status), `requireRole` helper for server layouts, sign-out that clears the query cache.
+
+**P4.4 Query**: `QueryClientProvider`, `staleTime` 30 s default, keys in `lib/api/keys.ts`, an invalidation map (e.g. new answer → thread + question list; join → My Courses + community). Optimistic updates only for votes, accept and join/leave, with rollback.
+
+**P4.5 MSW**: handlers per route group in `mocks/handlers/`, shapes from CONTRACT.md, seed data in `mocks/data/` (generic course codes such as CS-212, no university names), includes Better Auth endpoints. State switches by query string `?mock=empty|error|slow|quota|fallback|locked` so every state can be shown and tested.
+
+**P4.6 Upload helper**: `XMLHttpRequest`-based multipart upload (fetch has no upload progress) with progress events, cancel, and retry against the same resource id; validates type and size first using `lib/limits.ts`.
+
+<!-- split: docs/plan/08-mvp-features.md -->
+## 8. MVP features (P5 to P8)
+
+### 8.1 Recipe for every Build task
+1. Read the screen rows (`SCREENS.md`, `UI_Specification.md`) and PNGs; build only the MVP parts in the task note below; anything else is hidden by flags, not drawn disabled.
+2. List states at the top of the PR description.
+3. Confirm the route group in CONTRACT.md (DRAFT is fine for Build); MSW handlers exist.
+4. Code in `features/<area>/` (`components/`, `hooks/`, `api.ts`, `schemas.ts`); route files stay thin.
+5. Tests: schemas and hooks (unit), each state (component + axe), main action (Playwright, mocks).
+6. Check 360 and 1440, keyboard only, dark mode.
+7. Self-review: FR ids · all states · tokens only · labels, focus, 44 px, Esc · no overflow at 360 · copy rules · errors say what happened and what to do · no console errors.
+
+### 8.2 Recipe for every Wire task
+1. Check the backend phase is done (ask the user or read only that phase's section of the backend progress checklist in `../educonnect-backend/docs/`). If not, mark `[!] waiting B-Pn` and pick the next unblocked task.
+2. Re-sync the route group (3.4); fix types, schemas and mocks.
+3. Run the backend locally (Hassan's README), set `BACKEND_ORIGIN`, run `pnpm e2e:live` for the area. Fix frontend issues; report backend issues to the user as a short list for Hassan (do not work around a backend bug silently).
+4. Update CONTEXT.md backend status line.
+
+### 8.3 Task notes (MVP only)
+
+| Task | Build exactly this |
 | --- | --- |
-| P5.1 | Register: name, email, password + strength meter, role Student / Peer Mentor, Terms checkbox (records version). No affiliation step. Check-email: resend with cooldown. Verify: success → login; expired → resend. |
-| P5.2 | Login: one generic error, focus moves to it; after 5 failures show 15-min lockout timer. Suspended page shows reason. Legal pages: long-form readable layout. |
-| P5.3 | 3-step stepper with Skip: courses (search by code), profile basics, suggestions (communities, mentors). |
-| P5.4 | Per-field visibility toggles; avatar JPG/PNG with crop; public profile shows only visible fields + Message, Block, Report. |
-| P5.5 | Notification prefs by type, DM privacy, presence, theme, password, delete account (confirm dialog). |
-| P5.6–5.7 | Search ranks by meaning; "Summarise results" → AI label + source links; keyword-fallback banner when AI is down; daily AI limit message; no-results suggestions. |
-| P5.8 | Join/leave with confirm; only members post; request community form. |
-| P5.9 | Ask: guidelines modal first time; similar threads panel while typing (debounced); AI tags editable; draft autosave (localStorage); limits from `lib/limits.ts`. |
-| P5.10 | Upvote only; accept (author); verify (Peer Mentor/Admin, FR-117); comments; AI thread summary with Report; held state visible only to author with Edit/Delete. |
-| P5.11 | Two-step upload (request URL → upload to storage → confirm); progress; retry keeps metadata; similar-file dialog; inline preview for PDF/images. |
-| P5.12–5.13 | Unique name check; join type open/approval; public/private (FR-116); goals with progress; AI-extracted tasks need accept. |
-| P5.14 | Reject past start; Jitsi room from backend room link via `@jitsi/react-sdk`; audio-only / chat-only switches; permission-denied state; end page: optional check-in, AI summary labelled. |
-| P5.15–5.16 | Only verified mentors listed; request disabled without free slot; duplicate pending blocked; 72-h expiry countdown; rate after completion; mentor hub availability grid with slot validation; unverified mentor → verification CTA. |
-| P5.17 | Real-time: sent/read marks, presence, unread counts, disconnected banner + resend; message ≤ 2,000 chars; withdrawn message placeholder. |
-| P5.18 | Grouped by day, filter by type, mark read, deep links; bell badge live via socket. |
-| P5.19 | Privileges locked/unlocked with requirement text (thresholds from API); report reasons; one report per item; block confirm; appeal form on removed content. |
-| P5.20–5.24 | Admin only. Queue with AI reason; Remove needs a reason; keyboard A/R/D, Esc; cannot suspend self or last admin; audit log filters by date, user, action. |
+| P5.1 | S-01 landing (no sign-up CTA claims about features outside the MVP). S-02 register: name, email, password + strength meter, role Student / Peer Mentor, Terms checkbox; on success the user is signed in and goes to `/c` (choose courses). No affiliation, no email step. S-05 login: generic error with focus; lockout message from the error code. S-06 forgot (always shows the same confirmation) and reset (new password twice, success → login). S-07 suspended. S-08 Terms, Privacy, Guidelines as static pages. |
+| P6.1 | S-17 search by name or code, member counts, Join/Open, archived communities not listed. S-18 header with Join/Leave (confirm), member-only Ask and Upload buttons (non-members see "Join to post"), tabs Questions and Resources only. S-14 Home (MVP): greeting, global search, My Courses cards with links, empty state pointing to `/c` (C-6). |
+| P6.2 | Admin list of communities with status, create/edit form (code, name, description), archive with confirm; duplicate code error on the field. |
+| P7.1 | List with sort Recent / Top voted, Unanswered filter, answer count, accepted marker, edited badge, empty state. |
+| P7.2 | Title and body with counters and limits, Markdown preview, autosave draft per course, guidelines link; publishes immediately. No tags, attachments or similar-question panel. |
+| P7.3 | Question, answers (sorted accepted first, then score), comments on question and answers, vote up/down with change and remove (not own), accept/change accepted (question author only), edit (edited badge) and delete (confirm) own posts, "not accepting answers" state, answer box autosave. No verify badge, summary or report. |
+| P8.1 | Resource list per course with type filter, file icon, size, uploader, date; empty state with Upload for members. |
+| P8.2 | Step 1 title, description (optional) → creates the resource; step 2 file pick → upload with progress and cancel; on failure "Retry" keeps step 1 data; success → detail page. Accepted types and 25 MB from `lib/limits.ts`. |
+| P8.3 | Preview inline for PDF, images and MP4 via signed URL; other types show a download button; edit metadata and delete (confirm) for the owner; refresh the signed URL when expired. |
+| P8.4 | Global and per-course search, type filter (Questions, Answers, Resources), results link to their thread or resource; banner when results are keyword-based ("AI search unavailable" or "Daily AI search limit reached, showing keyword results") — needs the backend to say which mode was used (Q-7); S-16 empty state suggests asking a question in a course. |
 
-<!-- split: docs/plan/08-integration.md -->
-## 8. Phase 6: Backend integration
+<!-- split: docs/plan/09-post-mvp.md -->
+## 9. Post-MVP (P9)
 
-1. With Hassan, walk CONTRACT.md one route group at a time; mark CONFIRMED or change it (log each change in DECISIONS.md).
-2. Resolve Q-1 (token storage) and Q-2 (URLs, CORS) before P6.2. Cross-site cookies need `SameSite=None; Secure` and `credentials: 'include'`.
-3. Replace the global mock flag with per-area flags (`NEXT_PUBLIC_MOCK_AREAS=qa,resources`) so areas switch one by one.
-4. For each area: run its e2e against the real API on a preview deployment; fix mismatches in the client, not by loosening types.
-5. Free-tier hosting sleeps after idle minutes: show a "waking the server" message if the first request takes > 5 s.
+Start only after PQ.7. Each P9 task: confirm with the user and Hassan that the backend part exists or is planned, re-sync its contract, turn on its flag, then follow the Build and Wire recipes. Screen notes from revision 1 still apply:
 
-<!-- split: docs/plan/09-quality.md -->
-## 9. Phase 7: Quality
+- Verification S-03/S-04: resend with cooldown; expired link → resend.
+- Profiles S-10 to S-12: per-field visibility; avatar JPG/PNG with crop. Settings S-13: notification prefs, DM privacy, theme, password, delete account.
+- Q&A extras: Peer Mentor/Admin verification badge (FR-117), attachments, similar-question panel, AI summary with label and report, editable AI tags; held state S-23 visible only to the author.
+- Groups and sessions S-27 to S-34: public/private (FR-116), goals with AI-extracted tasks that need accept, Jitsi via `@jitsi/react-sdk`, audio-only and chat-only modes, past start rejected.
+- Mentorship S-35 to S-39: verified mentors only, duplicate pending blocked, 72-h expiry countdown, availability grid, rating after completion.
+- Messages and notifications S-40, S-41: Socket.IO, sent/read, presence, reconnect + resend, messages ≤ 2,000 chars, withdrawn placeholder; bell badge.
+- Reputation S-42 (thresholds from the API), Report/Block/Appeal S-43.
+- Admin S-44 to S-48: moderation queue with keyboard A/R/D, removal needs a reason, cannot suspend self or the last admin, audit log filters.
 
-**P7.1 E2E** for flows F1–F10 (`docs/design/FLOWS.md`), happy path plus the listed branches, on mobile and desktop projects, against mocks in CI and against the backend before release.
+<!-- split: docs/plan/10-quality-release.md -->
+## 10. MVP quality and release (PQ)
 
-**P7.2 Accessibility**: axe in every e2e page; keyboard-only pass of each flow; screen reader spot check (NVDA + Firefox) of login, ask question, thread, moderation queue; record results in `docs/quality/a11y.md`. Target WCAG 2.1 AA.
-
-**P7.3 Performance**: Lighthouse (mobile) on Home, Thread, Search: Performance ≥ 85, Accessibility ≥ 95. First-load JS per route under 200 KB gzip where possible; lazy-load Jitsi, the editor and PDF preview. Record in `docs/quality/performance.md`, matched to the SRS performance NFRs.
-
-**P7.4 Responsive**: every route at 360, 768, 1440; no horizontal scroll at 360.
-
-**P7.5 Security**: no `dangerouslySetInnerHTML` except sanitised (DOMPurify) rich text; CSP and security headers in `next.config`; tokens never in localStorage; external links `rel="noopener"`; file type checks client and server side.
-
-**P7.6 Trace**: `docs/quality/trace.md`: FR id → screen → component/test file. Any FR without a test is listed as a gap.
-
-Do not run or claim user testing; NFR-23 stays a future target.
-
-<!-- split: docs/plan/10-release.md -->
-## 10. Phase 8: Release
-
-**P8.1** Merge to `main`, production deploy on Vercel, smoke e2e against production, tag `v1.0.0`.
-**P8.2** README: what it is, stack, setup, env vars, scripts, mock mode, folder map, contribution rules; `docs/DEPLOY.md` final.
-**P8.3** Evidence for the FYP report in `docs/evidence/`: screenshots per screen from the built app, CI run links, test counts, Lighthouse reports, a11y results, trace table. Only real results; no invented numbers.
+**PQ.1** Playwright live run of the backend plan's smoke flow (register → log in → reset → log out; admin creates course → student joins; ask, answer, comment, vote, accept; upload, retry, preview, download; semantic search and keyword fallback), on mobile and desktop.
+**PQ.2** axe on every page in e2e; keyboard-only pass of each flow; NVDA + Firefox spot check of login, ask, thread, upload; results in `docs/quality/a11y.md` (WCAG 2.1 AA target).
+**PQ.3** Lighthouse mobile on Home, Thread, Search: Performance ≥ 85, Accessibility ≥ 95; first-load JS ≤ 200 KB gzip per route where possible; lazy-load the Markdown preview and media preview. Results in `docs/quality/performance.md`.
+**PQ.4** Every MVP route at 360, 768, 1440: no horizontal scroll at 360.
+**PQ.5** No auth data in JS storage; sanitised Markdown; CSP and headers; external links `noopener`; file checks client-side (backend checks again); no secrets in the client bundle (`NEXT_PUBLIC_` review).
+**PQ.6** `docs/quality/trace.md`: MVP FR id → screen → component/test. Gaps listed.
+**PQ.7** Human-approved production deploy: Vercel (frontend) with `BACKEND_ORIGIN` pointing at Render; backend `trustedOrigins` includes the production URL; smoke test; tag `v0.1.0-mvp`; evidence (screenshots, CI links, test counts, Lighthouse, a11y) in `docs/evidence/`. Real results only. No user testing is run or claimed.
 
 <!-- split: docs/plan/11-git.md -->
 ## 11. Git workflow
 
-- Branch per task group: `feat/p5-9-ask-question`, `chore/…`, `fix/…`. Conventional commits.
-- PR into `main` with CI green; the backend developer reviews contract changes, the frontend developer reviews UI.
-- Small PRs (one tracker task or a few related ones). Screenshots at 360 and 1440 in the PR description.
+- Branch per task: `feat/p7-3-thread`, `chore/…`, `fix/…`. Conventional commits.
+- Claude Code commits on the task branch; the user pushes and merges after review (the backend repo requires approval even for commits; the frontend allows local commits so work is not lost).
+- PR into `main` with CI green and screenshots at 360 and 1440. Hassan reviews CONTRACT.md changes; Muneeb reviews UI.
+- Commits and pushes use only the repo owner's name and email; no Claude co-author trailers or "Generated with Claude" lines (also set by `"includeCoAuthoredBy": false` in `.claude/settings.json`).
 - Never commit `.env*` (except `.env.example`), build output, or `CLAUDE.local.md`.
