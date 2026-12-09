@@ -16,6 +16,7 @@ Format: date · decision · why. Close a C-/Q- line by moving it to Decisions wi
 
 - 2026-12-09 · SRS conformed to the backend MVP: votes +1/−1, changeable and removable, not on own answers (FR-029, FR-030, BR-3, NFR-27); no ZIP (FR-044, TBD-4); closed or locked questions refuse answers (FR-026); EIR-16 names Better Auth. Email verification and post-MVP text unchanged · user decision
 
+- 2026-12-09 · Env: BACKEND_ORIGIN falls back to http://localhost:4000 outside production and is required in production unless NEXT_PUBLIC_API_MOCK=1; `typecheck` sets the mock flag because `next typegen` runs with NODE_ENV=production · CSP keeps script-src unsafe-inline (Next hydration) until a nonce proxy is added; camera/microphone blocked until post-MVP session rooms
 - 2026-12-09 · e2e (mocks) runs against `next build` + `next start` with NEXT_PUBLIC_API_MOCK=1; `pnpm e2e:live` sets E2E_LIVE=1 and runs only e2e/live against `next dev` · cross-env added for Windows
 - 2026-12-09 · vitest-axe runs with color-contrast off (jsdom has no layout); contrast is checked by @axe-core/playwright in e2e
 - 2026-12-09 · Import order uses eslint-plugin-simple-import-sort · eslint-plugin-import 2.32 (bundled in eslint-config-next) crashes on ESLint 10 for import/order
