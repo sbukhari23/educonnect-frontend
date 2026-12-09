@@ -24,9 +24,18 @@
   --tint-warning: #b453091a;
   --tint-danger: #b91c1c14;
 
-  --space-4: 4px; --space-8: 8px; --space-12: 12px; --space-16: 16px;
-  --space-24: 24px; --space-32: 32px; --space-48: 48px; --space-64: 64px;
-  --radius-input: 6px; --radius-control: 8px; --radius-sheet: 12px; --radius-full: 9999px;
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-48: 48px;
+  --space-64: 64px;
+  --radius-input: 6px;
+  --radius-control: 8px;
+  --radius-sheet: 12px;
+  --radius-full: 9999px;
 
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;

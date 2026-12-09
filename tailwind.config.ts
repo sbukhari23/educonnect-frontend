@@ -9,12 +9,22 @@ const config: Config = {
   theme: {
     // Only the 4-px scale is allowed; no raw spacing values.
     spacing: {
-      0: "0", 1: v("space-4"), 2: v("space-8"), 3: v("space-12"), 4: v("space-16"),
-      6: v("space-24"), 8: v("space-32"), 12: v("space-48"), 16: v("space-64"),
+      0: "0",
+      1: v("space-4"),
+      2: v("space-8"),
+      3: v("space-12"),
+      4: v("space-16"),
+      6: v("space-24"),
+      8: v("space-32"),
+      12: v("space-48"),
+      16: v("space-64"),
     },
     borderRadius: {
-      none: "0", input: v("radius-input"), control: v("radius-control"),
-      sheet: v("radius-sheet"), full: v("radius-full"),
+      none: "0",
+      input: v("radius-input"),
+      control: v("radius-control"),
+      sheet: v("radius-sheet"),
+      full: v("radius-full"),
     },
     fontFamily: { sans: [v("font-sans")], mono: [v("font-mono")] },
     fontSize: {
@@ -31,7 +41,11 @@ const config: Config = {
     colors: {
       transparent: "transparent",
       primary: { 600: v("primary-600"), 700: v("primary-700") },
-      content: { primary: v("text-primary"), secondary: v("text-secondary"), "on-primary": v("text-on-primary") },
+      content: {
+        primary: v("text-primary"),
+        secondary: v("text-secondary"),
+        "on-primary": v("text-on-primary"),
+      },
       border: { control: v("border-control"), divider: v("border-divider") },
       success: v("success-700"),
       warning: v("warning-700"),
@@ -40,8 +54,18 @@ const config: Config = {
       verified: v("verified-700"),
       canvas: v("bg-canvas"),
       surface: v("bg-surface"),
-      overlay: { hover: v("overlay-hover"), pressed: v("overlay-pressed"), strong: v("overlay-strong"), scrim: v("overlay-scrim") },
-      tint: { primary: v("tint-primary"), success: v("tint-success"), warning: v("tint-warning"), danger: v("tint-danger") },
+      overlay: {
+        hover: v("overlay-hover"),
+        pressed: v("overlay-pressed"),
+        strong: v("overlay-strong"),
+        scrim: v("overlay-scrim"),
+      },
+      tint: {
+        primary: v("tint-primary"),
+        success: v("tint-success"),
+        warning: v("tint-warning"),
+        danger: v("tint-danger"),
+      },
     },
     extend: {},
   },

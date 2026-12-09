@@ -3,6 +3,7 @@
 Next.js (App Router) + TypeScript strict + Tailwind v3 web client for EduConnect, a course-based peer-learning platform. Backend: separate Express 5 API with Better Auth (Hassan), at `../educonnect-backend` (read-only for you). This repo is frontend only.
 
 ## Session start (in order, then stop reading)
+
 1. `CONTEXT.md` (whole file, short).
 2. `docs/TRACKER.md`: first `[~]` task, else first `[ ]` task whose dependencies are met. Note the plan file it cites.
 3. That ONE plan file in `docs/plan/`; only the task's section (grep / line ranges).
@@ -10,9 +11,10 @@ Next.js (App Router) + TypeScript strict + Tailwind v3 web client for EduConnect
 5. API detail: `docs/api/CONTRACT.md` (grep the route group). If a route is DRAFT or missing, sync it from `../educonnect-backend` per plan 3.4.
 6. Behaviour unclear: `grep -n "FR-0xx" docs/specs/SRS.md`, read only those lines. Never load a whole spec.
 7. `docs/DECISIONS.md` only when the task touches a conflict (`C-`) or question (`Q-`) id (grep).
-Then state in one line which task you are starting, and start.
+   Then state in one line which task you are starting, and start.
 
 ## Token rules
+
 - Never read folders "for context", never re-read a file this session, never print file contents back.
 - grep/rg + line ranges. Never open node_modules, .next, lockfiles, coverage, or the backend's node_modules/dist.
 - Run only tests for files you changed; full suite at phase ends.
@@ -20,6 +22,7 @@ Then state in one line which task you are starting, and start.
 - Replies: what changed, what's next, what needs a human. No recaps.
 
 ## Code rules
+
 - Design tokens only (Tailwind theme classes). No raw hex, no arbitrary values, 4-px spacing scale.
 - Reuse `components/ui`; new primitives go there.
 - Auth only via `lib/auth/client.ts` (Better Auth client). Other API calls only via `lib/api/client.ts`; server state via TanStack Query hooks in `features/<area>/api.ts`.
@@ -33,12 +36,15 @@ Then state in one line which task you are starting, and start.
 - Conflicts between sources: follow the order in the plan header and log a `C-` line in DECISIONS.md.
 
 ## Git identity
+
 Commits and pushes carry only the repo owner's git identity (the existing `git config user.name`/`user.email`; never change it or pass `--author`). No Claude attribution anywhere: no `Co-Authored-By` trailers, no "Generated with Claude" lines, in commits, PR descriptions or code comments.
 
 ## Never
+
 Edit the backend repo; commit secrets or `.env*` (except `.env.example`); push, merge or force-push without the user's approval; delete or skip tests to pass; disable lint/type rules without a DECISIONS line; build post-MVP features before P9 unless the user asks.
 
 ## End of every task
+
 1. typecheck + lint + related tests pass.
 2. TRACKER status (`[x]`, or `[!] reason`); CONTEXT.md only if a fact changed; one LOG line.
 3. Commit on the task branch with a conventional message. Do not push; tell the user it is ready. Stop.
