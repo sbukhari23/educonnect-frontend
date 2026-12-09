@@ -6,4 +6,4 @@ Format: date · done · next · human needed. Keep the last 15 lines; fold older
 2026-12-09 · P0.10 plan revision 2 (backend MVP alignment, Better Auth, MVP/post-MVP split) · next P1.1 · human: commit + push; clone educonnect-backend next to this repo; send C-1..C-6, Q-2..Q-7 to Hassan
 Old plan files to delete (P0.11): docs/plan/03-scaffold.md 04-ui-kit.md 05-shells.md 06-data.md 07-features.md 08-integration.md 09-quality.md 10-release.md
 2026-12-09 · SRS conformed to backend MVP (votes, ZIP, closed state, Better Auth); docs/specs/SRS.md regenerated; plan and tracker updated for up/down votes · next P1.1 · human: commit + push
-2026-12-09 · P0.11 settings + old plan files removed (chore/p0-11) · next P1.1 · human: commit + push
+2026-12-09 · P0.11 settings + old plan files removed (chore/p0-11); P1.1 Next 16.5.1 app scaffolded, typecheck/lint/build pass; backend cloned, CONTEXT updated · next P1.2 Tailwind v3 + tokens · human: commit + push both branches; run pnpm approve-builds if pnpm warns

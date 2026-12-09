@@ -16,6 +16,7 @@ Format: date · decision · why. Close a C-/Q- line by moving it to Decisions wi
 
 - 2026-12-09 · SRS conformed to the backend MVP: votes +1/−1, changeable and removable, not on own answers (FR-029, FR-030, BR-3, NFR-27); no ZIP (FR-044, TBD-4); closed or locked questions refuse answers (FR-026); EIR-16 names Better Auth. Email verification and post-MVP text unchanged · user decision
 
+- 2026-12-09 · Scaffold versions: Next.js 16.5.1, React 19.3.1, TypeScript 5, ESLint 10, pnpm 12.18 (Node 22 pinned in .nvmrc, runs on local Node 24) · create-next-app defaults; scaffolded in a temp folder and copied because the repo already held README/CLAUDE/CONTEXT; `docs` excluded from tsconfig, typecheck runs `next typegen` first (LayoutProps)
 ## Conflicts (raise with Hassan)
 - C-4 · Terms acceptance: SDS stores terms version and time; backend adds only role and status. Frontend shows the checkbox; ask if the backend records it
 - C-5 · MVP drops email verification and moderation (FR-003, BR-1, SS-9). Frontend follows; SRS stays the full target

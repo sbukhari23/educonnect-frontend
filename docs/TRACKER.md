@@ -4,7 +4,7 @@
 - [x] P0.10 Plan revision 2 (backend MVP alignment)
 - [x] P0.11 Replace .claude/settings.json with the version in docs/plan/01-templates.md section 1.4; delete the 8 old plan files listed in docs/LOG.md
 ## P1 Scaffold and tooling → 04-scaffold.md
-- [ ] P1.1 Next.js app (TS, App Router, ESLint, pnpm, Node 22)
+- [x] P1.1 Next.js app (TS, App Router, ESLint, pnpm, Node 22)
 - [ ] P1.2 Tailwind v3 + tokens.css + fonts
 - [ ] P1.3 Lint, format, strict TS, aliases, scripts, no-arbitrary-values check
 - [ ] P1.4 Vitest + Testing Library + vitest-axe
