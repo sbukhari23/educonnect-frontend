@@ -12,3 +12,4 @@ Old plan files to delete (P0.11): docs/plan/03-scaffold.md 04-ui-kit.md 05-shell
 2026-12-09 · P1.4 Vitest 5 + jsdom + Testing Library + user-event + vitest-axe, smoke test passes · next P1.5 · human: none
 2026-12-09 · P1.5 Playwright mobile-360 + desktop-1440 (mocks, build+start) + live project, axe; 4 e2e pass; live not run (needs backend) · next P1.6 · human: none
 2026-12-09 · P1.6 Zod env (lib/env.ts), /api rewrite to BACKEND_ORIGIN (skipped with mocks), security headers + CSP, .env.example; check + e2e pass · next P1.7 · human: none
+2026-12-09 · P1.7 GitHub Actions CI (check, build, e2e mocks), unverified until pushed · next P1.8 Vercel (human) · human: push branches, open PR, connect Vercel

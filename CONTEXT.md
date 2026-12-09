@@ -4,7 +4,7 @@ Updated: 2026-12-09 after P0.10 (plan revision 2)
 
 ## Status
 
-Phase: P1 · Next task: P1.1 · Blocked: none
+Phase: P1 · Next task: P1.8 (Vercel, human step) then P2.1 · Blocked: none
 Backend MVP progress (from Hassan's docs/progress.md at backend commit a7a0477, checked 2026-12-09): P1 foundation done · P2 auth todo · P3 communities todo · P4 Q&A todo · P5 search todo · P6 resources todo. Clone: D:/FYP/educonnect-backend (read-only).
 
 ## Stack

@@ -35,7 +35,9 @@ export default defineConfig({
   webServer: process.env.E2E_BASE_URL
     ? undefined
     : {
-        command: live ? `pnpm dev --port ${PORT}` : `pnpm build && pnpm start --port ${PORT}`,
+        command: live
+          ? `pnpm dev --port ${PORT}`
+          : `${process.env.E2E_PREBUILT ? "" : "pnpm build && "}pnpm start --port ${PORT}`,
         url: baseURL,
         reuseExistingServer: !process.env.CI,
         timeout: 240_000,

@@ -10,7 +10,7 @@
 - [x] P1.4 Vitest + Testing Library + vitest-axe
 - [x] P1.5 Playwright + axe (mock and live projects)
 - [x] P1.6 Env validation + /api rewrite to BACKEND_ORIGIN + security headers
-- [ ] P1.7 GitHub Actions CI
+- [x] P1.7 GitHub Actions CI
 - [ ] P1.8 Vercel project (human step) → docs/DEPLOY.md
 ## P2 UI kit → 05-ui-kit.md
 - [ ] P2.1 /dev/components gallery (dev only)
