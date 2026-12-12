@@ -1,11 +1,13 @@
 # Backend sync report
 
 - **Backend commit reviewed:** `073679c` (main, Phases 1–3)
-- **Frontend commit:** `8167915` (branch `chore/spec-sync`)
+- **Frontend commit:** `7c12fc5` (branch `chore/spec-sync`)
 - **Date:** 2026-12-12
 - **Compared with:** SRS v1.0 and SDS v1.0 (December 2026), `docs/specs/` in the frontend repo
 
 The review was done by reading the code. The backend tests were not run and nothing in the backend was changed. The role problem (row 1) was also reproduced in a separate throwaway project using `better-auth` 1.7.30 with the same options and an in-memory database.
+
+**Second check (2026-12-12):** `git pull` brought no new commits, so the backend is still at `073679c`. No rows are resolved yet. The backend docs were read in full for the parts not covered before; that added row 16 and one line in section 1.
 
 ## Fix first
 
@@ -21,6 +23,8 @@ The review was done by reading the code. The backend tests were not run and noth
 | `docs/database.md` lines 5, 26–31, 209 and `docs/erd/*.png` | 32 tables, old figures and page numbers, `EduConnect_Schema.sql` note | 33 tables, 277 columns, 67 foreign keys; includes `auth_account` |
 | `AGENTS.md` line 125 | "full 32-table ERDs" | 33 tables |
 | `docs/implementation_plan.md` line 20, `docs/decisions.md` line 26 | "SDS custom JWT + `user_session` + `auth_token`" design | The SDS now specifies Better Auth database sessions |
+
+`docs/api-specification.md` also says sign-up and sign-in return `{ user, session, token }`. With `better-auth` 1.7.30, sign-up returns `{ token, user }` and sign-in `{ redirect, token, user }`; only `get-session` returns `session`.
 
 Also new in v1.0: SRS Appendix C (traceability) and SDS section 3.2 (scalability).
 
@@ -43,6 +47,7 @@ Also new in v1.0: SRS Appendix C (traceability) and SDS section 3.2 (scalability
 | 13 | Sign-up errors have no field names | FR-002 | `auth.config.ts:128-150` returns only the first message | Return the field with each error if possible | Minor |
 | 14 | Messages outside the central file | NFR-45 | `auth.config.ts:29-41` has inline message text | Move to `src/constants/messages.ts` | Minor |
 | 15 | Membership `interest` | FR-013, SDS `community_membership.interest` | No column | Add with profiles (post-MVP) | Minor |
+| 16 | Question attachments | FR-025 (optional attachments), SDS `stored_file.post_id` | Phase 4 of the plan has no attachments | Add to Phase 4 or 6, or note it as post-MVP | Minor |
 
 ### Planned work compared with the final documents
 
