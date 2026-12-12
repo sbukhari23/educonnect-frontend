@@ -25,17 +25,20 @@ Format: date · decision · why. Close a C-/Q- line by moving it to Decisions wi
 - 2026-12-09 · Fonts: next/font Inter and JetBrains Mono set --font-inter/--font-jetbrains-mono; globals.css re-points --font-sans/--font-mono after tokens.css so tokens.css stays untouched · tokens.css is generated from Figma
 - 2026-12-09 · Scaffold versions: Next.js 16.5.1, React 19.3.1, TypeScript 5, ESLint 10, pnpm 12.18 (Node 22 pinned in .nvmrc, runs on local Node 24) · create-next-app defaults; scaffolded in a temp folder and copied because the repo already held README/CLAUDE/CONTEXT; `docs` excluded from tsconfig, typecheck runs `next typegen` first (LayoutProps)
 - 2026-12-12 · SRS and SDS finalised (v1.0, December 2026); backend follows them. Password hashing stays bcrypt or Argon2 (NFR-14): Better Auth must be configured with one of them; credentials live in auth_account (SDS Table 5.3, Figure 5.2) · closes C-7
+- 2026-12-12 · API synced from backend 073679c: auth base path is /api/v1/auth; lists use page/limit (max 50) with meta {page, limit, total} · closes Q-5; see docs/api/CONTRACT.md
+- 2026-12-12 · Errors: app routes use {success:false, error:{code,message,details}}; Better Auth routes return {message, code?}; 429 = lockout, 403 = suspended or not a member, 409 = duplicate code · closes Q-4 for built routes (AI quota comes with Phase 5)
+- 2026-12-12 · Password reset (FR-009) moves behind a flag until the backend enables it (its DEC-04) · follows C-8
 
 ## Conflicts (raise with Hassan)
-- C-4 · Terms acceptance: SDS stores terms version and time; backend adds only role and status. Frontend shows the checkbox; ask if the backend records it
+- C-4 · NFR-35 requires recording the accepted Terms/Privacy version and time (SDS terms_version, terms_accepted_at); backend records neither and has no plan for it. Frontend keeps the checkbox
 - C-5 · MVP drops email verification and moderation (FR-003, BR-1, SS-9). Frontend follows; SRS stays the full target
 - C-6 · No endpoint for recent/unanswered questions across a user's courses; MVP Home shows My Courses and search. Ask for a feed endpoint
-
+- C-8 · SRS FR-009 password reset is not enabled in the backend MVP; the frontend MVP had planned it. Now flagged off (needs team decision to bring it into the MVP)
+- C-9 · Security and doc mismatches found in the backend review (role self-escalation, scrypt instead of bcrypt/Argon2, and others): see docs/BACKEND_SYNC_REPORT.md
 
 ## Open questions
-- Q-2 · Backend origins per environment (local port, Render URL) for BACKEND_ORIGIN
-- Q-3 · Better Auth settings: basePath (default /api/auth?), trustedOrigins to include frontend local/preview/production origins, password reset email link must open the frontend /reset-password?token=
-- Q-4 · Error codes and HTTP status for lockout (with time left?), suspended account, AI quota exceeded, not a member, duplicate code
-- Q-5 · Pagination style (page/limit or cursor) and parameter names for lists
+- Q-2 · Backend URL on Render for BACKEND_ORIGIN (local is http://localhost:4000)
+- Q-3 · CORS_ORIGIN is a single origin and is the only trusted origin: how will Vercel preview URLs be allowed?
 - Q-6 · Post body format: plain Markdown text stored as-is? (frontend renders sanitised Markdown)
 - Q-7 · Search response must say which mode ran (semantic or keyword) and why (AI unavailable or quota used), ideally with remaining quota
+- Q-8 · Can auth errors carry stable codes (lockout, suspended) and the remaining lockout time? Today only the HTTP status and English message

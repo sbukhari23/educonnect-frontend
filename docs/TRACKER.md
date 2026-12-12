@@ -36,8 +36,8 @@
 - [ ] P4.5 MSW handlers + seed data for all MVP groups, state switches
 - [ ] P4.6 Upload helper with progress, cancel and retry
 ## P5 MVP Auth → 08-mvp-features.md (needs B-P2 to wire)
-- [ ] P5.1 Build S-01 Landing, S-02 Register, S-05 Log in, S-06 Forgot + reset, S-07 Suspended, S-08 Legal (mocks)
-- [ ] P5.2 Wire auth to backend; e2e live: register → log in → reset → log out; lockout; 401/403 handling
+- [ ] P5.1 Build S-01 Landing, S-02 Register, S-05 Log in, S-07 Suspended, S-08 Legal (mocks)
+- [ ] P5.2 Wire auth to backend; e2e live: register → log in → log out; lockout; 401/403 handling
 ## P6 MVP Communities → 08-mvp-features.md (needs B-P3 to wire)
 - [ ] P6.1 Build S-17 Browse, S-18 Community home (Q&A and Resources tabs), My Courses in nav, S-14 Home (MVP)
 - [ ] P6.2 Build admin communities: create, edit, archive (S-47 communities tab)
@@ -63,7 +63,7 @@
 - [ ] PQ.6 Requirement trace (MVP FRs)
 - [ ] PQ.7 Production deploy (Vercel + Render + Supabase), smoke test, tag v0.1.0-mvp
 ## P9 Post-MVP (only after PQ.7, one area at a time, each needs its backend phase) → 09-post-mvp.md
-- [ ] P9.1 Email verification S-03, S-04 + affiliation (when backend adds it)
+- [ ] P9.1 Email verification S-03, S-04, password reset S-06 + affiliation (when backend adds them)
 - [ ] P9.2 Profiles, onboarding, settings S-09 to S-13
 - [ ] P9.3 Community requests S-19; Q&A extras: verification badge, attachments, similar questions, AI summary, auto-tags
 - [ ] P9.4 Moderation for authors S-23, report/block/appeal S-43

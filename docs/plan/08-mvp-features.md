@@ -19,7 +19,7 @@
 
 | Task | Build exactly this |
 | --- | --- |
-| P5.1 | S-01 landing (no sign-up CTA claims about features outside the MVP). S-02 register: name, email, password + strength meter, role Student / Peer Mentor, Terms checkbox; on success the user is signed in and goes to `/c` (choose courses). No affiliation, no email step. S-05 login: generic error with focus; lockout message from the error code. S-06 forgot (always shows the same confirmation) and reset (new password twice, success → login). S-07 suspended. S-08 Terms, Privacy, Guidelines as static pages. |
+| P5.1 | S-01 landing (no sign-up CTA claims about features outside the MVP). S-02 register: name, email, password + strength meter, role Student / Peer Mentor, Terms checkbox; on success the user is signed in and goes to `/c` (choose courses). No affiliation, no email step. S-05 login: generic error with focus; lockout message on HTTP 429. S-06 forgot and reset are post-MVP (C-8): not built, no link on S-05. S-07 suspended. S-08 Terms, Privacy, Guidelines as static pages. |
 | P6.1 | S-17 search by name or code, member counts, Join/Open, archived communities not listed. S-18 header with Join/Leave (confirm), member-only Ask and Upload buttons (non-members see "Join to post"), tabs Questions and Resources only. S-14 Home (MVP): greeting, global search, My Courses cards with links, empty state pointing to `/c` (C-6). |
 | P6.2 | Admin list of communities with status, create/edit form (code, name, description), archive with confirm; duplicate code error on the field. |
 | P7.1 | List with sort Recent / Top voted, Unanswered filter, answer count, accepted marker, edited badge, empty state. |

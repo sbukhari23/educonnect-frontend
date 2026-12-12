@@ -1,6 +1,6 @@
 ## 10. MVP quality and release (PQ)
 
-**PQ.1** Playwright live run of the backend plan's smoke flow (register → log in → reset → log out; admin creates course → student joins; ask, answer, comment, vote, accept; upload, retry, preview, download; semantic search and keyword fallback), on mobile and desktop.
+**PQ.1** Playwright live run of the backend plan's smoke flow (register → log in → log out; admin creates course → student joins; ask, answer, comment, vote, accept; upload, retry, preview, download; semantic search and keyword fallback), on mobile and desktop.
 **PQ.2** axe on every page in e2e; keyboard-only pass of each flow; NVDA + Firefox spot check of login, ask, thread, upload; results in `docs/quality/a11y.md` (WCAG 2.1 AA target).
 **PQ.3** Lighthouse mobile on Home, Thread, Search: Performance ≥ 85, Accessibility ≥ 95; first-load JS ≤ 200 KB gzip per route where possible; lazy-load the Markdown preview and media preview. Results in `docs/quality/performance.md`.
 **PQ.4** Every MVP route at 360, 768, 1440: no horizontal scroll at 360.

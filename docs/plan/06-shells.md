@@ -4,7 +4,7 @@
 
 | Group | MVP routes | Screens |
 | --- | --- | --- |
-| `(public)` | `/` `/register` `/login` `/forgot-password` `/reset-password` `/suspended` `/legal/[doc]` | S-01, S-02, S-05 to S-08 |
+| `(public)` | `/` `/register` `/login` `/forgot-password` `/reset-password` `/suspended` `/legal/[doc]` | S-01, S-02, S-05, S-07, S-08 (S-06 post-MVP) |
 | `(workspace)` | `/home` `/search` `/c` `/c/[code]` `/c/[code]/ask` `/c/[code]/q/[id]` `/c/[code]/resources` `/c/[code]/resources/upload` `/c/[code]/resources/[id]` | S-14 to S-18, S-20 to S-22, S-24 to S-26 |
 | `(admin)` | `/admin/communities` | S-47 (communities tab) |
 | post-MVP | `/register/check-email` `/verify/[token]` `/onboarding/[step]` `/me` `/u/[id]` `/settings` `/c/request` `/groups/**` `/mentors/**` `/mentorships` `/mentor-hub` `/messages/**` `/notifications` `/reputation` `/admin/**` | others |
