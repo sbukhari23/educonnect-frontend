@@ -28,16 +28,18 @@ Format: date · decision · why. Close a C-/Q- line by moving it to Decisions wi
 - 2026-12-12 · API synced from backend 073679c: auth base path is /api/v1/auth; lists use page/limit (max 50) with meta {page, limit, total} · closes Q-5; see docs/api/CONTRACT.md
 - 2026-12-12 · Errors: app routes use {success:false, error:{code,message,details}}; Better Auth routes return {message, code?}; 429 = lockout, 403 = suspended or not a member, 409 = duplicate code · closes Q-4 for built routes (AI quota comes with Phase 5)
 - 2026-12-12 · Password reset (FR-009) moves behind a flag until the backend enables it (its DEC-04) · follows C-8
+- 2026-12-12 · MVP has no email verification (backend DEC-04) and publishes content at once, keeping post.status for moderation later (DEC-05); SRS FR-003, BR-1 and SS-9 remain the full target · closes C-5
+- 2026-12-12 · Backend DEC-07/DEC-08: files are private, previewed and downloaded by signed URL (300 s, so refresh on expiry); app routes use the success/error envelope, Better Auth routes do not · frontend follows
+- 2026-12-12 · Backend trusts and allows one origin, CORS_ORIGIN, default http://localhost:3000 (setup.md) · run the frontend on port 3000 against a local backend
 
 ## Conflicts (raise with Hassan)
 - C-4 · NFR-35 requires recording the accepted Terms/Privacy version and time (SDS terms_version, terms_accepted_at); backend records neither and has no plan for it. Frontend keeps the checkbox
-- C-5 · MVP drops email verification and moderation (FR-003, BR-1, SS-9). Frontend follows; SRS stays the full target
 - C-6 · No endpoint for recent/unanswered questions across a user's courses; MVP Home shows My Courses and search. Ask for a feed endpoint
-- C-8 · SRS FR-009 password reset is not enabled in the backend MVP; the frontend MVP had planned it. Now flagged off (needs team decision to bring it into the MVP)
+- C-8 · SRS FR-009 password reset is deferred by the backend (DEC-04); the frontend hides it behind a flag. Waiting for the team to confirm it stays post-MVP
 - C-9 · Security and doc mismatches found in the backend review (role self-escalation, scrypt instead of bcrypt/Argon2, and others): see docs/BACKEND_SYNC_REPORT.md
 
 ## Open questions
-- Q-2 · Backend URL on Render for BACKEND_ORIGIN (local is http://localhost:4000)
+- Q-2 · Backend URL on Render for BACKEND_ORIGIN (still TBD in backend setup.md; local is http://localhost:4000)
 - Q-3 · CORS_ORIGIN is a single origin and is the only trusted origin: how will Vercel preview URLs be allowed?
 - Q-6 · Post body format: plain Markdown text stored as-is? (frontend renders sanitised Markdown)
 - Q-7 · Search response must say which mode ran (semantic or keyword) and why (AI unavailable or quota used), ideally with remaining quota

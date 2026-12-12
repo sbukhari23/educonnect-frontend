@@ -23,12 +23,11 @@ Content is published at once in the MVP (no held state). Posts and resources sti
 - Lockout and suspension: Better Auth errors carry `message` (no envelope): 429 = locked for 15 minutes, 403 = suspended → `/suspended` (see CONTRACT.md).
 - Password reset (FR-009) is post-MVP: keep `/forgot-password` and `/reset-password` behind a `lib/features.ts` flag with no link to them (C-8).
 
-### 3.3 API conventions (fill from the backend; mark each line CONFIRMED when checked)
+### 3.3 API conventions
 
-- Base: `/api/v1` for app routes, Better Auth under `/api/v1/auth`.
-- Envelope: success and error shapes from `src/utils/api-response.ts`; error codes from `src/constants/error-codes.ts`; limits from `src/constants/limits.ts`; messages from `src/constants/messages.ts` (do not copy wording blindly; UI copy follows `docs/design/A11Y_CONTENT.md`).
-- IDs are UUIDs. Times are UTC ISO strings; display in the user's local time.
-- Pagination, sorting and filter parameter names: copy exactly from the route schemas (Q-5).
+- `docs/api/CONTRACT.md` is the reference (base paths, envelope, error codes, paging, routes; CONFIRMED or DRAFT). Backend summaries: `docs/backend/`.
+- Constants are mirrored in `lib/limits.ts`, `lib/api/error-codes.ts` and `lib/api/types.ts`; UI copy follows `docs/design/A11Y_CONTENT.md`, not backend messages.
+- Times are UTC ISO strings; display in the user's local time.
 - Validation errors: map field-level details onto form fields; unknown errors show a generic message with a retry.
 - `GET /api/v1/health` is used for the "server waking" check (Render free instances sleep).
 
