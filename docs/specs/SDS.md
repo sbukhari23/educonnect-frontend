@@ -26,7 +26,7 @@ School of Electrical Engineering and Computer Science (SEECS)
 
 National University of Sciences & Technology (NUST)
 
-\[NEEDED: submission month and year\]
+December 2026
 
 ## Contents
 
@@ -38,6 +38,7 @@ National University of Sciences & Technology (NUST)
   - [2.2 Software Process Model](#22-software-process-model)
 - [3. System Overview](#3-system-overview)
   - [3.1 Architectural Design](#31-architectural-design)
+  - [3.2 Scalability Considerations](#32-scalability-considerations)
 - [4. Design Models](#4-design-models)
   - [4.1 Data Flow Diagrams](#41-data-flow-diagrams)
   - [4.2 Activity Diagrams](#42-activity-diagrams)
@@ -52,8 +53,9 @@ National University of Sciences & Technology (NUST)
 
 | **Name** | **Date** | **Reason for changes** | **Version** |
 |---|---|---|---|
-| Hassan Shahid, Syed Muneeb Ur Rehman Bukhari | \[NEEDED: date\] | Initial consolidated SDS draft (Sections 1 to 6; UI screens added) | 1.0 |
-| | | | |
+| Hassan Shahid, Syed Muneeb Ur Rehman Bukhari | 5 Dec 2026 | Initial draft | 0.1 |
+| Hassan Shahid, Syed Muneeb Ur Rehman Bukhari | 8 Dec 2026 | Review against the FYP guidelines: cover page, A4 layout, subsystem descriptions, design diagrams redrawn, schema corrections, user interface screens (Section 6) | 0.2 |
+| Hassan Shahid, Syed Muneeb Ur Rehman Bukhari | 12 Dec 2026 | Aligned with SRS 1.0: answer voting, file types, closed questions, Better Auth sessions and the auth_account table; scalability considerations (Section 3.2); final version for the mid defence | 1.0 |
 
 **Application Evaluation History**
 
@@ -136,7 +138,7 @@ This process model suits the project for four main reasons:
 **Table 2.1: Incremental Delivery Plan**
 
 - Increment | Modules Included | Key Deliverable
-- Increment 1: Foundation | SS-1 (Identity & Access), Core Database Schema | User registration, email verification, JWT sessions, RBAC, and profile privacy.
+- Increment 1: Foundation | SS-1 (Identity & Access), Core Database Schema | User registration, email verification, Better Auth sessions, RBAC, and profile privacy.
 - Increment 2: Core Learning & AI | SS-2 (Communities & Q&A), SS-3 (Resources), SS-6 (Search & AI) | Course communities, Q&A threads, 25 MB resource uploads, vector search, and AI summaries.
 - Increment 3: Collaboration & Safety | SS-4 (Study Groups), SS-5 (Mentorship), SS-7 (Chat), SS-9 (Moderation) | Study groups, Jitsi sessions, mentor discovery, Socket.IO chat, and admin moderation queue.
 - Increment 4: Engagement & Testing | SS-8 (Reputation), System Verification | Point rules, privilege thresholds, full integration, and OWASP ZAP security check.
@@ -163,7 +165,7 @@ EduConnect uses a five-layer client-server architecture with a feature-based mod
 |---|---|---|
 | Five-layer separation | Isolates UI, API validation, business logic, database access, and external providers so changes stay localised and API keys remain on the server. | NFR-13, NFR-16, NFR-25 |
 | Single modular monolith | Provides clear internal boundaries for nine subsystems without distributed deployment overhead. | NFR-6, NFR-25, NFR-47 |
-| JWT with PostgreSQL sessions | Signed tokens carry session IDs checked against PostgreSQL so logout, suspension, and password resets revoke access immediately. | NFR-15, NFR-16, FR-008, FR-108 |
+| Better Auth database sessions | A signed session token in an httpOnly cookie is checked against the PostgreSQL session record, so logout, suspension, and password resets revoke access immediately. | NFR-15, NFR-16, FR-008, FR-108 |
 | PostgreSQL with pgvector | Holds relational data, full-text indexes, vector embeddings, sessions, and job queues in one store without Redis. | NFR-22, NFR-26 to NFR-29 |
 | In-process background jobs | Stores new content quickly (within 2 s) and runs slow AI screening, tagging, embedding, and email tasks asynchronously. | NFR-2, NFR-7 |
 | Provider adapters and Socket.IO | Keeps core features working if external services fail and delivers real-time chat and alerts without polling. | NFR-5, NFR-12, NFR-49 |
@@ -181,7 +183,7 @@ Availability and backup: the first release runs on free-tier services, so the 99
 | **Layer** | **Components** | **Core Responsibility** |
 |---|---|---|
 | Presentation | Next.js, React, TypeScript web client (Vercel) | Renders responsive role-based views, validates basic inputs, and calls only the backend REST and Socket.IO APIs. |
-| Application | Express.js REST API (Render), auth middleware, job runner | Authenticates JWTs and active sessions, enforces RBAC, validates payloads, writes audit logs, and executes background jobs. |
+| Application | Express.js REST API (Render), auth middleware, job runner | Validates session cookies against active sessions (Better Auth), enforces RBAC, validates payloads, writes audit logs, and executes background jobs. |
 | Services | Nine feature subsystems (SS-1 to SS-9) | Implements all domain business logic, transaction rules, and SRS business rules. |
 | Data | PostgreSQL with pgvector (Supabase managed; local instance in development) | Stores all application entities, sessions, embeddings, and job queues while enforcing constraints and uniqueness. |
 | Integration | Gemini API, Supabase Storage, Jitsi Meet, Resend, Socket.IO | Wraps external APIs behind replaceable adapters, so that the services layer does not depend on a particular provider. |
@@ -199,7 +201,7 @@ Availability and backup: the first release runs on free-tier services, so the 99
 
 Core runtime flows coordinate across these layers as follows:
 
-- **Authenticated REST requests:** Every protected HTTPS request carries a signed JWT checked against an active PostgreSQL session within the 30-minute inactivity limit (NFR-15) and non-suspended account status, completing standard operations within 2 seconds (NFR-2).
+- **Authenticated REST requests:** Every protected HTTPS request carries the Better Auth session cookie, checked against an active PostgreSQL session within the 30-minute inactivity limit (NFR-15) and non-suspended account status, completing standard operations within 2 seconds (NFR-2).
 
 - **Asynchronous content moderation:** New questions, answers, and resources are saved as pending_screening with a background job in one transaction. Clean items publish automatically; flagged items are held for Administrator review (FR-097, NFR-7).
 
@@ -217,7 +219,7 @@ Inside the services layer, dependencies among the nine subsystems are one-direct
 
 | **Subsystem** | **Depends On** | **Provides to Other Subsystems** |
 |---|---|---|
-| SS-1: Identity and Access | PostgreSQL, Resend | Session/JWT auth, RBAC checks, account status and role updates. |
+| SS-1: Identity and Access | PostgreSQL, Resend | Better Auth session checks, RBAC checks, account status and role updates. |
 | SS-2: Communities and Q&A | SS-1, SS-6, SS-9 | Community and thread data, content status hooks, events to SS-7 and SS-8. |
 | SS-3: Resources | SS-1, SS-6, SS-9, Supabase Storage | Resource listings, signed download links, events to SS-7 and SS-8. |
 | SS-4: Study Groups and Sessions | SS-1, SS-6, SS-7, Jitsi Meet | Group lists, tasks, Jitsi session room links, attendance records. |
@@ -229,9 +231,9 @@ Inside the services layer, dependencies among the nine subsystems are one-direct
 
 Component descriptions: the interface of each subsystem is its exported functions (Table 5.4) and route group (Table 5.5), and its dependencies are in Table 3.4.
 
-**SS-1: Identity and Access.** Module of routes and middleware. Owns accounts, sessions, tokens, and profiles. Constraints: passwords are hashed, sessions expire after 30 minutes of inactivity, and 5 failed logins lock sign-in for 15 minutes. Resources: PostgreSQL and Resend. Processing: validates input, issues a JWT bound to a database session, and checks role and status on every protected request.
+**SS-1: Identity and Access.** Module of routes and middleware. Owns accounts, sessions, tokens, and profiles, using the Better Auth library for registration, login, sessions, and password reset. Constraints: passwords are hashed, sessions expire after 30 minutes of inactivity, and 5 failed logins lock sign-in for 15 minutes. Resources: PostgreSQL and Resend. Processing: validates input, creates a database session through Better Auth (session token in an httpOnly cookie), and checks role and status on every protected request.
 
-**SS-2: Communities and Q&A.** Module for communities, memberships, questions, answers, comments, upvotes, and accepted or verified answers. Constraints: members only; titles of 5 to 200 characters; one upvote per member per answer. Resources: PostgreSQL. Processing: stores a post as pending, requests screening, publishes it when cleared, and sends contribution events.
+**SS-2: Communities and Q&A.** Module for communities, memberships, questions, answers, comments, votes, and accepted or verified answers. Constraints: members only; titles of 5 to 200 characters; one vote (up or down) per member per answer. Resources: PostgreSQL. Processing: stores a post as pending, requests screening, publishes it when cleared, and sends contribution events.
 
 **SS-3: Resources.** Module for uploading, listing, previewing, and downloading files. Constraints: listed formats only, 25 MB per file, members only. Resources: private Supabase Storage and PostgreSQL metadata. Processing: validates type and size, stores the file, checks similarity, tags it, and serves short-lived links.
 
@@ -246,6 +248,33 @@ Component descriptions: the interface of each subsystem is its exported function
 **SS-8: Reputation.** Module for points, levels, and privileges. Constraints: no points for own content or twice for one contribution; points are reversed on removal. Resources: PostgreSQL transactions. Processing: applies the current point rule to each contribution event and checks privilege thresholds.
 
 **SS-9: Moderation and Administration.** Module for screening, reports, blocks, appeals, user management, mentor verification, and the audit log. Constraints: a person makes every final decision; unscreened content stays hidden. Resources: PostgreSQL, the job queue, and SS-6. Processing: queues screening, holds flagged items, applies Administrator decisions, and logs them.
+
+## 3.2 Scalability Considerations
+
+The design targets the capacity in SRS NFR-6 (200 concurrent and 2,000 registered users) on a single backend instance, and it keeps a path to larger loads that needs no change to the architecture in Section 3.1.
+
+- Stateless backend: request handlers keep no user state in memory. Sessions live in PostgreSQL (Better Auth) and files in Supabase Storage, and nothing is written to the server’s local disk. A second backend instance can therefore run behind the hosting provider’s load balancer without code changes.
+
+- Database load: indexes on the community feed, full-text search (GIN), semantic vectors (HNSW), and the partial unique rules keep common queries bounded; lists are paginated; and connections go through a connection pool (Supabase’s pooler in production).
+
+- Background work: embeddings, screening, and emails run as jobs outside the request (NFR-2). The job runner claims rows with row locks (FOR UPDATE SKIP LOCKED), so additional runners, or a separate worker process, can be added without processing a job twice.
+
+- File traffic: downloads and previews use short-lived signed URLs served directly by Supabase Storage, so large files do not pass through the backend after upload.
+
+- AI cost and capacity: the limit of 50 AI requests per user per day (BR-10) bounds calls to Gemini, embeddings are created asynchronously, and keyword search takes over when the AI service is unavailable or the limit is reached (FR-040).
+
+- Real-time and video (post-MVP features): one Socket.IO server is enough for the target load. Running several instances would need sticky sessions and a shared Socket.IO adapter; because the design excludes Redis, the PostgreSQL adapter is the intended option. Jitsi Meet carries all audio and video, and the backend only issues room links, so sessions add little backend load.
+
+The first release runs on free hosting tiers, whose limits matter more than the design’s own limits at pilot scale. Table 3.5 lists them as published by the providers in December 2026.
+
+**Table 3.5: Free-Tier Limits and Mitigations**
+
+| **Service and plan** | **Published limit** | **Effect on EduConnect** | **Mitigation** |
+|---|---|---|---|
+| Render free web service (backend) | Spins down after 15 minutes without traffic and takes about one minute to wake; 750 free instance hours per month; may restart at any time; local file changes are lost. | The first request after an idle period is slow; long-running in-memory work can be interrupted. | Scheduled health check keeps the service awake; no local files; jobs are stored in the database and retried; a paid instance removes spin-down if needed for evaluation. |
+| Supabase free (database and storage) | 500 MB database per project; 1 GB file storage; 5 GB egress; projects pause after one week of inactivity; no automatic backups. | Each embedded post needs about 3 KB for its 768-dimension vector plus index space; resources at up to 25 MB each fill 1 GB quickly. | Monitor database and storage size; scheduled database dump and file copy (Section 3.1, availability and backup); the Pro plan raises the limits (8 GB database, 100 GB storage) and removes pausing. |
+
+Scaling past the pilot therefore follows a fixed order: move to paid tiers, add a separate job worker, then add backend instances. Each step keeps the same modules, database, and interfaces.
 
 # 4. Design Models
 
@@ -329,7 +358,7 @@ Figure 4.11 models mentorship requests (with 72-hour expiry under TBD-3) and men
 
 # 5. Data Design
 
-EduConnect stores all persistent relational records, login sessions, background jobs, full-text indexes, and 768-dimensional semantic vectors in one PostgreSQL 15+ database with the pgvector extension. The schema comprises 32 tables, 270 columns, 66 foreign keys, and one shared domain (notification_event_type). Uploaded files reside in a private Supabase Storage bucket, represented in PostgreSQL by metadata and storage paths in stored_file. Supported upload formats are PDF, DOCX, PPTX, TXT, ZIP, JPG, PNG, and MP4, each limited to 25 MB (FR-044, TBD-4). The CHECK constraint on stored_file.mime_type will be updated to allow exactly these formats, including video/mp4 and application/zip.
+EduConnect stores all persistent relational records, login sessions, background jobs, full-text indexes, and 768-dimensional semantic vectors in one PostgreSQL 15+ database with the pgvector extension. The schema comprises 33 tables, 277 columns, 67 foreign keys, and one shared domain (notification_event_type). Uploaded files reside in a private Supabase Storage bucket, represented in PostgreSQL by metadata and storage paths in stored_file. Supported upload formats are PDF, DOCX, PPTX, TXT, JPG, PNG, and MP4, each limited to 25 MB (FR-044, TBD-4). The CHECK constraint on stored_file.mime_type will be updated to allow exactly these formats, including video/mp4.
 
 Primary keys use uuid (gen_random_uuid()) for entities exposed in URLs, bigint identity for append-only logs and queues (point_transaction, audit_log, job), and composite keys for associative tables. Fixed enumerations use CHECK constraints rather than lookup tables, and all timestamps use timestamptz in UTC. Records are retired by status or anonymised on account deletion (FR-017) rather than hard-deleted, using ON DELETE RESTRICT for user/community/post links, CASCADE for owned child rows, and SET NULL for optional references. Related domain concepts are consolidated into shared tables such as post (questions, answers, comments, resources), stored_file, group_task (goals and tasks), session_participant, moderation_item (flags and appeals), and audit_log. Table 5.1 summarises key indexing decisions.
 
@@ -345,9 +374,9 @@ Primary keys use uuid (gen_random_uuid()) for entities exposed in URLs, bigint i
 
 Figures 5.1 to 5.4 present the Entity Relationship Diagrams in crow's-foot notation. At the parent side, two bars indicate mandatory one and a bar with a circle indicates optional one; at the child side, a crow's foot with a circle indicates zero or many. All many-to-many relationships are resolved through associative tables.
 
-![Figure 5.1: Overview Entity Relationship Diagram (All 32 Tables)](media/sds-fig-5-1.png)
+![Figure 5.1: Overview Entity Relationship Diagram (All 33 Tables)](media/sds-fig-5-1.png)
 
-**Figure 5.1: Overview Entity Relationship Diagram (All 32 Tables)**
+**Figure 5.1: Overview Entity Relationship Diagram (All 33 Tables)**
 
 ![Figure 5.2: ERD, Identity, Communities, and Content (SS-1, SS-2, SS-3, SS-6)](media/sds-fig-5-2.png)
 
@@ -361,7 +390,9 @@ Figures 5.1 to 5.4 present the Entity Relationship Diagrams in crow's-foot notat
 
 **Figure 5.4: ERD, Mentorship, Reputation, and Moderation (SS-5, SS-8, SS-9)**
 
-Normalisation: All 32 tables satisfy Third Normal Form (3NF). Every column holds an atomic value (1NF), associative tables with composite keys store only attributes dependent on the full key (2NF), and non-key columns depend solely on the primary key (3NF), with aggregates such as upvote counts and mentor average ratings computed at query time. Three deliberate denormalisations (Table 5.2) support query performance and historical accuracy.
+Normalisation: All 33 tables satisfy Third Normal Form (3NF). Every column holds an atomic value (1NF), associative tables with composite keys store only attributes dependent on the full key (2NF), and non-key columns depend solely on the primary key (3NF), with aggregates such as vote counts and mentor average ratings computed at query time. Three deliberate denormalisations (Table 5.2) support query performance and historical accuracy.
+
+Authentication tables: Better Auth (SRS EIR-16) is configured with app_user as its user model (extended with role and status), user_session as its session model, auth_token as its verification model, and auth_account as its account model. For email-and-password sign-in, auth_account holds one row per user with provider_id 'credential' and the salted password hash (NFR-14); Better Auth’s field names are mapped to the snake_case columns in Table 5.3.
 
 **Table 5.2: Deliberate Denormalisation**
 
@@ -373,15 +404,16 @@ Normalisation: All 32 tables satisfy Third Normal Form (3NF). Every column holds
 
 ## 5.1 Data Dictionary
 
-Table 5.3 lists all 32 database entities in alphabetical order with their primary keys, key attributes, PostgreSQL data types, and SRS traceability. Because EduConnect follows a procedural design, Table 5.4 documents the exported internal service functions and their parameters, and Table 5.5 summarises the external API route groups and real-time functionality.
+Table 5.3 lists all 33 database entities in alphabetical order with their primary keys, key attributes, PostgreSQL data types, and SRS traceability. Because EduConnect follows a procedural design, Table 5.4 documents the exported internal service functions and their parameters, and Table 5.5 summarises the external API route groups and real-time functionality.
 
 **Table 5.3: Alphabetical Data Dictionary of Database Entities**
 
 | **Entity (Table)** | **Key Attributes and Types** | **Description and SRS Traceability** |
 |---|---|---|
-| answer_vote | PK/FK post_id (uuid), PK/FK user_id (uuid), created_at (timestamptz) | Stores one upvote per member per answer; trigger blocks self-voting (FR-029). |
-| app_user | PK id (uuid), email (text UQ), password_hash (text?), role (text), status (text), suspension_reason (text?), email_verified_at (timestamptz?), university_verified_at (timestamptz?), failed_login_count (smallint), locked_until (timestamptz?), onboarding_completed_at (timestamptz?), deletion_requested_at (timestamptz?), terms_version (text?), terms_accepted_at (timestamptz?), dm_policy (text), hide_presence (boolean), reputation_points (integer), ai_request_count (smallint), ai_count_date (date), created_at/updated_at (timestamptz) | Core user account, credentials, role (student, peer_mentor, admin), account status, lockout state, and per-user daily AI/privacy settings (FR-001 to FR-017, FR-040, FR-080, FR-083, FR-108, NFR-35); university_verified_at is reserved for later student verification (FR-004). |
+| answer_vote | PK/FK post_id (uuid), PK/FK user_id (uuid), value (smallint: -1 or 1), created_at (timestamptz) | Stores one upvote or downvote per member per answer, which the member can change or remove; trigger blocks self-voting (FR-029). |
+| app_user | PK id (uuid), email (text UQ), role (text), status (text), suspension_reason (text?), email_verified_at (timestamptz?), university_verified_at (timestamptz?), failed_login_count (smallint), locked_until (timestamptz?), onboarding_completed_at (timestamptz?), deletion_requested_at (timestamptz?), terms_version (text?), terms_accepted_at (timestamptz?), dm_policy (text), hide_presence (boolean), reputation_points (integer), ai_request_count (smallint), ai_count_date (date), created_at/updated_at (timestamptz) | Core user account, credentials, role (student, peer_mentor, admin), account status, lockout state, and per-user daily AI/privacy settings (FR-001 to FR-017, FR-040, FR-080, FR-083, FR-108, NFR-35); university_verified_at is reserved for later student verification (FR-004). |
 | audit_log | PK id (bigint identity), FK actor_id (uuid?), category (text), action (text), target_type (text?), target_id (uuid?), reason (text?), detail (jsonb?), created_at (timestamptz) | Append-only log of admin, moderation, and security events; application role has INSERT/SELECT only (FR-104, FR-114, NFR-20). |
+| auth_account | PK id (uuid), FK user_id (uuid), provider_id (text), account_id (text), password_hash (text?), created_at (timestamptz), updated_at (timestamptz); UQ (provider_id, account_id) | Better Auth account records; the credential row stores the salted password hash used for login and password reset (FR-005, FR-009, FR-010, NFR-14). |
 | auth_token | PK id (uuid), FK user_id (uuid), token_type (text), token_hash (text UQ), expires_at (timestamptz), used_at (timestamptz?), created_at (timestamptz) | Single-use hashed tokens for email verification (24 h) and password reset (1 h) (FR-003, FR-009, NFR-15). |
 | community | PK id (uuid), code (text UQ active/archived), name (text), description (text?), status (text), FK requested_by (uuid?), FK decided_by (uuid?), decision_reason (text?), created_at/updated_at (timestamptz) | Course community and student community requests (status: requested, active, rejected, archived) (FR-018, FR-021, FR-023, FR-024). |
 | community_membership | PK/FK user_id (uuid), PK/FK community_id (uuid), interest (text: enrolled/interested), joined_at (timestamptz) | Associative entity linking users to joined or selected communities under My Courses (FR-013, FR-019, FR-020, FR-022). |
@@ -410,13 +442,13 @@ Table 5.3 lists all 32 database entities in alphabetical order with their primar
 | study_group | PK id (uuid), FK community_id (uuid), name (text), description (text?), join_type (text: open/approval), visibility (text: public/private), member_limit (smallint 2-100?), status (text), created_at/updated_at (timestamptz) | Course study group with unique name per community, join policy, privacy, and member cap (FR-053 to FR-055, FR-060, FR-116). |
 | study_session | PK id (uuid), FK group_id (uuid), FK organiser_id (uuid), title (text), starts_at (timestamptz), duration_minutes (smallint 15-480), status (text), room_name (text UQ), summary (text?), summary_generated_at (timestamptz?), created_at/updated_at (timestamptz) | Scheduled group study session with Jitsi room identifier and optional AI-generated chat summary (FR-061 to FR-063, FR-066). |
 | user_block | PK/FK blocker_id (uuid), PK/FK blocked_id (uuid), created_at (timestamptz) | Records user-to-user blocks enforced on real-time and direct messaging (FR-083, FR-103). |
-| user_session | PK id (uuid), FK user_id (uuid), created_at (timestamptz), last_activity_at (timestamptz), expires_at (timestamptz), revoked_at (timestamptz?), revoked_reason (text?) | Active login sessions backing JWT tokens; enforces 30-minute inactivity timeout and immediate revocation (FR-008, FR-108, NFR-15). |
+| user_session | PK id (uuid), FK user_id (uuid), created_at (timestamptz), last_activity_at (timestamptz), expires_at (timestamptz), revoked_at (timestamptz?), revoked_reason (text?) | Active login sessions (Better Auth session records) behind the session cookie; enforces 30-minute inactivity timeout and immediate revocation (FR-008, FR-108, NFR-15). |
 
 **Table 5.4: Exported Internal Service Functions (Procedural Modules)**
 
 | **Subsystem** | **Function and Parameters** | **Purpose** |
 |---|---|---|
-| SS-1: Identity & Access | authenticate(token), requireRole(role), setAccountStatus(userId, status), revokeSessions(userId), changeRole(userId, role) | Middleware and account-lifecycle functions invoked on protected requests and admin actions. |
+| SS-1: Identity & Access | authenticate(sessionCookie), requireRole(role), setAccountStatus(userId, status), revokeSessions(userId), changeRole(userId, role) | Middleware and account-lifecycle functions invoked on protected requests and admin actions. |
 | SS-2: Communities & Q&A | setContentStatus(type, id, status), listCommunityContent(communityId) | Applies moderation decisions to posts and feeds community overview pages. |
 | SS-3: Resources | storeFile(ownerId, postId, file), createSignedLink(fileId, userId), setContentStatus(type, id, status) | Validates and streams files to Supabase Storage, generates short-lived member download URLs, and updates status. |
 | SS-4: Study Groups & Sessions | createSession(groupId, details), getRoomLink(sessionId, userId), recordCheckin(sessionId, userId, checkin) | Schedules sessions, gives Jitsi room links to members only, and records goals, check-ins, and attendance. |
@@ -432,7 +464,7 @@ Table 5.3 lists all 32 database entities in alphabetical order with their primar
 |---|---|---|
 | Authentication | SS-1 | Registration, email verification, login, logout, and password reset (public routes). |
 | User Profiles | SS-1 | Profile, privacy, course selection, mentor expertise and availability, and account deletion requests. |
-| Communities and Q&A | SS-2 | Community search, membership, community requests, questions, answers, comments, upvotes, and accepted answers. |
+| Communities and Q&A | SS-2 | Community search, membership, community requests, questions, answers, comments, votes, and accepted answers. |
 | Resources | SS-3 | Two-step resource upload, listing by collection, preview, and authenticated download. |
 | Study Groups and Sessions | SS-4 | Groups, membership, goals and tasks, session scheduling, room links, and check-ins. |
 | Mentorship | SS-5 | Mentor search, mentorship requests and responses, ratings, and verification requests. |
@@ -441,7 +473,7 @@ Table 5.3 lists all 32 database entities in alphabetical order with their primar
 | Reputation | SS-8 | Reputation and contribution history; Administrator point rules and thresholds. |
 | Moderation and Administration | SS-9 | Reports, blocks, appeals; Administrator moderation queue, user management, mentor verification, and audit log. |
 
-All routes use REST over HTTPS with JSON and a JWT bearer token, except the public authentication routes. A Socket.IO channel, authenticated with the same session, delivers new and withdrawn messages, notifications, and presence updates in real time, and supports idempotent message resend after reconnection (FR-077 to FR-084). Exact endpoint paths and payloads are maintained in the repository API documentation (NFR-48).
+All routes use REST over HTTPS with JSON and the Better Auth session cookie, except the public authentication routes. A Socket.IO channel, authenticated with the same session, delivers new and withdrawn messages, notifications, and presence updates in real time, and supports idempotent message resend after reconnection (FR-077 to FR-084). Exact endpoint paths and payloads are maintained in the repository API documentation (NFR-48).
 
 # 6. User Interface Design
 
@@ -609,7 +641,7 @@ Each table below describes one screen of Section 6.1: its objects, the actions a
 
 | **Item** | **Description** |
 |---|---|
-| Objects | Name, email, and password fields; password strength indicator; role choice (Student or Peer Mentor); university affiliation placeholder; acceptance checkbox; Create account button. |
+| Objects | Name, email, and password fields; password strength indicator; role choice (Student or Peer Mentor); acceptance checkbox; Create account button. |
 | User actions | Enter details, choose a role, accept the terms, create the account, or go to login. |
 | System response | Each invalid input gets a field-level message. A valid form creates an inactive account and sends a verification link by email. |
 | Requirements | FR-001 to FR-003, FR-010; NFR-14, NFR-35 |
@@ -683,9 +715,9 @@ Each table below describes one screen of Section 6.1: its objects, the actions a
 
 | **Item** | **Description** |
 |---|---|
-| Objects | Question, answers with upvote count, accepted and mentor-verified badges, comments, AI-generated summary with source links, answer editor, Report buttons. |
-| User actions | Upvote, accept an answer, comment, answer, correct or report the summary, or report a post. |
-| System response | Votes update at once; own posts cannot be upvoted. A new answer is screened, and the question author is notified. |
+| Objects | Question, answers with vote score, accepted and mentor-verified badges, comments, AI-generated summary with source links, answer editor, Report buttons. |
+| User actions | Vote an answer up or down (or change or remove the vote), accept an answer, comment, answer, correct or report the summary, or report a post. |
+| System response | Votes update at once; members cannot vote on their own posts. A new answer is screened, and the question author is notified. |
 | Requirements | FR-026 to FR-029, FR-031, FR-034, FR-035, FR-041, FR-102, FR-117 |
 
 **Table 6.11: S-23 Held for review (UC-03)**

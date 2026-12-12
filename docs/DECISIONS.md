@@ -24,12 +24,13 @@ Format: date · decision · why. Close a C-/Q- line by moving it to Decisions wi
 - 2026-12-09 · e2e and e2e:live scripts are added in P1.5, not P1.3 · they need Playwright; Vitest was pulled into P1.3 so the arbitrary-values test can run
 - 2026-12-09 · Fonts: next/font Inter and JetBrains Mono set --font-inter/--font-jetbrains-mono; globals.css re-points --font-sans/--font-mono after tokens.css so tokens.css stays untouched · tokens.css is generated from Figma
 - 2026-12-09 · Scaffold versions: Next.js 16.5.1, React 19.3.1, TypeScript 5, ESLint 10, pnpm 12.18 (Node 22 pinned in .nvmrc, runs on local Node 24) · create-next-app defaults; scaffolded in a temp folder and copied because the repo already held README/CLAUDE/CONTEXT; `docs` excluded from tsconfig, typecheck runs `next typegen` first (LayoutProps)
+- 2026-12-12 · SRS and SDS finalised (v1.0, December 2026); backend follows them. Password hashing stays bcrypt or Argon2 (NFR-14): Better Auth must be configured with one of them; credentials live in auth_account (SDS Table 5.3, Figure 5.2) · closes C-7
+
 ## Conflicts (raise with Hassan)
 - C-4 · Terms acceptance: SDS stores terms version and time; backend adds only role and status. Frontend shows the checkbox; ask if the backend records it
 - C-5 · MVP drops email verification and moderation (FR-003, BR-1, SS-9). Frontend follows; SRS stays the full target
 - C-6 · No endpoint for recent/unanswered questions across a user's courses; MVP Home shows My Courses and search. Ask for a feed endpoint
 
-- C-7 · Password hashing: SRS NFR-14 requires bcrypt or Argon2; Better Auth hashes with scrypt by default. Ask the backend to configure Argon2/bcrypt or agree to change NFR-14
 
 ## Open questions
 - Q-2 · Backend origins per environment (local port, Render URL) for BACKEND_ORIGIN
