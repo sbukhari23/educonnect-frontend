@@ -27,6 +27,29 @@ export type CurrentUser = {
 
 export type AdminUser = CurrentUser & { suspensionReason: string | null };
 
+export type AuthUser = CurrentUser & {
+  emailVerified: boolean;
+  image?: string | null;
+  suspensionReason?: string | null;
+  createdAt: string;
+  updatedAt: string;
+};
+
+/** sign-up and sign-in also return a token; the cookie is what is used, never store the token. */
+export type AuthResult = { token: string; user: AuthUser };
+
+export type Health = {
+  status: "ok";
+  database: "connected";
+  pgvector: true;
+  timestamp: string;
+  uptime: number;
+};
+
+export type AccountStatusBody = { status: AccountStatus; suspensionReason?: string | null };
+export type PageQuery = { page?: number; limit?: number };
+export type CommunityBody = { code: string; name: string; description?: string | null };
+
 export type CommunityStatus = "active" | "archived";
 
 export type CommunityRecord = {

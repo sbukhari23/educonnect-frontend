@@ -19,6 +19,9 @@ export const SEARCH_QUERY_MAX_LENGTH = 100;
 export const DEFAULT_PAGE_SIZE = 20;
 export const MAX_PAGE_SIZE = 50;
 
+export const SUSPENSION_REASON_MAX_LENGTH = 500;
+export const SIGNED_URL_EXPIRY_SECONDS = 300;
+
 // SRS FR-025
 export const QUESTION_TITLE_MIN_LENGTH = 5;
 export const QUESTION_TITLE_MAX_LENGTH = 200;
