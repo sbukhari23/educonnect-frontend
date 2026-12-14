@@ -9,6 +9,11 @@
   --font-mono: var(--font-jetbrains-mono), "JetBrains Mono", ui-monospace, monospace;
 }
 
+/* Native controls (select, checkbox, scrollbars) follow the theme. */
+.dark {
+  color-scheme: dark;
+}
+
 @layer base {
   body {
     @apply bg-canvas font-sans text-body text-content-primary antialiased;
