@@ -67,7 +67,9 @@ const config: Config = {
         danger: v("tint-danger"),
       },
     },
-    extend: {},
+    extend: {
+      width: { rail: "80px", sidebar: "256px" },
+    },
   },
   plugins: [],
 };

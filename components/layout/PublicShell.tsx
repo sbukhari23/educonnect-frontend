@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-import { legalDocs, routes } from "@/lib/routes";
+import { type legalDocs, routes } from "@/lib/routes";
 
 import { buttonVariants } from "../ui/button-variants";
 import { Link } from "../ui/Link";
