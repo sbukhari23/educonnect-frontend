@@ -50,7 +50,7 @@ describe("form fields", () => {
     await user.type(box, "defg");
     expect(box).toHaveValue("abcdefg");
     expect(box).toHaveAttribute("aria-invalid", "true");
-    expect(screen.getByText("2 characters over the 5 limit")).toBeInTheDocument();
+    expect(screen.getByText("2 characters over the limit of 5")).toBeInTheDocument();
   });
 
   it("counts a value set through the ref, as form libraries do", () => {

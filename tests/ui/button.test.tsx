@@ -55,6 +55,11 @@ describe("Button, IconButton, Link", () => {
     expect(button).toHaveAttribute("aria-busy", "true");
   });
 
+  it("merges the custom radius scale", () => {
+    expect(cn("rounded-input", "rounded-full")).toBe("rounded-full");
+    expect(cn("rounded-full", "rounded-control")).toBe("rounded-control");
+  });
+
   it("merges the custom type scale with text colours", () => {
     expect(cn("text-body text-content-primary", "text-body-sm")).toBe(
       "text-content-primary text-body-sm",

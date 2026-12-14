@@ -21,8 +21,9 @@ export type MenuProps = {
 };
 
 export function Menu({ trigger, items, align = "end" }: MenuProps) {
+  // Not modal: a modal menu hides the page from screen readers while its controls stay focusable.
   return (
-    <DropdownMenu.Root>
+    <DropdownMenu.Root modal={false}>
       <DropdownMenu.Trigger asChild>{trigger}</DropdownMenu.Trigger>
       <DropdownMenu.Portal>
         <DropdownMenu.Content

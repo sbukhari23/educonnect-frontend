@@ -65,7 +65,7 @@ export function CharacterCount({
     <>
       <div id={id} className="self-end text-caption text-content-secondary">
         {over > 0 ? (
-          <FieldError>{`${over.toLocaleString("en")} characters over the ${left} limit`}</FieldError>
+          <FieldError>{`${over.toLocaleString("en")} characters over the limit of ${left}`}</FieldError>
         ) : (
           `${length.toLocaleString("en")} / ${left} characters`
         )}

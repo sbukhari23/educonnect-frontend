@@ -30,11 +30,11 @@ export function DomainDemo() {
         placeholder="Write your answer. Code blocks are supported."
       />
       <FileDropzone label="File" file={file} onFileChange={setFile} />
+      <FileDropzone label="Uploading" file={null} onFileChange={() => {}} progress={40} />
       <FileDropzone
-        label="Uploading"
+        label="Failed upload"
         file={null}
         onFileChange={() => {}}
-        progress={40}
         error="Upload failed. Your details are saved."
       />
     </div>
