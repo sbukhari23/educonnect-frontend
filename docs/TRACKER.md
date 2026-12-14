@@ -19,7 +19,7 @@
 - [x] P2.4 Feedback: Inline alert, Toast, Banner, Badge, Status chip, AI label
 - [x] P2.5 Display: Card, Avatar, Tag, Empty state, Skeleton, Spinner, Progress bar
 - [x] P2.6 Overlays and navigation: Dialog, Confirm dialog, Sheet, Popover, Menu, Tabs, Breadcrumbs, Pagination/Load more
-- [ ] P2.7 Domain: File dropzone, Vote control, Markdown editor + safe renderer
+- [x] P2.7 Domain: File dropzone, Vote control, Markdown editor + safe renderer
 - [ ] P2.8 Kit review (a11y, 360 px, dark)
 ## P3 Shells and routing → 06-shells.md
 - [ ] P3.1 Route map, feature flags (lib/features.ts)

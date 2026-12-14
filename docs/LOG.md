@@ -23,3 +23,4 @@ Old plan files to delete (P0.11): docs/plan/03-scaffold.md 04-ui-kit.md 05-shell
 2026-12-14 · P2.4 InlineAlert, Banner, Toast (Radix, errors stay), Badge, StatusChip, AiLabel; radix-ui added · next P2.5 · human: none
 2026-12-14 · P2.5 Card, Avatar (presence), Tag, EmptyState, Skeleton, Spinner, ProgressBar · next P2.6 · human: none
 2026-12-14 · P2.6 Dialog, Sheet, ConfirmDialog, Popover, Menu, Tabs, Breadcrumbs, Pagination/LoadMore (Radix) · next P2.7 · human: none
+2026-12-14 · P2.7 FileDropzone (limits.ts), VoteControl, MarkdownEditor + sanitised Markdown; react-markdown, rehype-sanitize added · next P2.8 · human: none
