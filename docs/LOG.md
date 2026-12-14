@@ -21,3 +21,4 @@ Old plan files to delete (P0.11): docs/plan/03-scaffold.md 04-ui-kit.md 05-shell
 2026-12-14 · P2.2 Button (4 variants, 3 sizes, loading), IconButton, Link; lib/cn.ts; cva, tailwind-merge 2, lucide added · next P2.3 · human: none
 2026-12-14 · P2.3 TextField, PasswordField (+strength), Textarea (counter from limits), native Select, Checkbox, RadioGroup, Switch, FieldError · next P2.4 · human: none
 2026-12-14 · P2.4 InlineAlert, Banner, Toast (Radix, errors stay), Badge, StatusChip, AiLabel; radix-ui added · next P2.5 · human: none
+2026-12-14 · P2.5 Card, Avatar (presence), Tag, EmptyState, Skeleton, Spinner, ProgressBar · next P2.6 · human: none

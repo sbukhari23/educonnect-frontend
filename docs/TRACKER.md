@@ -17,7 +17,7 @@
 - [x] P2.2 Button, IconButton, Link
 - [x] P2.3 Form fields: Text, Password, Textarea (with counter), Select, Checkbox, Radio, Switch, Field error
 - [x] P2.4 Feedback: Inline alert, Toast, Banner, Badge, Status chip, AI label
-- [ ] P2.5 Display: Card, Avatar, Tag, Empty state, Skeleton, Spinner, Progress bar
+- [x] P2.5 Display: Card, Avatar, Tag, Empty state, Skeleton, Spinner, Progress bar
 - [ ] P2.6 Overlays and navigation: Dialog, Confirm dialog, Sheet, Popover, Menu, Tabs, Breadcrumbs, Pagination/Load more
 - [ ] P2.7 Domain: File dropzone, Vote control, Markdown editor + safe renderer
 - [ ] P2.8 Kit review (a11y, 360 px, dark)
