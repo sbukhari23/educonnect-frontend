@@ -1,11 +1,11 @@
 # CONTEXT (read first every session)
 
-Updated: 2026-12-09 after P0.10 (plan revision 2)
+Updated: 2026-12-14 after the Q&A contract sync
 
 ## Status
 
 Phase: P1 · Next task: P1.8 (Vercel, human step) then P2.1 · Blocked: none
-Backend MVP progress (from Hassan's docs/progress.md at backend commit a7a0477, checked 2026-12-09): P1 foundation done · P2 auth todo · P3 communities todo · P4 Q&A todo · P5 search todo · P6 resources todo. Clone: D:/FYP/educonnect-backend (read-only).
+Backend: synced at commit d80a7db (2026-12-14): P1 foundation, P2 auth, P3 communities, P4 Q&A done · P5 search, P6 resources not built. Clone: D:/FYP/educonnect-backend (read-only). Review: docs/BACKEND_SYNC_REPORT.md · summaries: docs/backend/.
 
 ## Stack
 
@@ -13,7 +13,7 @@ Next.js App Router · React · TS strict · Tailwind v3 (tokens.css) · Better A
 
 ## Architecture in one line
 
-Browser → same-origin /api/* (Next rewrite) → Express /api/v1/* and Better Auth /api/auth/* (cookie session). MSW replaces the backend when NEXT_PUBLIC_API_MOCK=1.
+Browser → same-origin /api/* (Next rewrite) → Express /api/v1/* and Better Auth /api/v1/auth/* (cookie session). MSW replaces the backend when NEXT_PUBLIC_API_MOCK=1.
 
 ## Where things are
 
@@ -25,8 +25,8 @@ pnpm dev · pnpm typecheck · pnpm lint · pnpm test · pnpm e2e (mocks) · pnpm
 
 ## Built so far
 
-Docs, plan, design inputs and spec copies only. No app code yet.
+P1 scaffold and tooling; docs/api/CONTRACT.md; lib/limits.ts, lib/api types and error codes. No screens, MSW or Better Auth client yet.
 
 ## Open conflicts / questions (details in DECISIONS.md)
 
-C-4 to C-6, C-7 · Q-2 to Q-7
+C-4, C-6, C-8, C-9 · Q-2, Q-3, Q-7, Q-8

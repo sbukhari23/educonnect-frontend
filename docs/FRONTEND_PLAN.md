@@ -97,7 +97,7 @@ Backend MVP progress (from Hassan's progress.md, as last checked <date>): P1 don
 Next.js App Router · React · TS strict · Tailwind v3 (tokens.css) · Better Auth client · TanStack Query · RHF + Zod 4 · Radix primitives · MSW · Vitest + Testing Library · Playwright + axe · pnpm · Node 22
 
 ## Architecture in one line
-Browser → same-origin /api/* (Next rewrite) → Express /api/v1/* and Better Auth /api/auth/* (cookie session). MSW replaces the backend when NEXT_PUBLIC_API_MOCK=1.
+Browser → same-origin /api/* (Next rewrite) → Express /api/v1/* and Better Auth /api/v1/auth/* (cookie session). MSW replaces the backend when NEXT_PUBLIC_API_MOCK=1.
 
 ## Where things are
 app/(public) app/(workspace) app/(admin) · components/ui · components/layout · features/<area>/ · lib/api · lib/auth · lib/features.ts · lib/limits.ts · mocks/ · docs/plan · docs/design · docs/specs · docs/api/CONTRACT.md
@@ -180,8 +180,8 @@ pnpm dev · pnpm typecheck · pnpm lint · pnpm test · pnpm e2e (mocks) · pnpm
 - [ ] P4.5 MSW handlers + seed data for all MVP groups, state switches
 - [ ] P4.6 Upload helper with progress, cancel and retry
 ## P5 MVP Auth → 08-mvp-features.md (needs B-P2 to wire)
-- [ ] P5.1 Build S-01 Landing, S-02 Register, S-05 Log in, S-06 Forgot + reset, S-07 Suspended, S-08 Legal (mocks)
-- [ ] P5.2 Wire auth to backend; e2e live: register → log in → reset → log out; lockout; 401/403 handling
+- [ ] P5.1 Build S-01 Landing, S-02 Register, S-05 Log in, S-07 Suspended, S-08 Legal (mocks)
+- [ ] P5.2 Wire auth to backend; e2e live: register → log in → log out; lockout; 401/403 handling
 ## P6 MVP Communities → 08-mvp-features.md (needs B-P3 to wire)
 - [ ] P6.1 Build S-17 Browse, S-18 Community home (Q&A and Resources tabs), My Courses in nav, S-14 Home (MVP)
 - [ ] P6.2 Build admin communities: create, edit, archive (S-47 communities tab)
@@ -207,7 +207,7 @@ pnpm dev · pnpm typecheck · pnpm lint · pnpm test · pnpm e2e (mocks) · pnpm
 - [ ] PQ.6 Requirement trace (MVP FRs)
 - [ ] PQ.7 Production deploy (Vercel + Render + Supabase), smoke test, tag v0.1.0-mvp
 ## P9 Post-MVP (only after PQ.7, one area at a time, each needs its backend phase) → 09-post-mvp.md
-- [ ] P9.1 Email verification S-03, S-04 + affiliation (when backend adds it)
+- [ ] P9.1 Email verification S-03, S-04, password reset S-06 + affiliation (when backend adds them)
 - [ ] P9.2 Profiles, onboarding, settings S-09 to S-13
 - [ ] P9.3 Community requests S-19; Q&A extras: verification badge, attachments, similar questions, AI summary, auto-tags
 - [ ] P9.4 Moderation for authors S-23, report/block/appeal S-43
@@ -225,7 +225,7 @@ pnpm dev · pnpm typecheck · pnpm lint · pnpm test · pnpm e2e (mocks) · pnpm
 
 | Area | In MVP | Not in MVP (hidden by flags) |
 | --- | --- | --- |
-| Auth | Register as Student or Peer Mentor (active at once, no email verification), log in, log out, forgot/reset password by email, 30-min idle expiry, 5-failure 15-min lockout, suspended message | Email verification, affiliation, profiles, privacy, onboarding, settings, account deletion |
+| Auth | Register as Student or Peer Mentor (active at once, no email verification), log in, log out, 30-min idle expiry, 5-failure 15-min lockout, suspended message | Password reset, email verification, affiliation, profiles, privacy, onboarding, settings, account deletion |
 | Communities | Browse/search active courses with member counts, details, join/leave, My Courses, member-only posting; Admin create/edit/archive | Community requests |
 | Q&A | Ask, answer, comment, vote up or down on answers (change or remove; not own), one accepted answer, author edit (edited badge) and delete, sort recent/votes, unanswered filter | Verification badges, attachments, similar-question check, AI summary/tags, reporting |
 | Resources | Two-step upload ≤ 25 MB (PDF, DOCX, PPTX, TXT, PNG, JPEG, MP4), retry keeps metadata, list with type filter, preview and download by signed URL, edit/delete own | Similar-file warning, topic collections, status notifications |
@@ -238,15 +238,15 @@ Content is published at once in the MVP (no held state). Posts and resources sti
 
 - Better Auth with database sessions in an httpOnly cookie. No JWT or tokens in JavaScript; nothing auth-related goes in localStorage.
 - **Same-origin proxy**: `next.config` rewrites `/api/:path*` → `${BACKEND_ORIGIN}/api/:path*`. The browser only talks to the frontend origin, so the session cookie is first-party (avoids Safari/Firefox third-party cookie blocking) and CORS is not needed for browser calls. Backend `trustedOrigins` must include the frontend origins (local, preview, production) — Q-3.
-- Client: `createAuthClient` from `better-auth/react` in `lib/auth/client.ts` with `inferAdditionalFields` for `role` and `status`. Use its `signUp.email`, `signIn.email`, `signOut`, `useSession`, password reset request and reset calls (confirm exact names in current docs).
-- Guards: `middleware.ts` only checks for the session cookie (`getSessionCookie` from `better-auth/cookies`) and redirects to `/login?next=`. Real checks happen server-side: a server helper calls `/api/auth/get-session` with the incoming cookie for layouts that need the user and role. The backend enforces everything; UI gating is only for clarity.
-- Expiry: on any 401 from the API, clear the query cache, keep form drafts (autosaved), and go to `/login?reason=expired&next=…`. No client idle timer in the MVP.
-- Lockout and suspension: map the backend's error codes (Q-4) to the lockout message (with time left if provided) and to `/suspended`.
-- Reset link: the email link must open the frontend `/reset-password?token=…` (backend `redirectTo`/reset URL setting — Q-3).
+- Client: `createAuthClient` from `better-auth/react` in `lib/auth/client.ts` with `inferAdditionalFields` for `role` and `status`. Set `basePath: "/api/v1/auth"`. Use its `signUp.email`, `signIn.email`, `signOut`, `useSession`. No password reset in the MVP (backend does not enable it).
+- Guards: `middleware.ts` only checks for the session cookie (`getSessionCookie` from `better-auth/cookies`) and redirects to `/login?next=`. Real checks happen server-side: a server helper calls `/api/v1/auth/get-session` with the incoming cookie for layouts that need the user and role. The backend enforces everything; UI gating is only for clarity.
+- Expiry: call `get-session` from the client while the user is active (it is the only route that renews the cookie). On any 401 from the API, clear the query cache, keep form drafts (autosaved), and go to `/login?reason=expired&next=…`. No client idle timer in the MVP.
+- Lockout and suspension: Better Auth errors carry `message` (no envelope): 429 = locked for 15 minutes, 403 = suspended → `/suspended` (see CONTRACT.md).
+- Password reset (FR-009) is post-MVP: keep `/forgot-password` and `/reset-password` behind a `lib/features.ts` flag with no link to them (C-8).
 
 ### 3.3 API conventions (fill from the backend; mark each line CONFIRMED when checked)
 
-- Base: `/api/v1` for app routes, Better Auth under its own base path (default `/api/auth`).
+- Base: `/api/v1` for app routes, Better Auth under `/api/v1/auth`.
 - Envelope: success and error shapes from `src/utils/api-response.ts`; error codes from `src/constants/error-codes.ts`; limits from `src/constants/limits.ts`; messages from `src/constants/messages.ts` (do not copy wording blindly; UI copy follows `docs/design/A11Y_CONTENT.md`).
 - IDs are UUIDs. Times are UTC ISO strings; display in the user's local time.
 - Pagination, sorting and filter parameter names: copy exactly from the route schemas (Q-5).
@@ -312,7 +312,7 @@ P2.8: review `/dev/components` at 360 and 1440, light and dark, axe; log and fix
 
 | Group | MVP routes | Screens |
 | --- | --- | --- |
-| `(public)` | `/` `/register` `/login` `/forgot-password` `/reset-password` `/suspended` `/legal/[doc]` | S-01, S-02, S-05 to S-08 |
+| `(public)` | `/` `/register` `/login` `/forgot-password` `/reset-password` `/suspended` `/legal/[doc]` | S-01, S-02, S-05, S-07, S-08 (S-06 post-MVP) |
 | `(workspace)` | `/home` `/search` `/c` `/c/[code]` `/c/[code]/ask` `/c/[code]/q/[id]` `/c/[code]/resources` `/c/[code]/resources/upload` `/c/[code]/resources/[id]` | S-14 to S-18, S-20 to S-22, S-24 to S-26 |
 | `(admin)` | `/admin/communities` | S-47 (communities tab) |
 | post-MVP | `/register/check-email` `/verify/[token]` `/onboarding/[step]` `/me` `/u/[id]` `/settings` `/c/request` `/groups/**` `/mentors/**` `/mentorships` `/mentor-hub` `/messages/**` `/notifications` `/reputation` `/admin/**` | others |
@@ -362,7 +362,7 @@ P2.8: review `/dev/components` at 360 and 1440, light and dark, axe; log and fix
 
 | Task | Build exactly this |
 | --- | --- |
-| P5.1 | S-01 landing (no sign-up CTA claims about features outside the MVP). S-02 register: name, email, password + strength meter, role Student / Peer Mentor, Terms checkbox; on success the user is signed in and goes to `/c` (choose courses). No affiliation, no email step. S-05 login: generic error with focus; lockout message from the error code. S-06 forgot (always shows the same confirmation) and reset (new password twice, success → login). S-07 suspended. S-08 Terms, Privacy, Guidelines as static pages. |
+| P5.1 | S-01 landing (no sign-up CTA claims about features outside the MVP). S-02 register: name, email, password + strength meter, role Student / Peer Mentor, Terms checkbox; on success the user is signed in and goes to `/c` (choose courses). No affiliation, no email step. S-05 login: generic error with focus; lockout message on HTTP 429. S-06 forgot and reset are post-MVP (C-8): not built, no link on S-05. S-07 suspended. S-08 Terms, Privacy, Guidelines as static pages. |
 | P6.1 | S-17 search by name or code, member counts, Join/Open, archived communities not listed. S-18 header with Join/Leave (confirm), member-only Ask and Upload buttons (non-members see "Join to post"), tabs Questions and Resources only. S-14 Home (MVP): greeting, global search, My Courses cards with links, empty state pointing to `/c` (C-6). |
 | P6.2 | Admin list of communities with status, create/edit form (code, name, description), archive with confirm; duplicate code error on the field. |
 | P7.1 | List with sort Recent / Top voted, Unanswered filter, answer count, accepted marker, edited badge, empty state. |
@@ -379,6 +379,7 @@ P2.8: review `/dev/components` at 360 and 1440, light and dark, axe; log and fix
 Start only after PQ.7. Each P9 task: confirm with the user and Hassan that the backend part exists or is planned, re-sync its contract, turn on its flag, then follow the Build and Wire recipes. Screen notes from revision 1 still apply:
 
 - Verification S-03/S-04: resend with cooldown; expired link → resend.
+- Password reset S-06 (FR-009): request always shows the same confirmation; reset asks for the new password twice, then login.
 - Profiles S-10 to S-12: per-field visibility; avatar JPG/PNG with crop. Settings S-13: notification prefs, DM privacy, theme, password, delete account.
 - Q&A extras: Peer Mentor/Admin verification badge (FR-117), attachments, similar-question panel, AI summary with label and report, editable AI tags; held state S-23 visible only to the author.
 - Groups and sessions S-27 to S-34: public/private (FR-116), goals with AI-extracted tasks that need accept, Jitsi via `@jitsi/react-sdk`, audio-only and chat-only modes, past start rejected.
@@ -390,7 +391,7 @@ Start only after PQ.7. Each P9 task: confirm with the user and Hassan that the b
 <!-- split: docs/plan/10-quality-release.md -->
 ## 10. MVP quality and release (PQ)
 
-**PQ.1** Playwright live run of the backend plan's smoke flow (register → log in → reset → log out; admin creates course → student joins; ask, answer, comment, vote, accept; upload, retry, preview, download; semantic search and keyword fallback), on mobile and desktop.
+**PQ.1** Playwright live run of the backend plan's smoke flow (register → log in → log out; admin creates course → student joins; ask, answer, comment, vote, accept; upload, retry, preview, download; semantic search and keyword fallback), on mobile and desktop.
 **PQ.2** axe on every page in e2e; keyboard-only pass of each flow; NVDA + Firefox spot check of login, ask, thread, upload; results in `docs/quality/a11y.md` (WCAG 2.1 AA target).
 **PQ.3** Lighthouse mobile on Home, Thread, Search: Performance ≥ 85, Accessibility ≥ 95; first-load JS ≤ 200 KB gzip per route where possible; lazy-load the Markdown preview and media preview. Results in `docs/quality/performance.md`.
 **PQ.4** Every MVP route at 360, 768, 1440: no horizontal scroll at 360.

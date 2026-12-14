@@ -63,7 +63,7 @@ Backend MVP progress (from Hassan's progress.md, as last checked <date>): P1 don
 Next.js App Router · React · TS strict · Tailwind v3 (tokens.css) · Better Auth client · TanStack Query · RHF + Zod 4 · Radix primitives · MSW · Vitest + Testing Library · Playwright + axe · pnpm · Node 22
 
 ## Architecture in one line
-Browser → same-origin /api/* (Next rewrite) → Express /api/v1/* and Better Auth /api/auth/* (cookie session). MSW replaces the backend when NEXT_PUBLIC_API_MOCK=1.
+Browser → same-origin /api/* (Next rewrite) → Express /api/v1/* and Better Auth /api/v1/auth/* (cookie session). MSW replaces the backend when NEXT_PUBLIC_API_MOCK=1.
 
 ## Where things are
 app/(public) app/(workspace) app/(admin) · components/ui · components/layout · features/<area>/ · lib/api · lib/auth · lib/features.ts · lib/limits.ts · mocks/ · docs/plan · docs/design · docs/specs · docs/api/CONTRACT.md
