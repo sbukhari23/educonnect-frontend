@@ -25,3 +25,9 @@ Old plan files to delete (P0.11): docs/plan/03-scaffold.md 04-ui-kit.md 05-shell
 2026-12-14 · P2.6 Dialog, Sheet, ConfirmDialog, Popover, Menu, Tabs, Breadcrumbs, Pagination/LoadMore (Radix) · next P2.7 · human: none
 2026-12-14 · P2.7 FileDropzone (limits.ts), VoteControl, MarkdownEditor + sanitised Markdown; react-markdown, rehype-sanitize added · next P2.8 · human: none
 2026-12-14 · P2.8 Kit review at 360/1440/320, light and dark, axe incl. open overlays, 44 px targets; KIT-1..4 fixed; 50 unit + 16 e2e pass · next P3.1 · human: none
+2026-12-14 · P3.1 MVP route placeholders, lib/routes.ts, lib/features.ts (all off) · next P3.2 · human: none
+2026-12-14 · P3.2 Public shell: skip link, Log in/Register, legal footer · next P3.3 · human: none
+2026-12-14 · P3.3 Workspace shell (top bar, sidebar/rail, bottom tabs, log out), lib/auth client + mock session; better-auth added · next P3.4 · human: none
+2026-12-14 · P3.4 Admin shell (Administrator header, Communities nav, back to workspace) · next P3.5 · human: none
+2026-12-14 · P3.5 proxy.ts cookie check, server session guard, admin 403, suspended redirect, mock sign-in; unit + e2e pass (live backend not run) · next P3.6 · human: none
+2026-12-14 · P3.6 loading/error/not-found states, offline banner, server-waking notice; P3 done, 84 unit + 28 e2e pass · next P4.1 · human: none

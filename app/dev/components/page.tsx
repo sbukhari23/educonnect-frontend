@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { Gallery } from "./Gallery";
 
 export const metadata: Metadata = {
-  title: "Component gallery · EduConnect",
+  title: "Component gallery",
   robots: { index: false, follow: false },
 };
 

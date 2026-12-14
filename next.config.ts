@@ -6,6 +6,8 @@ import { securityHeaders } from "./lib/security-headers";
 const env = parseEnv(process.env);
 
 const nextConfig: NextConfig = {
+  // Enables forbidden() and app/forbidden.tsx for the admin role gate.
+  experimental: { authInterrupts: true },
   async rewrites() {
     // Same-origin API: the browser never learns the backend URL. Skipped when MSW answers calls.
     if (env.apiMock || !env.backendOrigin) return [];

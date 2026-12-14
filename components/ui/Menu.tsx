@@ -2,7 +2,7 @@
 
 import type { LucideIcon } from "lucide-react";
 import { DropdownMenu } from "radix-ui";
-import type { ReactElement } from "react";
+import type { ReactElement, ReactNode } from "react";
 
 import { cn } from "@/lib/cn";
 
@@ -18,9 +18,11 @@ export type MenuProps = {
   trigger: ReactElement;
   items: MenuItem[];
   align?: "start" | "end";
+  /** Non-interactive text above the items, such as who is signed in. */
+  header?: ReactNode;
 };
 
-export function Menu({ trigger, items, align = "end" }: MenuProps) {
+export function Menu({ trigger, items, header, align = "end" }: MenuProps) {
   // Not modal: a modal menu hides the page from screen readers while its controls stay focusable.
   return (
     <DropdownMenu.Root modal={false}>
@@ -32,6 +34,11 @@ export function Menu({ trigger, items, align = "end" }: MenuProps) {
           collisionPadding={16}
           className="z-50 max-w-xs rounded-control border border-border-divider bg-surface py-1 text-content-primary shadow-lg"
         >
+          {header && (
+            <DropdownMenu.Label className="border-b border-border-divider px-4 py-2 text-body-sm">
+              {header}
+            </DropdownMenu.Label>
+          )}
           {items.map(({ label, icon: Icon, onSelect, destructive, disabled }) => (
             <DropdownMenu.Item
               key={label}

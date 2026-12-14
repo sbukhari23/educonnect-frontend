@@ -6,20 +6,20 @@ import { focusRing } from "./styles";
 export const buttonVariants = cva(
   [
     "inline-flex min-h-12 min-w-12 items-center justify-center gap-2 rounded-control border font-semibold",
-    "disabled:cursor-not-allowed disabled:opacity-50 aria-disabled:cursor-progress",
+    "disabled:pointer-events-none disabled:opacity-50 aria-disabled:cursor-progress",
     focusRing,
   ],
   {
     variants: {
       variant: {
         primary:
-          "border-primary-600 bg-primary-600 text-content-on-primary enabled:hover:bg-primary-700 enabled:active:brightness-90",
+          "border-primary-600 bg-primary-600 text-content-on-primary hover:bg-primary-700 active:brightness-90",
         secondary:
-          "border-border-control bg-surface text-content-primary enabled:hover:bg-overlay-hover enabled:active:bg-overlay-pressed",
+          "border-border-control bg-surface text-content-primary hover:bg-overlay-hover active:bg-overlay-pressed",
         ghost:
-          "border-transparent text-primary-600 enabled:hover:bg-overlay-hover enabled:active:bg-overlay-pressed",
+          "border-transparent text-primary-600 hover:bg-overlay-hover active:bg-overlay-pressed",
         danger:
-          "border-danger bg-danger text-content-on-primary enabled:hover:brightness-90 enabled:active:brightness-75",
+          "border-danger bg-danger text-content-on-primary hover:brightness-90 active:brightness-75",
       },
       size: {
         sm: "px-3 text-body-sm",
