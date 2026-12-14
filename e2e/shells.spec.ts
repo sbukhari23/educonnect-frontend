@@ -74,7 +74,8 @@ test("unknown pages and lost connections are explained", async ({ page, context 
 test("button-styled links stay readable on hover", async ({ page }) => {
   await page.goto("/");
   for (const name of ["Log in", "Register"]) {
-    const link = page.getByRole("link", { name, exact: true });
+    const header = page.getByRole("navigation", { name: "Account" });
+    const link = header.getByRole("link", { name, exact: true });
     await link.hover();
     await expect(link).toHaveCSS("text-decoration-line", "none");
     await expectAccessibleAndFits(page);

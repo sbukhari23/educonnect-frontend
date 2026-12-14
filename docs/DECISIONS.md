@@ -44,6 +44,11 @@ Format: date · decision · why. Close a C-/Q- line by moving it to Decisions wi
 
 - 2026-12-14 · MSW 3 (current release) instead of 2; `?mock=quota|fallback` come with the search mocks
 
+- 2026-12-14 · Display, h1 and h2 are weight 600: the screen images show them bold, the design token file omits the weight
+- 2026-12-14 · S-02 offers "Peer Mentor" without "(needs verification)": verification is post-MVP
+- 2026-12-14 · S-07 shows the reason from the log in answer only; no date, appeal button or support address, because the backend provides none
+- 2026-12-14 · Terms, Privacy and Guidelines are draft text written for the MVP and labelled as a draft; the team must review them
+
 ## Conflicts (raise with Hassan)
 - C-4 · NFR-35 requires recording the accepted Terms/Privacy version and time (SDS terms_version, terms_accepted_at); backend records neither and has no plan for it. Frontend keeps the checkbox
 - C-6 · No endpoint for recent/unanswered questions across a user's courses; MVP Home shows My Courses and search. Ask for a feed endpoint

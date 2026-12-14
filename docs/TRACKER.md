@@ -36,7 +36,7 @@
 - [!] P4.5 MSW handlers + seed data for all MVP groups, state switches: confirmed groups done; resources and search wait on Q-9
 - [x] P4.6 Upload helper with progress, cancel and retry
 ## P5 MVP Auth → 08-mvp-features.md (needs B-P2 to wire)
-- [ ] P5.1 Build S-01 Landing, S-02 Register, S-05 Log in, S-07 Suspended, S-08 Legal (mocks)
+- [x] P5.1 Build S-01 Landing, S-02 Register, S-05 Log in, S-07 Suspended, S-08 Legal (mocks)
 - [ ] P5.2 Wire auth to backend; e2e live: register → log in → log out; lockout; 401/403 handling
 ## P6 MVP Communities → 08-mvp-features.md (needs B-P3 to wire)
 - [ ] P6.1 Build S-17 Browse, S-18 Community home (Q&A and Resources tabs), My Courses in nav, S-14 Home (MVP)

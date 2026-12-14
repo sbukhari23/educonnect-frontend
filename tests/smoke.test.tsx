@@ -9,7 +9,9 @@ import { axe } from "./axe";
 describe("smoke", () => {
   it("renders the home page without accessibility violations", async () => {
     const { container } = render(<Home />);
-    expect(screen.getByRole("heading", { name: "EduConnect" })).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { name: "Learn together at your university" }),
+    ).toBeInTheDocument();
     expect(await axe(container)).toHaveNoViolations();
   });
 

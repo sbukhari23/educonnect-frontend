@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
-import { PagePlaceholder } from "@/components/layout/PagePlaceholder";
+import { LegalDocument } from "@/features/legal/LegalDocument";
 import { type LegalDoc, legalDocs } from "@/lib/routes";
 
 export const dynamicParams = false;
@@ -18,5 +18,5 @@ export async function generateMetadata({ params }: PageProps<"/legal/[doc]">): P
 export default async function LegalPage({ params }: PageProps<"/legal/[doc]">) {
   const { doc } = await params;
   if (!Object.hasOwn(legalDocs, doc)) notFound();
-  return <PagePlaceholder title={legalDocs[doc as LegalDoc]} screen="S-08" />;
+  return <LegalDocument doc={doc as LegalDoc} />;
 }

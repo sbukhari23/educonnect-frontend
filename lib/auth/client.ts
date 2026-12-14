@@ -1,15 +1,43 @@
 // The only place the browser talks to Better Auth.
+import { inferAdditionalFields } from "better-auth/client/plugins";
 import { createAuthClient } from "better-auth/react";
 
 import { validate } from "@/lib/api/client";
-import { errorFromResponse } from "@/lib/api/errors";
+import { ApiError, errorFromResponse } from "@/lib/api/errors";
 import { mocksReady } from "@/lib/api/mock-ready";
 import { currentUserSchema } from "@/lib/api/schemas";
 import type { CurrentUser } from "@/lib/api/types";
 
 import { isMockMode, setMockSession } from "./mock";
 
-export const authClient = createAuthClient({ basePath: "/api/v1/auth" });
+export const authClient = createAuthClient({
+  basePath: "/api/v1/auth",
+  plugins: [inferAdditionalFields({ user: { role: { type: "string", required: false } } })],
+});
+
+type AuthResult = { error: { status: number; message?: string } | null };
+
+async function authCall(run: () => Promise<AuthResult>) {
+  await mocksReady();
+  let result: AuthResult;
+  try {
+    result = await run();
+  } catch (cause) {
+    throw new ApiError({ kind: "network", message: "Network error", cause });
+  }
+  if (result.error) throw errorFromResponse(result.error.status, result.error);
+}
+
+export const signIn = (input: { email: string; password: string }) =>
+  authCall(() => authClient.signIn.email(input));
+
+/** Creates the account and signs it in. */
+export const signUp = (input: {
+  name: string;
+  email: string;
+  password: string;
+  role: "student" | "peer_mentor";
+}) => authCall(() => authClient.signUp.email(input));
 
 export async function signOut() {
   if (isMockMode()) {

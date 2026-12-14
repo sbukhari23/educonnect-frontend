@@ -12,6 +12,8 @@ import { NAME_MAX_LENGTH, PASSWORD_MAX_LENGTH, PASSWORD_MIN_LENGTH } from "@/lib
 
 import { api, body, scenario, text } from "../http";
 
+const MOCK_REASON = "Repeated posts that broke the community guidelines.";
+
 const error = (status: number, message: string, code?: string) =>
   HttpResponse.json({ message, ...(code && { code }) }, { status });
 
@@ -31,7 +33,8 @@ export const authHandlers = [
     const account = mockAccountFor(String(input.email ?? ""));
     if (!account || !password(input.password)) return error(401, "Invalid email or password.");
     const user = mockUser(`mock-${account}`)!;
-    if (user.status === "suspended") return error(403, "This account is suspended.");
+    if (user.status === "suspended")
+      return error(403, `Your account has been suspended: ${MOCK_REASON}`);
     setMockSession(account);
     return HttpResponse.json({ redirect: false, token: "mock", user });
   }),
