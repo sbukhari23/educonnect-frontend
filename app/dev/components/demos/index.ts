@@ -2,6 +2,7 @@ import type { ComponentType } from "react";
 
 import { ButtonsDemo } from "./Buttons";
 import { DisplayDemo } from "./Display";
+import { DomainDemo } from "./Domain";
 import { FeedbackDemo } from "./Feedback";
 import { FormsDemo } from "./Forms";
 import { FoundationsDemo } from "./Foundations";
@@ -16,4 +17,5 @@ export const demos: DemoEntry[] = [
   { id: "feedback", title: "Feedback", Demo: FeedbackDemo },
   { id: "display", title: "Display", Demo: DisplayDemo },
   { id: "overlays", title: "Overlays and navigation", Demo: OverlaysDemo },
+  { id: "domain", title: "Upload, voting and Markdown", Demo: DomainDemo },
 ];
