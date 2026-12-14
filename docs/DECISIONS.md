@@ -35,6 +35,8 @@ Format: date · decision · why. Close a C-/Q- line by moving it to Decisions wi
 
 - 2026-12-14 · /dev/components is 404 in production builds unless ENABLE_DEV_GALLERY=1 (set by CI and Playwright only) · e2e axe review needs it on a `next start` build
 
+- 2026-12-14 · Added a `passwordReset` flag to lib/features.ts (not in plan 06 list); /forgot-password and /reset-password are 404 while it is off · follows C-8
+
 ## Conflicts (raise with Hassan)
 - C-4 · NFR-35 requires recording the accepted Terms/Privacy version and time (SDS terms_version, terms_accepted_at); backend records neither and has no plan for it. Frontend keeps the checkbox
 - C-6 · No endpoint for recent/unanswered questions across a user's courses; MVP Home shows My Courses and search. Ask for a feed endpoint

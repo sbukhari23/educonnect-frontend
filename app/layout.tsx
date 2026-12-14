@@ -11,7 +11,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "EduConnect",
+  title: { default: "EduConnect", template: "%s · EduConnect" },
   description: "Course-based peer learning for university students.",
 };
 
