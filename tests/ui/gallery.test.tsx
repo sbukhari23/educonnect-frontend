@@ -31,6 +31,14 @@ describe("component gallery", () => {
 
   it("is not found in production", () => {
     vi.stubEnv("NODE_ENV", "production");
+    // CI sets the flag for the whole job, so the test must not inherit it.
+    vi.stubEnv("ENABLE_DEV_GALLERY", "");
     expect(() => ComponentsPage()).toThrow(/NEXT_HTTP_ERROR_FALLBACK;404/);
+  });
+
+  it("is served in production when the flag is set", () => {
+    vi.stubEnv("NODE_ENV", "production");
+    vi.stubEnv("ENABLE_DEV_GALLERY", "1");
+    expect(() => ComponentsPage()).not.toThrow();
   });
 });
