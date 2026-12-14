@@ -31,7 +31,7 @@
 ## P4 Data layer → 07-data.md
 - [x] P4.1 docs/api/CONTRACT.md: conventions + all MVP route groups (synced from backend where built, DRAFT otherwise)
 - [x] P4.2 lib/api client, ApiError, error-codes, limits
-- [ ] P4.3 Better Auth client + session hooks
+- [x] P4.3 Better Auth client + session hooks
 - [ ] P4.4 TanStack Query setup, keys, invalidation map
 - [ ] P4.5 MSW handlers + seed data for all MVP groups, state switches
 - [ ] P4.6 Upload helper with progress, cancel and retry

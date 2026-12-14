@@ -33,3 +33,4 @@ Old plan files to delete (P0.11): docs/plan/03-scaffold.md 04-ui-kit.md 05-shell
 2026-12-14 · P3.6 loading/error/not-found states, offline banner, server-waking notice; P3 done, 84 unit + 28 e2e pass · next P4.1 · human: none
 2026-12-14 · P4.1 contract checked against backend d80a7db (unchanged); Q-9 logged for resource/search shapes · next P4.2 · human: none
 2026-12-14 · P4.2 lib/api client, ApiError, user messages, Zod response schemas · next P4.3 · human: none
+2026-12-14 · P4.3 useCurrentUser, SessionWatcher (401 + renewal on activity), requireRole, cache cleared on log out; react-query added · next P4.4 · human: none
