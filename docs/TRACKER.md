@@ -23,7 +23,7 @@
 - [x] P2.8 Kit review (a11y, 360 px, dark)
 ## P3 Shells and routing → 06-shells.md
 - [x] P3.1 Route map, feature flags (lib/features.ts)
-- [ ] P3.2 Public shell
+- [x] P3.2 Public shell
 - [ ] P3.3 Workspace shell (MVP navigation)
 - [ ] P3.4 Admin shell
 - [ ] P3.5 Route guards (middleware cookie check + server session check), role gate
