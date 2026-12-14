@@ -68,3 +68,44 @@ export type CommunityMembership = { userId: string; communityId: string; joinedA
 
 export type VoteValue = -1 | 1;
 export type ThreadState = "open" | "closed" | "locked";
+export type QuestionSort = "recent" | "votes";
+
+export type PostAuthor = { id: string; name: string; role: UserRole };
+
+type PostBase = {
+  id: string;
+  communityId: string;
+  body: string;
+  createdAt: string;
+  editedAt: string | null;
+  isEdited: boolean;
+  author: PostAuthor;
+};
+
+export type Question = PostBase & {
+  title: string;
+  status: "published";
+  threadState: ThreadState;
+  answerCount: number;
+  voteScore: number;
+  hasAcceptedAnswer: boolean;
+};
+
+export type Comment = PostBase & { parentId: string };
+
+export type Answer = PostBase & {
+  questionId: string;
+  acceptedAt: string | null;
+  isAccepted: boolean;
+  voteScore: number;
+  userVote: VoteValue | null;
+  comments: Comment[];
+};
+
+export type Thread = Question & { comments: Comment[]; answers: Answer[] };
+
+export type QuestionBody = { title: string; body: string };
+export type VoteResult = { answerId: string; voteScore: number; userVote: VoteValue | null };
+export type AcceptedAnswer = { questionId: string; answerId: string; acceptedAt: string };
+export type ThreadStateResult = { id: string; threadState: ThreadState };
+export type ListQuestionsQuery = PageQuery & { sort?: QuestionSort; unanswered?: boolean };

@@ -1,13 +1,13 @@
 # Backend plan and progress (frontend view)
 
-Source: [implementation_plan.md](https://github.com/Hassan-Shahid123/educonnect-backend/blob/073679c/docs/implementation_plan.md) and [progress.md](https://github.com/Hassan-Shahid123/educonnect-backend/blob/073679c/docs/progress.md) at `073679c`.
+Source: [implementation_plan.md](https://github.com/Hassan-Shahid123/educonnect-backend/blob/073679c/docs/implementation_plan.md) and [progress.md](https://github.com/Hassan-Shahid123/educonnect-backend/blob/073679c/docs/progress.md) at `d80a7db`.
 
 | Phase | Scope | State | Unblocks |
 | --- | --- | --- | --- |
 | 1 | Foundation, storage adapter | Done | |
 | 2 | Better Auth, roles, lockout, suspension | Done | P5.2 |
 | 3 | Course communities and membership | Done | P6.3 |
-| 4 | Questions, answers, comments, votes, accept | Not started | P7.4 |
+| 4 | Questions, answers, comments, votes, accept | Done | P7.4 |
 | 5 | Semantic search, keyword fallback, daily quota | Not started | P8.6 |
 | 6 | Two-step resource upload, signed URLs | Not started | P8.5 |
 

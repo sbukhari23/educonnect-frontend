@@ -15,3 +15,4 @@ Old plan files to delete (P0.11): docs/plan/03-scaffold.md 04-ui-kit.md 05-shell
 2026-12-09 · P1.7 GitHub Actions CI (check, build, e2e mocks), unverified until pushed · next P1.8 Vercel (human) · human: push branches, open PR, connect Vercel
 2026-12-12 · Spec and backend sync: CONTRACT.md from backend 073679c, limits/types, plan updated (auth path /api/v1/auth, reset post-MVP), backend review report · next P2.1 · human: send report to Hassan, decide C-8
 2026-12-12 · Imported backend docs (CONTRACT rebuilt, docs/backend/ summaries); backend unchanged at 073679c; MSW still not built (P4.5) · next P2.1 · human: send report to Hassan, confirm C-8
+2026-12-14 · Q&A routes synced into CONTRACT.md, types and backend summaries (backend d80a7db) · next P2.1 · human: push chore/spec-sync when ready

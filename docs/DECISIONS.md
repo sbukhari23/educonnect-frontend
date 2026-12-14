@@ -31,6 +31,7 @@ Format: date · decision · why. Close a C-/Q- line by moving it to Decisions wi
 - 2026-12-12 · MVP has no email verification (backend DEC-04) and publishes content at once, keeping post.status for moderation later (DEC-05); SRS FR-003, BR-1 and SS-9 remain the full target · closes C-5
 - 2026-12-12 · Backend DEC-07/DEC-08: files are private, previewed and downloaded by signed URL (300 s, so refresh on expiry); app routes use the success/error envelope, Better Auth routes do not · frontend follows
 - 2026-12-12 · Backend trusts and allows one origin, CORS_ORIGIN, default http://localhost:3000 (setup.md) · run the frontend on port 3000 against a local backend
+- 2026-12-14 · Backend d80a7db: post bodies are stored as sent (trimmed); the client renders Markdown and sanitises · closes Q-6
 
 ## Conflicts (raise with Hassan)
 - C-4 · NFR-35 requires recording the accepted Terms/Privacy version and time (SDS terms_version, terms_accepted_at); backend records neither and has no plan for it. Frontend keeps the checkbox
@@ -41,6 +42,5 @@ Format: date · decision · why. Close a C-/Q- line by moving it to Decisions wi
 ## Open questions
 - Q-2 · Backend URL on Render for BACKEND_ORIGIN (still TBD in backend setup.md; local is http://localhost:4000)
 - Q-3 · CORS_ORIGIN is a single origin and is the only trusted origin: how will Vercel preview URLs be allowed?
-- Q-6 · Post body format: plain Markdown text stored as-is? (frontend renders sanitised Markdown)
 - Q-7 · Search response must say which mode ran (semantic or keyword) and why (AI unavailable or quota used), ideally with remaining quota
 - Q-8 · Can auth errors carry stable codes (lockout, suspended) and the remaining lockout time? Today only the HTTP status and English message

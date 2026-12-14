@@ -1,11 +1,11 @@
 # CONTEXT (read first every session)
 
-Updated: 2026-12-12 after the spec and backend sync
+Updated: 2026-12-14 after the Q&A contract sync
 
 ## Status
 
 Phase: P1 · Next task: P1.8 (Vercel, human step) then P2.1 · Blocked: none
-Backend: synced at commit 073679c (2026-12-12): P1 foundation, P2 auth, P3 communities done · P4 Q&A, P5 search, P6 resources not built. Clone: D:/FYP/educonnect-backend (read-only). Review: docs/BACKEND_SYNC_REPORT.md · summaries: docs/backend/.
+Backend: synced at commit d80a7db (2026-12-14): P1 foundation, P2 auth, P3 communities, P4 Q&A done · P5 search, P6 resources not built. Clone: D:/FYP/educonnect-backend (read-only). Review: docs/BACKEND_SYNC_REPORT.md · summaries: docs/backend/.
 
 ## Stack
 
@@ -29,4 +29,4 @@ P1 scaffold and tooling; docs/api/CONTRACT.md; lib/limits.ts, lib/api types and 
 
 ## Open conflicts / questions (details in DECISIONS.md)
 
-C-4, C-6, C-8, C-9 · Q-2, Q-3, Q-6, Q-7, Q-8
+C-4, C-6, C-8, C-9 · Q-2, Q-3, Q-7, Q-8

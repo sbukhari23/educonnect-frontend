@@ -1,6 +1,6 @@
 # API contract
 
-Source: backend `docs/api-specification.md` and code at commit `073679c` (2026-12-12). **CONFIRMED** = built in that commit (`C` below). **DRAFT** = not built; operations come from the backend plan and paths are not named unless shown.
+Source: backend `docs/api-specification.md` and code at commit `d80a7db` (Phases 1–4). **CONFIRMED** = built; `073679c` sections are unchanged in `d80a7db`. **DRAFT** = not built; operations come from the backend plan and paths are not named unless shown.
 
 ## Conventions
 
@@ -78,17 +78,40 @@ Guards: **public** · **user** (signed in and active; 401, or 403 if suspended, 
 
 The **member** guard exists for Phase 4 and 6 writes: 400 bad id, 404 unknown community, 403 archived or non-member.
 
+## Q&A (CONFIRMED `d80a7db`)
+
+`Author` = `{ id, name, role }`
+`Question` = `{ id, communityId, title, body, status, threadState: "open"|"closed"|"locked", createdAt, editedAt|null, isEdited, author, answerCount, voteScore, hasAcceptedAnswer }` (`voteScore` is the sum over its answers)
+`Comment` = `{ id, communityId, parentId, body, createdAt, editedAt|null, isEdited, author }`
+`Answer` = `{ id, communityId, questionId, body, createdAt, editedAt|null, isEdited, acceptedAt|null, isAccepted, voteScore, userVote: -1|1|null, author, comments: Comment[] }`
+`Thread` = `Question & { comments: Comment[], answers: Answer[] }`; answers are accepted first, then by score, then oldest. Not paginated.
+
+Limits: `title` 5–200, `body` 1–20000, both trimmed. Bodies are stored as sent; render and sanitise on the client. Reading needs only a signed-in user; posting and voting need membership of an active community. All routes can answer 400 and 401.
+
+| Method and path (`/api/v1`) | Who | Request | Response | Errors |
+| --- | --- | --- | --- | --- |
+| `POST /communities/:communityId/questions` | member | `title`, `body` | 201 `Question` | 403; 404 |
+| `GET /communities/:communityId/questions` | user | `sort?` `recent` (default)\|`votes`, `unanswered?` `true`\|`false`, `page`, `limit` | `Question[]` + `meta` | 404 |
+| `GET /questions/:questionId` | user | | `Thread` | 404 |
+| `PATCH /questions/:questionId` | author | `title?`, `body?` (at least one) | `Question` | 403; 404; 409 locked |
+| `DELETE /questions/:questionId` | author | | 204 | 403; 404 |
+| `PATCH /questions/:questionId/state` | admin (any); author (`open`↔`closed` unless locked) | `threadState` | `{ id, threadState }` | 403; 404 |
+| `POST /questions/:questionId/answers` | member | `body` | 201 `Answer` | 403; 404; 409 closed or locked |
+| `POST /questions/:questionId/comments` | member | `body` | 201 `Comment` | 403; 404; 409 locked |
+| `PUT /questions/:questionId/accepted-answer` | asker | `answerId` | `{ questionId, answerId, acceptedAt }` | 403; 404; 409 locked |
+| `DELETE /questions/:questionId/accepted-answer` | asker | | 204 | 403; 404; 409 locked |
+| `PATCH /answers/:answerId` | author | `body` | `Answer` | 403; 404; 409 locked |
+| `DELETE /answers/:answerId` | author | | 204 | 403; 404 |
+| `POST /answers/:answerId/comments` | member | `body` | 201 `Comment` | 403; 404; 409 locked |
+| `PUT /answers/:answerId/vote` | member, not the author | `value` `-1`\|`1` (casts or switches) | `{ answerId, voteScore, userVote }` | 403 own answer or not a member; 404 |
+| `DELETE /answers/:answerId/vote` | user | | `{ answerId, voteScore, userVote: null }` | 404 no vote |
+| `PATCH /comments/:commentId` | author | `body` | `Comment` | 403; 404; 409 locked |
+| `DELETE /comments/:commentId` | author | | 204 | 403; 404 |
+
 ## DRAFT routes (not built)
 
 | Phase | Operation | Guard | Request | Response |
 | --- | --- | --- | --- | --- |
-| 4 | Create question | member | `title` 5–200, `body` ≤20000 (FR-025) | question |
-| 4 | List questions in a community | user | sort `recent`\|`votes`, filter `unanswered`, paging | list |
-| 4 | Thread detail | user | | question, answers with vote totals, comments |
-| 4 | Edit or soft-delete own post | user | `body`, `title?` | post with `editedAt` |
-| 4 | Answer or comment | member | `body` | post; refused when `closed` or `locked` |
-| 4 | Vote on an answer (cast, switch, remove) | member | `value` -1\|1 | totals; own answer refused |
-| 4 | Accept an answer | question author | | one accepted answer per question |
 | 6 | Create resource (step 1) | member | title, course, `description?` | resource `awaiting_file` |
 | 6 | Upload file (step 2, retryable) | member | multipart, ≤25 MB, PDF/DOCX/PPTX/TXT/PNG/JPEG/MP4 | `published` resource |
 | 6 | List, edit, soft-delete resources; signed preview and download | user (owner for edit) | type filter | signed URL, 300 s default |
