@@ -41,7 +41,7 @@ export function ButtonsDemo() {
         <Link href="/" variant="standalone">
           Already registered? Log in
         </Link>
-        <Link href="/" className={buttonVariants({ variant: "secondary" })}>
+        <Link href="/" variant="button" className={buttonVariants({ variant: "secondary" })}>
           Link as button
         </Link>
       </div>

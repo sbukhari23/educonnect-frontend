@@ -40,6 +40,8 @@ Format: date · decision · why. Close a C-/Q- line by moving it to Decisions wi
 - 2026-12-14 · Guards use Next 16 `proxy.ts` (plan says middleware.ts) and experimental `authInterrupts` for `forbidden()`; better-auth added now for `getSessionCookie` and sign-out, session hooks stay in P4.3
 - 2026-12-14 · In mock mode the session is a fake `better-auth.session_token` cookie (lib/auth/mock.ts) set by buttons on /login, until MSW (P4.5) and S-05 (P5.1) exist
 
+- 2026-12-14 · tailwind.config.ts gains widths `rail` (80px) and `sidebar` (256px); sidebar is an icon-and-label rail at 768–1279 and full at 1440 · the 4-px spacing scale has no such values
+
 ## Conflicts (raise with Hassan)
 - C-4 · NFR-35 requires recording the accepted Terms/Privacy version and time (SDS terms_version, terms_accepted_at); backend records neither and has no plan for it. Frontend keeps the checkbox
 - C-6 · No endpoint for recent/unanswered questions across a user's courses; MVP Home shows My Courses and search. Ask for a feed endpoint

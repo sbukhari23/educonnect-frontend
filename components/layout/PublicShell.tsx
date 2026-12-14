@@ -21,10 +21,14 @@ export function PublicShell({ children }: { children: ReactNode }) {
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-4 py-2">
           <Logo href={routes.landing} />
           <nav aria-label="Account" className="flex gap-2">
-            <Link href={routes.login} className={buttonVariants({ variant: "ghost" })}>
+            <Link
+              href={routes.login}
+              variant="button"
+              className={buttonVariants({ variant: "ghost" })}
+            >
               Log in
             </Link>
-            <Link href={routes.register} className={buttonVariants()}>
+            <Link href={routes.register} variant="button" className={buttonVariants()}>
               Register
             </Link>
           </nav>

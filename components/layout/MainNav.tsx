@@ -52,12 +52,16 @@ export function MainNav({ role, courses, layout, onNavigate }: MainNavProps) {
           <span>My courses</span>
           <ChevronDown
             aria-hidden="true"
-            className={cn("size-4 lg:ml-auto", !open && "-rotate-90")}
+            className={cn(
+              "size-4 lg:ml-auto",
+              layout === "rail" && "hidden lg:block",
+              !open && "-rotate-90",
+            )}
           />
         </button>
         <ul id={listId} hidden={!open}>
           {courses.length === 0 && (
-            <li className="px-3 py-2 text-caption text-content-secondary">No courses joined yet</li>
+            <li className="px-3 py-2 text-caption text-content-secondary">No courses yet</li>
           )}
           {courses.map((course) => {
             const href = routes.community(course.code);
