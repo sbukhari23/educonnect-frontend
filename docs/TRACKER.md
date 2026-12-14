@@ -25,7 +25,7 @@
 - [x] P3.1 Route map, feature flags (lib/features.ts)
 - [x] P3.2 Public shell
 - [x] P3.3 Workspace shell (MVP navigation)
-- [ ] P3.4 Admin shell
+- [x] P3.4 Admin shell
 - [ ] P3.5 Route guards (middleware cookie check + server session check), role gate
 - [ ] P3.6 Loading, error, not-found, offline and "server waking" states
 ## P4 Data layer → 07-data.md

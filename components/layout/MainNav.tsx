@@ -10,7 +10,7 @@ import { routes } from "@/lib/routes";
 
 import { Link } from "../ui/Link";
 import { homeItem, visibleItems } from "./navigation";
-import { navItemClasses,NavLink } from "./NavLink";
+import { navItemClasses, NavLink } from "./NavLink";
 
 export type Course = { code: string; name: string };
 

@@ -11,7 +11,7 @@ import { Button } from "../ui/Button";
 import { Sheet } from "../ui/Sheet";
 import { type Course, MainNav } from "./MainNav";
 import { homeItem } from "./navigation";
-import { navItemClasses,NavLink } from "./NavLink";
+import { navItemClasses, NavLink } from "./NavLink";
 
 export type BottomTabsProps = { role: UserRole; courses: Course[]; onLogOut: () => void };
 

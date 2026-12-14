@@ -28,3 +28,4 @@ Old plan files to delete (P0.11): docs/plan/03-scaffold.md 04-ui-kit.md 05-shell
 2026-12-14 · P3.1 MVP route placeholders, lib/routes.ts, lib/features.ts (all off) · next P3.2 · human: none
 2026-12-14 · P3.2 Public shell: skip link, Log in/Register, legal footer · next P3.3 · human: none
 2026-12-14 · P3.3 Workspace shell (top bar, sidebar/rail, bottom tabs, log out), lib/auth client + mock session; better-auth added · next P3.4 · human: none
+2026-12-14 · P3.4 Admin shell (Administrator header, Communities nav, back to workspace) · next P3.5 · human: none
