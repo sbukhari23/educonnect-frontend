@@ -32,7 +32,7 @@
 - [x] P4.1 docs/api/CONTRACT.md: conventions + all MVP route groups (synced from backend where built, DRAFT otherwise)
 - [x] P4.2 lib/api client, ApiError, error-codes, limits
 - [x] P4.3 Better Auth client + session hooks
-- [ ] P4.4 TanStack Query setup, keys, invalidation map
+- [x] P4.4 TanStack Query setup, keys, invalidation map
 - [ ] P4.5 MSW handlers + seed data for all MVP groups, state switches
 - [ ] P4.6 Upload helper with progress, cancel and retry
 ## P5 MVP Auth → 08-mvp-features.md (needs B-P2 to wire)
