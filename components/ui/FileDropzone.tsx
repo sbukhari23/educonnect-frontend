@@ -4,31 +4,12 @@ import { FileText, Upload, X } from "lucide-react";
 import { type ChangeEvent, type DragEvent, useId, useRef, useState } from "react";
 
 import { cn } from "@/lib/cn";
-import { MAX_RESOURCE_FILE_BYTES, RESOURCE_FILE_TYPES } from "@/lib/limits";
+import { allowedExtensions, allowedTypeList, maxMegabytes, validateFile } from "@/lib/files";
 
 import { Button } from "./Button";
 import { FieldError } from "./Field";
 import { IconButton } from "./IconButton";
 import { ProgressBar } from "./ProgressBar";
-
-const extensions = Object.keys(RESOURCE_FILE_TYPES);
-const maxMegabytes = MAX_RESOURCE_FILE_BYTES / (1024 * 1024);
-const typeList = extensions.map((e) => e.toUpperCase()).join(", ");
-
-/** Returns a message for the user, or undefined when the file can be uploaded. */
-export function validateFile(file: File): string | undefined {
-  const extension = file.name.split(".").pop()?.toLowerCase() ?? "";
-  const expected = (RESOURCE_FILE_TYPES as Record<string, string>)[extension];
-  // Some systems report no MIME type; the server checks the content either way.
-  if (!expected || (file.type && file.type !== expected)) {
-    return `This file type is not supported. Use ${typeList}.`;
-  }
-  if (file.size === 0) return "This file is empty.";
-  if (file.size > MAX_RESOURCE_FILE_BYTES) {
-    return `This file is larger than ${maxMegabytes} MB.`;
-  }
-  return undefined;
-}
 
 export function formatBytes(bytes: number) {
   if (bytes < 1024) return `${bytes} B`;
@@ -112,13 +93,13 @@ export function FileDropzone({
           {file ? "Choose a different file" : "Choose file"}
         </Button>
         <p id={`${id}-rules`} className="text-caption text-content-secondary">
-          {typeList}. Up to {maxMegabytes} MB.
+          {allowedTypeList}. Up to {maxMegabytes} MB.
         </p>
         <input
           ref={inputRef}
           type="file"
           hidden
-          accept={extensions.map((e) => `.${e}`).join(",")}
+          accept={allowedExtensions.map((e) => `.${e}`).join(",")}
           onChange={handleInput}
         />
       </div>

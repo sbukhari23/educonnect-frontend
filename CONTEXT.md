@@ -4,7 +4,7 @@ Updated: 2026-12-14 session handoff
 
 ## Status
 
-Phase: P4 · Next task: P4.1 (P1.8 Vercel is a human step, does not block) · Blocked: none
+Phase: P5 · Next task: P5.1 (P1.8 Vercel is a human step, does not block) · Blocked: P4.5 partly (Q-9)
 Git: PRs #1 and #2 merged into main. Backend review report sent to Hassan; awaiting fixes (2 blockers) and answers. After a new backend push: pull the clone and re-check.
 Backend: synced at commit d80a7db (2026-12-14): P1 foundation, P2 auth, P3 communities, P4 Q&A done · P5 search, P6 resources not built. Clone: D:/FYP/educonnect-backend (read-only). Review: docs/BACKEND_SYNC_REPORT.md · summaries: docs/backend/.
 
@@ -26,8 +26,8 @@ pnpm dev · pnpm typecheck · pnpm lint · pnpm test · pnpm e2e (mocks) · pnpm
 
 ## Built so far
 
-P1 scaffold and tooling; P2 UI kit (components/ui, lib/cn.ts, gallery at /dev/components); P3 shells, guards (proxy.ts, lib/auth/session.ts), app states (stacked feat/p3-* branches, unpushed); docs/api/CONTRACT.md; lib/limits.ts, lib/api types and error codes. No screens (placeholders only) or MSW yet; mock sign-in on /login when NEXT_PUBLIC_API_MOCK=1.
+P1 scaffold and tooling; P2 UI kit (components/ui, lib/cn.ts, gallery at /dev/components); P3 shells, guards (proxy.ts, lib/auth/session.ts), app states ; P4 data layer: lib/api (client, schemas, keys, upload), features/{communities,qa}/api.ts, mocks/ (MSW 3, built routes only) on stacked feat/p4-* branches (unpushed); docs/api/CONTRACT.md; lib/limits.ts, lib/api types and error codes. No screens yet (placeholders only); mock sign-in on /login when NEXT_PUBLIC_API_MOCK=1.
 
 ## Open conflicts / questions (details in DECISIONS.md)
 
-C-4, C-6, C-8, C-9 · Q-2, Q-3, Q-7, Q-8
+C-4, C-6, C-8, C-9 · Q-2, Q-3, Q-7, Q-8, Q-9

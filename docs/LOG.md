@@ -36,3 +36,4 @@ Old plan files to delete (P0.11): docs/plan/03-scaffold.md 04-ui-kit.md 05-shell
 2026-12-14 · P4.3 useCurrentUser, SessionWatcher (401 + renewal on activity), requireRole, cache cleared on log out; react-query added · next P4.4 · human: none
 2026-12-14 · P4.4 query keys, invalidation map, communities + Q&A hooks with optimistic vote/accept/join · next P4.5 · human: none
 2026-12-14 · P4.5 MSW 3 handlers for health, auth, users, communities, Q&A; ?mock=empty|error|slow|locked · next P4.6 · human: Q-9 (resource/search shapes)
+2026-12-14 · P4.6 XHR upload helper (progress, cancel, retry; path and field from caller); P4 done except resource/search mocks · next P5.1 · human: Q-9, push P4
