@@ -1,6 +1,6 @@
 # Backend database (frontend view)
 
-Source: [database.md](https://github.com/Hassan-Shahid123/educonnect-backend/blob/073679c/docs/database.md) at `073679c`. Differences from SDS Table 5.3 are in `docs/BACKEND_SYNC_REPORT.md`.
+Source: [database.md](https://github.com/Hassan-Shahid123/educonnect-backend/blob/d80a7db/docs/database.md) at `d80a7db`. Differences from SDS Table 5.3 are in `docs/BACKEND_SYNC_REPORT.md`.
 
 - Built: `app_user`, `auth_session`, `auth_account`, `auth_verification`, `community`, `community_membership`, `post`, `answer_vote` (the last two at `d80a7db`).
 - IDs are UUIDs; times are UTC. Records are archived or soft-deleted, not removed.

@@ -1,4 +1,4 @@
-// Limits mirrored from the backend (src/constants/limits.ts and Zod schemas), commit 073679c.
+// Limits mirrored from the backend (src/constants/limits.ts and Zod schemas), commit d80a7db.
 // Values marked "SRS" belong to backend phases that are not built yet. Do not add invented limits.
 
 export const SESSION_INACTIVITY_TIMEOUT_MINUTES = 30;

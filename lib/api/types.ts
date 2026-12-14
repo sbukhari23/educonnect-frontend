@@ -1,4 +1,4 @@
-// Response shapes mirrored from the backend, commit 073679c. See docs/api/CONTRACT.md.
+// Response shapes mirrored from the backend, commit d80a7db. See docs/api/CONTRACT.md.
 import type { ErrorCode } from "./error-codes";
 
 export type PaginationMeta = { page: number; limit: number; total: number };

@@ -1,4 +1,4 @@
-// Mirrors backend src/constants/error-codes.ts, commit 073679c.
+// Mirrors backend src/constants/error-codes.ts, commit d80a7db.
 export const ERROR_CODES = [
   "VALIDATION_ERROR",
   "BAD_REQUEST",
