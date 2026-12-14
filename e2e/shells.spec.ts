@@ -59,3 +59,14 @@ test("public pages are accessible, and post-MVP reset is hidden", async ({ page 
   const response = await page.goto("/forgot-password");
   expect(response?.status()).toBe(404);
 });
+
+test("unknown pages and lost connections are explained", async ({ page, context }) => {
+  const response = await page.goto("/no-such-page");
+  expect(response?.status()).toBe(404);
+  await expect(page.getByRole("heading", { name: "Page not found" })).toBeVisible();
+  await expectAccessibleAndFits(page);
+  await context.setOffline(true);
+  await expect(page.getByText("You are offline")).toBeVisible();
+  await context.setOffline(false);
+  await expect(page.getByText("You are offline")).toBeHidden();
+});
