@@ -2,6 +2,7 @@
 import type { z } from "zod";
 
 import { ApiError, errorFromResponse } from "./errors";
+import { mocksReady } from "./mock-ready";
 import type { PaginationMeta } from "./types";
 
 export const API_BASE = "/api/v1";
@@ -52,6 +53,7 @@ export function validate<T>(schema: z.ZodType<T> | undefined, data: unknown): T 
 }
 
 async function send(method: Method, path: string, options: RequestOptions<unknown>) {
+  await mocksReady();
   const timeout = AbortSignal.timeout(REQUEST_TIMEOUT_MS);
   const signal = options.signal ? AbortSignal.any([options.signal, timeout]) : timeout;
   try {

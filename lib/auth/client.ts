@@ -3,6 +3,7 @@ import { createAuthClient } from "better-auth/react";
 
 import { validate } from "@/lib/api/client";
 import { errorFromResponse } from "@/lib/api/errors";
+import { mocksReady } from "@/lib/api/mock-ready";
 import { currentUserSchema } from "@/lib/api/schemas";
 import type { CurrentUser } from "@/lib/api/types";
 
@@ -24,6 +25,7 @@ export async function signOut() {
  * also how an active user stays signed in.
  */
 export async function fetchCurrentUser(): Promise<CurrentUser | null> {
+  await mocksReady();
   const { data, error } = await authClient.getSession();
   if (error) {
     if (error.status === 401) return null;

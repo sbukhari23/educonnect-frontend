@@ -42,6 +42,8 @@ Format: date · decision · why. Close a C-/Q- line by moving it to Decisions wi
 
 - 2026-12-14 · tailwind.config.ts gains widths `rail` (80px) and `sidebar` (256px); sidebar is an icon-and-label rail at 768–1279 and full at 1440 · the 4-px spacing scale has no such values
 
+- 2026-12-14 · MSW 3 (current release) instead of 2; `?mock=quota|fallback` come with the search mocks
+
 ## Conflicts (raise with Hassan)
 - C-4 · NFR-35 requires recording the accepted Terms/Privacy version and time (SDS terms_version, terms_accepted_at); backend records neither and has no plan for it. Frontend keeps the checkbox
 - C-6 · No endpoint for recent/unanswered questions across a user's courses; MVP Home shows My Courses and search. Ask for a feed endpoint
