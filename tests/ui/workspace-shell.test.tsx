@@ -7,6 +7,7 @@ import { WorkspaceShell } from "@/components/layout/WorkspaceShell";
 import { features } from "@/lib/features";
 
 import { axe } from "../axe";
+import { queryWrapper } from "../query";
 
 const router = { replace: vi.fn(), refresh: vi.fn(), push: vi.fn(), prefetch: vi.fn() };
 vi.mock("next/navigation", () => ({
@@ -21,6 +22,7 @@ function setup(role: "student" | "admin" = "student") {
     <WorkspaceShell user={{ name: "Ayesha Khan", role }} courses={courses}>
       <h1>Page</h1>
     </WorkspaceShell>,
+    { wrapper: queryWrapper() },
   );
 }
 

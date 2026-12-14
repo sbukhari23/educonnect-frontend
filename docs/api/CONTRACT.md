@@ -118,3 +118,5 @@ Limits: `title` 5–200, `body` 1–20000, both trimmed. Bodies are stored as se
 | 5 | `GET /api/v1/search` | user | `communityId?`, `type?` `question`\|`answer`\|`resource`; query name not set | results; keyword fallback when AI fails or after 50 AI requests a day |
 
 Error codes for DRAFT routes follow the table above; the AI quota response is not defined yet (Q-7).
+
+Checked 2026-12-14 (P4.1): backend HEAD is still `d80a7db`. Its plan names only `GET /api/v1/search`; resource paths and both response shapes are unnamed, so no types or mocks exist for them yet (Q-9).

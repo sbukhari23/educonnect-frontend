@@ -1,0 +1,21 @@
+import type { ListQuestionsQuery, PageQuery } from "./types";
+
+/** Every query key. Each group's first element invalidates the whole group. */
+export const keys = {
+  session: ["session"] as const,
+  communities: {
+    all: ["communities"] as const,
+    list: (query: PageQuery & { search?: string }) => ["communities", "list", query] as const,
+    mine: (query: PageQuery & { status?: string }) => ["communities", "mine", query] as const,
+    detail: (id: string) => ["communities", "detail", id] as const,
+    admin: (query: PageQuery & { search?: string; status?: string }) =>
+      ["communities", "admin", query] as const,
+  },
+  questions: {
+    all: ["questions"] as const,
+    lists: (communityId: string) => ["questions", "list", communityId] as const,
+    list: (communityId: string, query: ListQuestionsQuery) =>
+      ["questions", "list", communityId, query] as const,
+    thread: (questionId: string) => ["questions", "thread", questionId] as const,
+  },
+};

@@ -29,12 +29,12 @@
 - [x] P3.5 Route guards (middleware cookie check + server session check), role gate
 - [x] P3.6 Loading, error, not-found, offline and "server waking" states
 ## P4 Data layer → 07-data.md
-- [ ] P4.1 docs/api/CONTRACT.md: conventions + all MVP route groups (synced from backend where built, DRAFT otherwise)
-- [ ] P4.2 lib/api client, ApiError, error-codes, limits
-- [ ] P4.3 Better Auth client + session hooks
-- [ ] P4.4 TanStack Query setup, keys, invalidation map
-- [ ] P4.5 MSW handlers + seed data for all MVP groups, state switches
-- [ ] P4.6 Upload helper with progress, cancel and retry
+- [x] P4.1 docs/api/CONTRACT.md: conventions + all MVP route groups (synced from backend where built, DRAFT otherwise)
+- [x] P4.2 lib/api client, ApiError, error-codes, limits
+- [x] P4.3 Better Auth client + session hooks
+- [x] P4.4 TanStack Query setup, keys, invalidation map
+- [!] P4.5 MSW handlers + seed data for all MVP groups, state switches: confirmed groups done; resources and search wait on Q-9
+- [x] P4.6 Upload helper with progress, cancel and retry
 ## P5 MVP Auth → 08-mvp-features.md (needs B-P2 to wire)
 - [ ] P5.1 Build S-01 Landing, S-02 Register, S-05 Log in, S-07 Suspended, S-08 Legal (mocks)
 - [ ] P5.2 Wire auth to backend; e2e live: register → log in → log out; lockout; 401/403 handling

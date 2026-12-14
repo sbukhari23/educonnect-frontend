@@ -5,7 +5,7 @@ import { forbidden, redirect } from "next/navigation";
 import { cache } from "react";
 import { z } from "zod";
 
-import type { CurrentUser } from "@/lib/api/types";
+import type { CurrentUser, UserRole } from "@/lib/api/types";
 import { parseEnv } from "@/lib/env";
 import { routes } from "@/lib/routes";
 
@@ -60,8 +60,10 @@ export async function requireUser(): Promise<CurrentUser> {
   return session;
 }
 
-export async function requireAdmin(): Promise<CurrentUser> {
+export async function requireRole(...roles: UserRole[]): Promise<CurrentUser> {
   const user = await requireUser();
-  if (user.role !== "admin") forbidden();
+  if (!roles.includes(user.role)) forbidden();
   return user;
 }
+
+export const requireAdmin = () => requireRole("admin");

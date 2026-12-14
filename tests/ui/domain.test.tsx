@@ -4,10 +4,11 @@ import { useState } from "react";
 import { describe, expect, it, vi } from "vitest";
 
 import { DomainDemo } from "@/app/dev/components/demos/Domain";
-import { FileDropzone, validateFile } from "@/components/ui/FileDropzone";
+import { FileDropzone } from "@/components/ui/FileDropzone";
 import { Markdown } from "@/components/ui/Markdown";
 import { applyFormat, MarkdownEditor } from "@/components/ui/MarkdownEditor";
 import { type Vote, VoteControl } from "@/components/ui/VoteControl";
+import { validateFile } from "@/lib/files";
 import { MAX_RESOURCE_FILE_BYTES } from "@/lib/limits";
 
 import { axe } from "../axe";

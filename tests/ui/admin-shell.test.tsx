@@ -5,6 +5,7 @@ import { describe, expect, it, vi } from "vitest";
 import { AdminShell } from "@/components/layout/AdminShell";
 
 import { axe } from "../axe";
+import { queryWrapper } from "../query";
 
 vi.mock("next/navigation", () => ({
   usePathname: () => "/admin/communities",
@@ -17,6 +18,7 @@ describe("admin shell", () => {
       <AdminShell user={{ name: "Sana Noor", role: "admin" }}>
         <h1>Manage communities</h1>
       </AdminShell>,
+      { wrapper: queryWrapper() },
     );
     expect(screen.getByText("Administrator")).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Back to workspace" })).toHaveAttribute(
@@ -32,7 +34,9 @@ describe("admin shell", () => {
 
   it("starts with the skip link", async () => {
     const user = userEvent.setup();
-    render(<AdminShell user={{ name: "Sana Noor", role: "admin" }}>x</AdminShell>);
+    render(<AdminShell user={{ name: "Sana Noor", role: "admin" }}>x</AdminShell>, {
+      wrapper: queryWrapper(),
+    });
     await user.tab();
     expect(screen.getByRole("link", { name: "Skip to content" })).toHaveFocus();
   });

@@ -28,13 +28,31 @@ const users: Record<MockAccount, AuthUser> = {
   suspended: { ...user("mock-suspended", "Bilal Ahmed", "student"), status: "suspended" },
 };
 
+/** Accounts made with mock sign-up live in the token: "mock-new.<role>.<name>". */
+const SIGNED_UP = /^mock-new\.(student|peer_mentor)\.(.+)$/;
+
 export function mockUser(token: string | undefined): AuthUser | null {
   const account = mockAccounts.find((a) => token === `mock-${a}`);
-  return account ? users[account] : null;
+  if (account) return users[account];
+  const [, role, name] = SIGNED_UP.exec(token ?? "") ?? [];
+  return name ? user("mock-new", decodeURIComponent(name), role as UserRole) : null;
+}
+
+/** The mock account for an email, used by mock sign-in. */
+export const mockAccountFor = (email: string) =>
+  mockAccounts.find((a) => users[a].email === email.trim().toLowerCase());
+
+export function setMockToken(token: string) {
+  const age = token ? 1800 : 0;
+  document.cookie = `${SESSION_COOKIE}=${token}; path=/; max-age=${age}; samesite=lax`;
 }
 
 export function setMockSession(account: MockAccount | null) {
-  const value = account ? `mock-${account}` : "";
-  const age = account ? 1800 : 0;
-  document.cookie = `${SESSION_COOKIE}=${value}; path=/; max-age=${age}; samesite=lax`;
+  setMockToken(account ? `mock-${account}` : "");
+}
+
+/** The signed-in mock user, read from this browser's cookie. */
+export function currentMockUser() {
+  const match = document.cookie.split("; ").find((part) => part.startsWith(`${SESSION_COOKIE}=`));
+  return mockUser(match?.slice(SESSION_COOKIE.length + 1));
 }

@@ -1,5 +1,6 @@
 "use client";
 
+import { useQueryClient } from "@tanstack/react-query";
 import { useRouter } from "next/navigation";
 import { useCallback } from "react";
 
@@ -11,14 +12,17 @@ import { useToast } from "../ui/Toast";
 export function useLogOut() {
   const router = useRouter();
   const toast = useToast();
+  const queryClient = useQueryClient();
   return useCallback(async () => {
     try {
       await signOut();
+      // Nothing from this account may be shown to the next one.
+      queryClient.clear();
       router.replace(routes.login);
       // Drops server-rendered pages cached for the old session.
       router.refresh();
     } catch {
       toast({ tone: "danger", title: "Could not log out", description: "Try again." });
     }
-  }, [router, toast]);
+  }, [router, toast, queryClient]);
 }
