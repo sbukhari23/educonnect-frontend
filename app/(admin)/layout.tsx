@@ -1,6 +1,7 @@
 import { AdminShell } from "@/components/layout/AdminShell";
+import { requireAdmin } from "@/lib/auth/session";
 
-export default function AdminLayout({ children }: { children: React.ReactNode }) {
-  // Placeholder user until the role check (P3.5).
-  return <AdminShell user={{ name: "Sana Noor", role: "admin" }}>{children}</AdminShell>;
+export default async function AdminLayout({ children }: { children: React.ReactNode }) {
+  const { name, role } = await requireAdmin();
+  return <AdminShell user={{ name, role }}>{children}</AdminShell>;
 }

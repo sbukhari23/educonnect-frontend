@@ -1,8 +1,7 @@
 import { WorkspaceShell } from "@/components/layout/WorkspaceShell";
+import { requireUser } from "@/lib/auth/session";
 
-export default function WorkspaceLayout({ children }: { children: React.ReactNode }) {
-  // Placeholder user until the session check (P3.5).
-  return (
-    <WorkspaceShell user={{ name: "Ayesha Khan", role: "student" }}>{children}</WorkspaceShell>
-  );
+export default async function WorkspaceLayout({ children }: { children: React.ReactNode }) {
+  const { name, role } = await requireUser();
+  return <WorkspaceShell user={{ name, role }}>{children}</WorkspaceShell>;
 }

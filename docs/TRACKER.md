@@ -26,7 +26,7 @@
 - [x] P3.2 Public shell
 - [x] P3.3 Workspace shell (MVP navigation)
 - [x] P3.4 Admin shell
-- [ ] P3.5 Route guards (middleware cookie check + server session check), role gate
+- [x] P3.5 Route guards (middleware cookie check + server session check), role gate
 - [ ] P3.6 Loading, error, not-found, offline and "server waking" states
 ## P4 Data layer → 07-data.md
 - [ ] P4.1 docs/api/CONTRACT.md: conventions + all MVP route groups (synced from backend where built, DRAFT otherwise)
