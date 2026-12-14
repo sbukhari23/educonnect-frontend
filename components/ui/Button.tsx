@@ -1,11 +1,11 @@
 "use client";
 
-import { LoaderCircle } from "lucide-react";
 import type { ComponentProps, MouseEvent } from "react";
 
 import { cn } from "@/lib/cn";
 
 import { type ButtonVariants, buttonVariants } from "./button-variants";
+import { Spinner } from "./Spinner";
 
 export type ButtonProps = ComponentProps<"button"> & ButtonVariants & { loading?: boolean };
 
@@ -38,12 +38,7 @@ export function Button({
       onClick={handleClick}
       {...props}
     >
-      {loading && (
-        <LoaderCircle
-          aria-hidden="true"
-          className="size-4 animate-spin motion-reduce:animate-none"
-        />
-      )}
+      {loading && <Spinner />}
       {children}
     </button>
   );
