@@ -53,3 +53,4 @@ Format: date · decision · why. Close a C-/Q- line by moving it to Decisions wi
 - Q-3 · CORS_ORIGIN is a single origin and is the only trusted origin: how will Vercel preview URLs be allowed?
 - Q-7 · Search response must say which mode ran (semantic or keyword) and why (AI unavailable or quota used), ideally with remaining quota
 - Q-8 · Can auth errors carry stable codes (lockout, suspended) and the remaining lockout time? Today only the HTTP status and English message
+- Q-9 · Resource route paths and the resource and search response shapes are not defined by the backend. Needed before resource and search mocks (P4.5) and screens (P8)
