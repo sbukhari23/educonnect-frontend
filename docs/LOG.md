@@ -16,3 +16,4 @@ Old plan files to delete (P0.11): docs/plan/03-scaffold.md 04-ui-kit.md 05-shell
 2026-12-12 · Spec and backend sync: CONTRACT.md from backend 073679c, limits/types, plan updated (auth path /api/v1/auth, reset post-MVP), backend review report · next P2.1 · human: send report to Hassan, decide C-8
 2026-12-12 · Imported backend docs (CONTRACT rebuilt, docs/backend/ summaries); backend unchanged at 073679c; MSW still not built (P4.5) · next P2.1 · human: send report to Hassan, confirm C-8
 2026-12-14 · Q&A routes synced into CONTRACT.md, types and backend summaries (backend d80a7db) · next P2.1 · human: push chore/spec-sync when ready
+2026-12-14 · PR #2 merged; backend report sent to Hassan; context updated · next P2.1 · human: P1.8 Vercel, Hassan's reply (blockers, C-8)

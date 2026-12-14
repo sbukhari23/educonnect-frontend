@@ -1,10 +1,11 @@
 # CONTEXT (read first every session)
 
-Updated: 2026-12-14 after the Q&A contract sync
+Updated: 2026-12-14 session handoff
 
 ## Status
 
-Phase: P1 · Next task: P1.8 (Vercel, human step) then P2.1 · Blocked: none
+Phase: P2 · Next task: P2.1 (P1.8 Vercel is a human step, does not block) · Blocked: none
+Git: PRs #1 and #2 merged into main. Backend review report sent to Hassan; awaiting fixes (2 blockers) and answers. After a new backend push: pull the clone and re-check.
 Backend: synced at commit d80a7db (2026-12-14): P1 foundation, P2 auth, P3 communities, P4 Q&A done · P5 search, P6 resources not built. Clone: D:/FYP/educonnect-backend (read-only). Review: docs/BACKEND_SYNC_REPORT.md · summaries: docs/backend/.
 
 ## Stack
