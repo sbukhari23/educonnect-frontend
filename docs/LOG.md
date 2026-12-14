@@ -18,3 +18,4 @@ Old plan files to delete (P0.11): docs/plan/03-scaffold.md 04-ui-kit.md 05-shell
 2026-12-14 · Q&A routes synced into CONTRACT.md, types and backend summaries (backend d80a7db) · next P2.1 · human: push chore/spec-sync when ready
 2026-12-14 · PR #2 merged; backend report sent to Hassan; context updated · next P2.1 · human: P1.8 Vercel, Hassan's reply (blockers, C-8)
 2026-12-14 · P2.1 C:/Program Files/Git/dev/components gallery (theme toggle, foundations demo, 404 in production), unit + e2e axe pass · next P2.2 · human: none
+2026-12-14 · P2.2 Button (4 variants, 3 sizes, loading), IconButton, Link; lib/cn.ts; cva, tailwind-merge 2, lucide added · next P2.3 · human: none

@@ -14,7 +14,7 @@
 - [ ] P1.8 Vercel project (human step) → docs/DEPLOY.md
 ## P2 UI kit → 05-ui-kit.md
 - [x] P2.1 /dev/components gallery (dev only)
-- [ ] P2.2 Button, IconButton, Link
+- [x] P2.2 Button, IconButton, Link
 - [ ] P2.3 Form fields: Text, Password, Textarea (with counter), Select, Checkbox, Radio, Switch, Field error
 - [ ] P2.4 Feedback: Inline alert, Toast, Banner, Badge, Status chip, AI label
 - [ ] P2.5 Display: Card, Avatar, Tag, Empty state, Skeleton, Spinner, Progress bar
