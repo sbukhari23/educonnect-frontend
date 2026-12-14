@@ -28,7 +28,7 @@ Co-Advisor: Naema Asif
 
 Bachelor of Engineering in Software Engineering (2023–2027)
 
-\[NEEDED: submission month and year\]
+December 2026
 
 ## Contents
 
@@ -75,13 +75,17 @@ Bachelor of Engineering in Software Engineering (2023–2027)
   - [6.4 Reuse Objectives](#64-reuse-objectives)
 - [Appendix A: Glossary](#appendix-a-glossary)
 - [Appendix B: To Be Determined List](#appendix-b-to-be-determined-list)
+- [Appendix C: Requirements Traceability Matrix](#appendix-c-requirements-traceability-matrix)
 
 **Revision History**
 
 | | | | |
 |---|---|---|---|
 | **Name** | **Date** | **Reason For Changes** | **Version** |
-| Hassan Shahid, Syed Muneeb Ur Rehman Bukhari | \[NEEDED: date\] | Initial complete version | 1.0 |
+| Hassan Shahid, Syed Muneeb Ur Rehman Bukhari | 23 Nov 2026 | Initial draft | 0.1 |
+| Hassan Shahid, Syed Muneeb Ur Rehman Bukhari | 8 Dec 2026 | Review against the FYP guidelines: cover page and revision history, TBD-1 to TBD-8 resolved, FR-116 and FR-117 added, NFR priorities, UML diagrams redrawn, user interface mock-ups (Section 3.1) | 0.2 |
+| Hassan Shahid, Syed Muneeb Ur Rehman Bukhari | 9 Dec 2026 | MVP requirements aligned with the backend design: answer voting, accepted file types, closed questions, authentication library (EIR-16) | 0.3 |
+| Hassan Shahid, Syed Muneeb Ur Rehman Bukhari | 12 Dec 2026 | Requirements traceability matrix (Appendix C); final version for the mid defence | 1.0 |
 
 # 1. Introduction
 
@@ -130,7 +134,7 @@ This SRS is written for three groups of readers:
 | **4 System Features** | The ten system features, each with description and priority, stimulus/response sequences, a use case, and functional requirements. |
 | **5 Other Nonfunctional Requirements** | Performance, safety, security, and quality attribute requirements (NFR-1 to NFR-25) and the business rules (BR-1 to BR-10). |
 | **6 Other Requirements** | Database, legal and licensing, internationalisation, and reuse requirements (NFR-26 to NFR-51). |
-| **Appendices A and B** | Glossary of terms; list of decisions and open items (TBD-1 to TBD-10). |
+| **Appendices A to C** | Glossary of terms; list of decisions and open items (TBD-1 to TBD-10); requirements traceability matrix. |
 
 **Suggested reading order.** All readers should start with Section 1.4, Section 2, and the feature overview and use case diagram at the start of Section 4. Developers then read Sections 3 to 6. Testers read the requirements in 4.X.3 together with the use cases, then Sections 5 and 6 and Appendix B. Supervisors and evaluators read the descriptions in 4.X.1, Section 5.5, and Appendix B.
 
@@ -202,7 +206,7 @@ EduConnect provides the following major functions, grouped by purpose. Each is s
 
 - **Accounts and communities:** registration with email verification, login, role-based access, profiles and onboarding, and one community per course (4.1, 4.2).
 
-- **Collaboration and support:** Q&A with upvotes and accepted or verified answers; AI-assisted semantic search, duplicate detection, summaries, and tagging; a resource library; study groups with goals, tasks, and scheduled sessions; and free peer mentorship (4.3 to 4.6).
+- **Collaboration and support:** Q&A with voting and accepted or verified answers; AI-assisted semantic search, duplicate detection, summaries, and tagging; a resource library; study groups with goals, tasks, and scheduled sessions; and free peer mentorship (4.3 to 4.6).
 
 - **Communication:** real-time messaging, presence, and in-app notifications (4.7).
 
@@ -476,7 +480,7 @@ Table 9 separates the internal interfaces between EduConnect’s own components 
 | **EIR-13** | Gemini API | Text for summaries, tags, task extraction, and moderation screening, and for embeddings; returns text, labels, and vectors. Only minimum content without personal identifiers is sent (FR-042). Limited to 50 requests per user per day (BR-10). | HTTPS, JSON | ai.google.dev/gemini-api/docs |
 | **EIR-14** | Jitsi Meet | Session rooms. The backend creates a room name per session and gives the link only to group members; voice and video then flow between participants and Jitsi, not through the backend. | Room link; WebRTC media | jitsi.github.io/handbook |
 | **EIR-15** | Resend | Verification and password-reset emails: recipient address, subject, and a time-limited link. Sent by a background job and retried on failure. | HTTPS API | resend.com/docs |
-| **EIR-16** | Supporting libraries | A JWT library, a password-hashing library (bcrypt or Argon2, NFR-14), and a PostgreSQL client, used inside the backend through their programming interfaces. | Function calls | Each library’s own documentation (NFR-41) |
+| **EIR-16** | Supporting libraries | An authentication library (Better Auth) that manages database-backed sessions, a password-hashing library (bcrypt or Argon2, NFR-14), and a PostgreSQL client, used inside the backend through their programming interfaces. | Function calls | Each library’s own documentation (NFR-41) |
 
 The AI, moderation, and voice and video interfaces shall be replaceable: a change of provider shall affect only the interface module (NFR-49).
 
@@ -691,7 +695,7 @@ Figure 4.4: Sequence diagram: search for, join, or request a course community (S
 
 ### 4.3.1 Description and Priority
 
-Members of a course community post questions, answer, comment, upvote, and mark answers as accepted or verified. AI-assisted research supports this with semantic search across questions, answers, and resources, duplicate detection before posting, source-linked summaries, and automatic tagging of content. When no answer exists, it suggests suitable peers, mentors, or study groups. AI directs students to existing content and people and never generates solutions to graded assignments.
+Members of a course community post questions, answer, comment, vote on answers, and mark answers as accepted or verified. AI-assisted research supports this with semantic search across questions, answers, and resources, duplicate detection before posting, source-linked summaries, and automatic tagging of content. When no answer exists, it suggests suitable peers, mentors, or study groups. AI directs students to existing content and people and never generates solutions to graded assignments.
 
 **User roles:** Student, Peer Mentor, Administrator. AI services act as a supporting component.
 
@@ -709,7 +713,7 @@ Members of a course community post questions, answer, comment, upvote, and mark 
 | A member submits a question with valid input. | The system checks for similar threads, screens the content, publishes the question with tags, and shows it. |
 | A member submits an empty field, or a bad attachment. | The system rejects invalid input with messages; flagged posts are held for review. |
 | A member posts an answer; the author accepts it. | The system publishes the answer, notifies the author, and shows the accepted indicator after acceptance. |
-| A member upvotes an answer, including their own. | The system records an upvote on another’s answer and rejects an upvote on the member’s own post. |
+| A member votes on an answer, including their own. | The system records one upvote or downvote on another’s answer, lets the member change or remove it, and rejects a vote on the member’s own post. |
 | The AI service is unavailable or the usage limit is reached. | The system falls back to keyword search, informs the member, and continues to accept posts. |
 
 #### Use Case Description
@@ -756,15 +760,15 @@ Figure 4.7: Activity diagram: ask and answer a question (UC-03, Sections 4.3 and
 
 **FR-025:** The system shall allow a community member to post a question with a title, a description, and optional attachments, and shall validate required fields and length limits (title 5 to 200 characters, description at most 20,000 characters).
 
-**FR-026:** The system shall allow members to post answers and comments and shall prevent new answers on a locked question.
+**FR-026:** The system shall allow members to post answers and comments and shall prevent new answers on a closed or locked question.
 
 **FR-027:** The system shall allow a question’s author to mark one answer as accepted.
 
 **FR-028:** The system shall display a verified badge on answers verified by a Peer Mentor or an Administrator.
 
-**FR-029:** The system shall allow one upvote per member per answer and shall reject upvotes on the member’s own posts.
+**FR-029:** The system shall allow each member one vote per answer, either an upvote or a downvote, shall let the member change or remove that vote, and shall reject votes on the member’s own posts.
 
-**FR-030:** The system shall allow authors to edit and delete their own posts, mark edited posts as edited, and allow questions to be sorted by recency and upvotes and filtered to unanswered.
+**FR-030:** The system shall allow authors to edit and delete their own posts, mark edited posts as edited, and allow questions to be sorted by recency and vote score and filtered to unanswered.
 
 **FR-031:** The system shall submit each new question and answer to content moderation (see 4.9) and shall tell the author when a post is held for review.
 
@@ -855,7 +859,7 @@ Figure 4.9: Activity diagram: upload an academic resource (UC-04, Sections 4.4 a
 
 **FR-043:** The system shall allow a community member to upload a resource with a title, a course, and an optional description.
 
-**FR-044:** The system shall accept only PDF, DOCX, PPTX, TXT, ZIP, JPG, PNG, and MP4 files of at most 25 MB and shall display an error for non-compliant files.
+**FR-044:** The system shall accept only PDF, DOCX, PPTX, TXT, JPG, PNG, and MP4 files of at most 25 MB and shall display an error for non-compliant files.
 
 **FR-045:** The system shall store each file with its metadata and shall allow a failed upload to be retried without re-entering the metadata.
 
@@ -1418,7 +1422,7 @@ These rules govern user roles and system operations and follow the functional re
 |---|---|---|
 | **BR-1** | All users | An account becomes active only after email verification (FR-003); only Student or Peer Mentor can be chosen at registration. Student verification is planned for a later release (FR-004). |
 | **BR-2** | Student | A student may post, answer, and upload only in communities they have joined (FR-022), and may not request completed graded work (FR-037, FR-096). |
-| **BR-3** | Student | A student may not upvote their own content; points are not awarded for own content or twice for one contribution, and are reversed if content is removed (FR-091, FR-092). |
+| **BR-3** | Student | A student may not vote on their own content; points are not awarded for own content or twice for one contribution, and are reversed if content is removed (FR-091, FR-092). |
 | **BR-4** | Student | A student may rate a mentor only after an accepted mentorship and may have one pending request per mentor and course (FR-070, FR-075). |
 | **BR-5** | Peer Mentor | Mentorship is free of charge; the system processes no payments or fees (FR-090). |
 | **BR-6** | Peer Mentor | Only mentors verified by an Administrator appear in mentor search (FR-067); an unanswered request expires after 72 hours (FR-072). |
@@ -1440,7 +1444,7 @@ The database is PostgreSQL with the pgvector extension, hosted on Supabase; deve
 | **ID** | **Requirement** | **Basis** |
 |---|---|---|
 | **NFR-26** | The database shall enforce primary keys, foreign keys, mandatory fields, and uniqueness for registered email address, course code, group name within a course, and one report per user per item, so that integrity holds even if application validation is bypassed. | FR-002, FR-024, FR-053, FR-102 |
-| **NFR-27** | The database shall prevent duplicate memberships, duplicate upvotes by the same user on a post, and a second pending mentorship request to the same mentor for the same course. | FR-019, FR-070 |
+| **NFR-27** | The database shall prevent duplicate memberships, more than one vote by the same user on an answer, and a second pending mentorship request to the same mentor for the same course. | FR-019, FR-070 |
 | **NFR-28** | Operations that change several records (accepting an answer, awarding or reversing points, recording a moderation decision with its log entry) shall be atomic: either all changes are stored or none. | FR-091, FR-092, FR-104 |
 | **NFR-29** | Under two simultaneous identical requests (for example, joining a community or awarding points), the system shall store only one result; this shall be verified by a concurrency test before release. | FR-019, FR-091 |
 | **NFR-30** | Content of a user who leaves a community or whose account is deleted shall remain linked to a valid record, so that no question or answer is left without an author reference. | FR-017, FR-019 |
@@ -1541,10 +1545,158 @@ The following decisions remain open. The current assumption is used in this SRS 
 | **TBD-1** | Method of confirming a user’s university affiliation | FR-004, BR-1 | Resolved: email and password only; student verification is deferred to a later release. |
 | **TBD-2** | Voice and video solution for session rooms | FR-063 | Resolved: Jitsi Meet. |
 | **TBD-3** | Mentor response period before a request expires | FR-072, BR-6 | Resolved: 72 hours. |
-| **TBD-4** | Accepted file formats and maximum file sizes for resources, attachments, and profile pictures | FR-012, FR-044, NFR-7 | Resolved: PDF, DOCX, PPTX, TXT, ZIP, JPG, PNG, and MP4, up to 25 MB; profile pictures are JPG or PNG. |
+| **TBD-4** | Accepted file formats and maximum file sizes for resources, attachments, and profile pictures | FR-012, FR-044, NFR-7 | Resolved: PDF, DOCX, PPTX, TXT, JPG, PNG, and MP4, up to 25 MB; profile pictures are JPG or PNG. |
 | **TBD-5** | Maximum message length and question length limits | FR-025, FR-078 | Resolved: title 5–200, question description 20,000, message 2,000, and biography 1,000 characters. |
 | **TBD-6** | Limit of AI-assisted requests per user per period | FR-040, BR-10 | Resolved: 50 requests per user per day. |
 | **TBD-7** | Values for failed-login limit and inactivity timeout | FR-006, FR-008, NFR-15 | Resolved: 5 attempts; 30 minutes. |
 | **TBD-8** | Hosting platform, and AI and moderation service providers | FR-042, FR-105, Section 6.1 | Resolved: Vercel (web client), Render (backend), Supabase (database and file storage), Gemini API (AI and moderation), and Resend (email). |
 | **TBD-9** | Retention periods for user content and messages after account deletion or community exit | FR-017, FR-019, Section 6.1 | Personal data removed in 30 days; logs kept 1 year. |
 | **TBD-10** | Confirmation of community guidelines content and approval | FR-106 | Guidelines shown before posting. |
+
+# Appendix C: Requirements Traceability Matrix
+
+Table 43 traces every functional requirement to its feature section, use case, the SDS subsystem that implements it, the screens of Section 3.1 that show it, and the test cases of the EduConnect Test Plan that verify it. A dash in the test column marks a requirement outside the Minimum Viable Solution; its test cases are added to the Test Plan when the feature is scheduled. Table 44 traces the nonfunctional requirements that the Test Plan verifies in the current phase; each NFR table in Sections 5 and 6 already names the functional requirements it relates to.
+
+**Table 43: Functional Requirements Traceability**
+
+| **FR** | **Feature** | **Use case** | **SDS subsystem** | **Screens** | **Test cases** |
+|---|---|---|---|---|---|
+| **FR-001** | 4.1 | UC-01 | SS-1 | S-02 | TC-01, TC-02 |
+| **FR-002** | 4.1 | UC-01 | SS-1 | S-02 | TC-01, TC-03 |
+| **FR-003** | 4.1 | UC-01 | SS-1 | S-02 | — |
+| **FR-004** | 4.1 | UC-01 | SS-1 | — | — |
+| **FR-005** | 4.1 | UC-01 | SS-1 | S-05 | TC-04 |
+| **FR-006** | 4.1 | UC-01 | SS-1 | S-05 | TC-05 |
+| **FR-007** | 4.1 | UC-01 | SS-1 | S-05 | TC-06 |
+| **FR-008** | 4.1 | UC-01 | SS-1 | S-05 | TC-07 |
+| **FR-009** | 4.1 | UC-01 | SS-1 | S-05 | TC-08 |
+| **FR-010** | 4.1 | UC-01 | SS-1 | S-02 | TC-04 |
+| **FR-011** | 4.1 | UC-01 | SS-1 | — | TC-09 |
+| **FR-012** | 4.1 | UC-01 | SS-1 | — | — |
+| **FR-013** | 4.1 | UC-01 | SS-1 | — | — |
+| **FR-014** | 4.1 | UC-01 | SS-1 | S-39 | — |
+| **FR-015** | 4.1 | UC-01 | SS-1 | — | — |
+| **FR-016** | 4.1 | UC-01 | SS-1 | — | — |
+| **FR-017** | 4.1 | UC-01 | SS-1 | — | — |
+| **FR-018** | 4.2 | UC-02 | SS-2 | S-17 | TC-11 |
+| **FR-019** | 4.2 | UC-02 | SS-2 | S-17, S-18 | TC-12 |
+| **FR-020** | 4.2 | UC-02 | SS-2 | S-14, S-17 | TC-14 |
+| **FR-021** | 4.2 | UC-02 | SS-2 | S-18 | — |
+| **FR-022** | 4.2 | UC-02 | SS-2 | S-18 | TC-15 |
+| **FR-023** | 4.2 | UC-02 | SS-2 | S-17 | — |
+| **FR-024** | 4.2 | UC-02 | SS-2 | S-47 | TC-10 |
+| **FR-025** | 4.3 | UC-03 | SS-2 | S-21 | TC-16 |
+| **FR-026** | 4.3 | UC-03 | SS-2 | S-22 | TC-17 |
+| **FR-027** | 4.3 | UC-03 | SS-2 | S-22 | TC-18 |
+| **FR-028** | 4.3 | UC-03 | SS-2 | S-22 | — |
+| **FR-029** | 4.3 | UC-03 | SS-2 | S-22 | TC-19 |
+| **FR-030** | 4.3 | UC-03 | SS-2 | S-23 | TC-20 |
+| **FR-031** | 4.3 | UC-03 | SS-2, SS-9 | S-21, S-22, S-23 | — |
+| **FR-032** | 4.3 | UC-03 | SS-6 | S-14, S-15, S-16 | TC-21 |
+| **FR-033** | 4.3 | UC-03 | SS-6 | S-21 | — |
+| **FR-034** | 4.3 | UC-03 | SS-6 | S-15, S-22 | — |
+| **FR-035** | 4.3 | UC-03 | SS-6 | S-15, S-22, S-30 | — |
+| **FR-036** | 4.3 | UC-03 | SS-6 | S-14, S-16 | — |
+| **FR-037** | 4.3 | UC-03 | SS-6 | — | — |
+| **FR-038** | 4.3 | UC-03 | SS-6 | S-21 | — |
+| **FR-039** | 4.3 | UC-03 | SS-6 | S-15 | TC-22 |
+| **FR-040** | 4.3 | UC-03 | SS-6 | S-15 | TC-23 |
+| **FR-041** | 4.3 | UC-03 | SS-6 | S-22 | — |
+| **FR-042** | 4.3 | UC-03 | SS-6 | — | TC-24 |
+| **FR-043** | 4.4 | UC-04 | SS-3 | S-25 | TC-26 |
+| **FR-044** | 4.4 | UC-04 | SS-3 | S-21, S-25 | TC-27 |
+| **FR-045** | 4.4 | UC-04 | SS-3 | S-25 | TC-28 |
+| **FR-046** | 4.4 | UC-04 | SS-3, SS-9 | S-25 | — |
+| **FR-047** | 4.4 | UC-04 | SS-3, SS-6 | S-25 | — |
+| **FR-048** | 4.4 | UC-04 | SS-3 | — | TC-29 |
+| **FR-049** | 4.4 | UC-04 | SS-3, SS-6 | — | — |
+| **FR-050** | 4.4 | UC-04 | SS-3 | S-15 | TC-30 |
+| **FR-051** | 4.4 | UC-04 | SS-3 | — | TC-31 |
+| **FR-052** | 4.4 | UC-04 | SS-3 | S-25 | — |
+| **FR-053** | 4.5 | UC-05 | SS-4 | — | — |
+| **FR-054** | 4.5 | UC-05 | SS-4 | — | — |
+| **FR-055** | 4.5 | UC-05 | SS-4 | — | — |
+| **FR-056** | 4.5 | UC-05 | SS-4 | — | — |
+| **FR-057** | 4.5 | UC-05 | SS-4 | S-30 | — |
+| **FR-058** | 4.5 | UC-05 | SS-4 | S-30 | — |
+| **FR-059** | 4.5 | UC-05 | SS-4 | S-30 | — |
+| **FR-060** | 4.5 | UC-05 | SS-4 | — | — |
+| **FR-061** | 4.5 | UC-05 | SS-4 | S-32 | — |
+| **FR-062** | 4.5 | UC-05 | SS-4 | S-32 | — |
+| **FR-063** | 4.5 | UC-05 | SS-4 | S-33 | — |
+| **FR-064** | 4.5 | UC-05 | SS-4 | S-33 | — |
+| **FR-065** | 4.5 | UC-05 | SS-4 | S-33 | — |
+| **FR-066** | 4.5 | UC-05 | SS-4 | S-33 | — |
+| **FR-067** | 4.6 | UC-06 | SS-5 | S-35 | — |
+| **FR-068** | 4.6 | UC-06 | SS-5 | S-35 | — |
+| **FR-069** | 4.6 | UC-06 | SS-5 | S-35 | — |
+| **FR-070** | 4.6 | UC-06 | SS-5 | S-37 | — |
+| **FR-071** | 4.6 | UC-06 | SS-5 | S-37, S-39 | — |
+| **FR-072** | 4.6 | UC-06 | SS-5 | S-37, S-39 | — |
+| **FR-073** | 4.6 | UC-06 | SS-5 | S-39 | — |
+| **FR-074** | 4.6 | UC-06 | SS-5 | S-37 | — |
+| **FR-075** | 4.6 | UC-06 | SS-5 | — | — |
+| **FR-076** | 4.6 | UC-06 | SS-5 | S-39 | — |
+| **FR-077** | 4.7 | UC-07 | SS-7 | S-40 | — |
+| **FR-078** | 4.7 | UC-07 | SS-7 | S-40 | — |
+| **FR-079** | 4.7 | UC-07 | SS-7 | S-40 | — |
+| **FR-080** | 4.7 | UC-07 | SS-7 | S-40 | — |
+| **FR-081** | 4.7 | UC-07 | SS-7 | S-40 | — |
+| **FR-082** | 4.7 | UC-07 | SS-7 | S-40 | — |
+| **FR-083** | 4.7 | UC-07 | SS-7 | S-40 | — |
+| **FR-084** | 4.7 | UC-07 | SS-7 | — | — |
+| **FR-085** | 4.7 | UC-07 | SS-7 | — | — |
+| **FR-086** | 4.7 | UC-07 | SS-7 | S-14 | — |
+| **FR-087** | 4.8 | UC-08 | SS-8 | S-42 | — |
+| **FR-088** | 4.8 | UC-08 | SS-8 | S-42 | — |
+| **FR-089** | 4.8 | UC-08 | SS-8 | S-42 | — |
+| **FR-090** | 4.8 | UC-08 | SS-8 | — | — |
+| **FR-091** | 4.8 | UC-08 | SS-8 | — | — |
+| **FR-092** | 4.8 | UC-08 | SS-8 | — | — |
+| **FR-093** | 4.8 | UC-08 | SS-8 | S-35 | — |
+| **FR-094** | 4.8 | UC-08 | SS-8 | — | — |
+| **FR-095** | 4.9 | UC-09 | SS-9 | — | — |
+| **FR-096** | 4.9 | UC-09 | SS-9 | — | — |
+| **FR-097** | 4.9 | UC-09 | SS-9 | S-23, S-43, S-45 | — |
+| **FR-098** | 4.9 | UC-09 | SS-9 | S-45 | — |
+| **FR-099** | 4.9 | UC-09 | SS-9 | S-45 | — |
+| **FR-100** | 4.9 | UC-09 | SS-9 | S-23, S-45 | — |
+| **FR-101** | 4.9 | UC-09 | SS-9 | S-45 | — |
+| **FR-102** | 4.9 | UC-09 | SS-9 | S-22, S-43 | — |
+| **FR-103** | 4.9 | UC-09 | SS-9 | — | — |
+| **FR-104** | 4.9 | UC-09 | SS-9 | S-45 | — |
+| **FR-105** | 4.9 | UC-09 | SS-9 | — | — |
+| **FR-106** | 4.9 | UC-09 | SS-9 | S-21 | — |
+| **FR-107** | 4.10 | UC-10 | SS-9 | S-47 | — |
+| **FR-108** | 4.10 | UC-10 | SS-9, SS-1 | S-47 | — |
+| **FR-109** | 4.10 | UC-10 | SS-9 | S-47 | — |
+| **FR-110** | 4.10 | UC-10 | SS-9 | S-46 | — |
+| **FR-111** | 4.10 | UC-10 | SS-9 | S-46 | — |
+| **FR-112** | 4.10 | UC-10 | SS-9 | — | — |
+| **FR-113** | 4.10 | UC-10 | SS-9 | S-47 | — |
+| **FR-114** | 4.10 | UC-10 | SS-9 | S-46, S-47 | — |
+| **FR-115** | 4.10 | UC-10 | SS-9, SS-1 | — | — |
+| **FR-116** | 4.5 | UC-05 | SS-4 | — | — |
+| **FR-117** | 4.3 | UC-03 | SS-2 | S-22 | — |
+
+**Table 44: Nonfunctional Requirements Verified in the Current Test Plan**
+
+| **NFR** | **Test cases** |
+|---|---|
+| **NFR-1** | TC-34 |
+| **NFR-2** | TC-25 |
+| **NFR-3** | TC-34 |
+| **NFR-7** | TC-25 |
+| **NFR-12** | TC-23 |
+| **NFR-13** | TC-35 |
+| **NFR-14** | TC-03, TC-04 |
+| **NFR-15** | TC-05, TC-07, TC-08 |
+| **NFR-16** | TC-09 |
+| **NFR-17** | TC-36 |
+| **NFR-18** | TC-27, TC-30 |
+| **NFR-24** | TC-33 |
+| **NFR-25** | TC-37 |
+| **NFR-26** | TC-10, TC-37 |
+| **NFR-27** | TC-12, TC-19 |
+| **NFR-29** | TC-13 |
+| **NFR-30** | TC-12 |

@@ -1,38 +1,50 @@
 # EduConnect frontend: rules for Claude Code
 
-Next.js (App Router) + TypeScript (strict) + Tailwind v3 web client for EduConnect, a course-based peer-learning platform. The backend is a separate Express API (Hassan). This repo is frontend only.
+Next.js (App Router) + TypeScript strict + Tailwind v3 web client for EduConnect, a course-based peer-learning platform. Backend: separate Express 5 API with Better Auth (Hassan), at `../educonnect-backend` (read-only for you). This repo is frontend only.
 
-## Session start (do this, in order, then stop reading)
+## Session start (in order, then stop reading)
+
 1. `CONTEXT.md` (whole file, short).
-2. `docs/TRACKER.md`: find the first `[~]` task, else the first `[ ]` task. Note the plan file it cites.
-3. That ONE plan file in `docs/plan/`. Read only the section for the task (use grep or line ranges).
-4. For a screen task: `grep "S-xx" docs/design/SCREENS.md` and the matching `docs/design/UI_Specification.md` section, then view the screen PNG(s) in `docs/design/screens/`.
-5. Behaviour unclear: `grep -n "FR-0xx" docs/specs/SRS.md` (or SDS.md for design/data), then read only those lines. Never load a whole spec.
-6. `docs/DECISIONS.md` only if the task touches an open question (`Q-`) or an earlier decision (grep first).
-Then say in one line which task you are starting, and start.
+2. `docs/TRACKER.md`: first `[~]` task, else first `[ ]` task whose dependencies are met. Note the plan file it cites.
+3. That ONE plan file in `docs/plan/`; only the task's section (grep / line ranges).
+4. Screen task: `grep "S-xx" docs/design/SCREENS.md` + the matching `docs/design/UI_Specification.md` section + the screen PNG(s). Only the MVP parts listed in the task apply.
+5. API detail: `docs/api/CONTRACT.md` (grep the route group). If a route is DRAFT or missing, sync it from `../educonnect-backend` per plan 3.4.
+6. Behaviour unclear: `grep -n "FR-0xx" docs/specs/SRS.md`, read only those lines. Never load a whole spec.
+7. `docs/DECISIONS.md` only when the task touches a conflict (`C-`) or question (`Q-`) id (grep).
+   Then state in one line which task you are starting, and start.
 
 ## Token rules
-- Never read whole folders "for context". Never re-read a file you read this session. Never print file contents back in chat.
-- Use `grep -n`/`rg` and line ranges. Never open node_modules, .next, lockfiles or coverage output.
-- Run only the tests for the files you changed (`pnpm vitest run <path>`); run the full suite at phase ends.
-- Chat replies: what changed, what's next, what needs a human. No recaps, no restating the plan.
+
+- Never read folders "for context", never re-read a file this session, never print file contents back.
+- grep/rg + line ranges. Never open node_modules, .next, lockfiles, coverage, or the backend's node_modules/dist.
+- Run only tests for files you changed; full suite at phase ends.
+- Library docs: when first using an API of Next.js, Better Auth, TanStack Query, MSW or Tailwind v3 (or on an unexpected error), check current docs (Context7 if available). Do not rely on memory for version-specific APIs.
+- Replies: what changed, what's next, what needs a human. No recaps.
 
 ## Code rules
-- Design tokens only: Tailwind theme classes from `tailwind.config.ts`. No raw hex, no arbitrary values (`p-[13px]`), spacing on the 4-px scale.
-- Use components from `components/ui` before writing new markup; add new primitives there, not inside features.
-- Server state via TanStack Query hooks in `features/<name>/api.ts`; never call fetch from components.
-- All API calls through `lib/api/client.ts`; types in `lib/api/types.ts`; never invent an endpoint. If one is missing, add it to `docs/api/CONTRACT.md` marked DRAFT and log Q- in DECISIONS.md.
-- Forms: React Hook Form + Zod; limits come from `lib/limits.ts`.
-- Every screen ships 5 states: default, loading (skeleton), empty, error, success, plus any extra states listed for it (held, locked, disabled, expired…).
-- Accessibility: semantic HTML, labels on every input, focus visible, targets >= 44 px, contrast from tokens, status never by colour alone, dialogs trap focus and close on Esc.
-- Copy: never name a specific university in UI text; label all AI output as AI-generated; plain language.
-- If a screen image and the SRS disagree, follow the SRS and log it in DECISIONS.md.
+
+- Design tokens only (Tailwind theme classes). No raw hex, no arbitrary values, 4-px spacing scale.
+- Reuse `components/ui`; new primitives go there.
+- Auth only via `lib/auth/client.ts` (Better Auth client). Other API calls only via `lib/api/client.ts`; server state via TanStack Query hooks in `features/<area>/api.ts`.
+- Browser calls go to same-origin `/api/...` (Next.js rewrite to the backend). Never hard-code the backend URL in components.
+- Never invent an endpoint, field, error code or limit. Mirror them from the backend into `docs/api/CONTRACT.md`, `lib/api/types.ts`, `lib/api/error-codes.ts`, `lib/limits.ts`, recording the backend commit synced from.
+- Features outside the MVP stay hidden behind `lib/features.ts` flags; no dead links in navigation.
+- Forms: React Hook Form + Zod 4; every field has a label and an error message; drafts of long text autosave.
+- Every screen ships default, loading, empty, error and success states plus its extra states.
+- Accessibility: semantic HTML, visible focus, targets >= 44 px, status never by colour alone, dialogs trap focus and close on Esc.
+- Copy: no university names in UI text; label AI-derived results; plain language.
+- Conflicts between sources: follow the order in the plan header and log a `C-` line in DECISIONS.md.
+
+## Git identity
+
+Commits and pushes carry only the repo owner's git identity (the existing `git config user.name`/`user.email`; never change it or pass `--author`). No Claude attribution anywhere: no `Co-Authored-By` trailers, no "Generated with Claude" lines, in commits, PR descriptions or code comments.
 
 ## Never
-Commit secrets or `.env*`; push to `main` directly; delete tests to make them pass; change the API contract without logging it; disable lint/type rules without a DECISIONS line.
+
+Edit the backend repo; commit secrets or `.env*` (except `.env.example`); push, merge or force-push without the user's approval; delete or skip tests to pass; disable lint/type rules without a DECISIONS line; build post-MVP features before P9 unless the user asks.
 
 ## End of every task
-1. Run typecheck, lint and the related tests. Fix failures.
-2. `docs/TRACKER.md`: set the status (`[x]`, or `[!] reason`).
-3. Update `CONTEXT.md` only if a fact in it changed.
-4. Add one line to `docs/LOG.md`. Commit with a conventional message. Stop.
+
+1. typecheck + lint + related tests pass.
+2. TRACKER status (`[x]`, or `[!] reason`); CONTEXT.md only if a fact changed; one LOG line.
+3. Commit on the task branch with a conventional message. Do not push; tell the user it is ready. Stop.

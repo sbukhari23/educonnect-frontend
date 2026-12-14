@@ -7,7 +7,7 @@ A visitor can register and log in. These pages have no main navigation; the head
 
 ### S-02 Register (UC-01)
 Images: screens/S-02_Register_Desktop_Default.png, screens/S-02_Register_Mobile_Default.png
-- Objects: Name, email, and password fields; password strength indicator; role choice (Student or Peer Mentor); university affiliation placeholder; acceptance checkbox; Create account button.
+- Objects: Name, email, and password fields; password strength indicator; role choice (Student or Peer Mentor); acceptance checkbox; Create account button.
 - User actions: Enter details, choose a role, accept the terms, create the account, or go to login.
 - System response: Each invalid input gets a field-level message. A valid form creates an inactive account and sends a verification link by email.
 - Requirements: FR-001 to FR-003, FR-010; NFR-14, NFR-35
@@ -66,9 +66,9 @@ Images: screens/S-21_Ask-question_Desktop_Default.png, screens/S-21_Ask-question
 
 ### S-22 Question thread (UC-03)
 Images: screens/S-22_Question-thread_Desktop_Default.png, screens/S-22_Question-thread_Mobile_Default.png
-- Objects: Question, answers with vote count, accepted and mentor-verified badges, comments, AI-generated summary with source links, answer editor, Report buttons.
-- User actions: Upvote, accept an answer, comment, answer, correct or report the summary, or report a post.
-- System response: Votes update at once; own posts cannot be upvoted. A new answer is screened, and the question author is notified.
+- Objects: Question, answers with vote score, accepted and mentor-verified badges, comments, AI-generated summary with source links, answer editor, Report buttons.
+- User actions: Vote an answer up or down (or change or remove the vote), accept an answer, comment, answer, correct or report the summary, or report a post.
+- System response: Votes update at once; members cannot vote on their own posts. A new answer is screened, and the question author is notified.
 - Requirements: FR-026 to FR-029, FR-031, FR-034, FR-035, FR-041, FR-102, FR-117
 
 ### S-23 Held for review (UC-03)

@@ -3,3 +3,13 @@ Format: date · done · next · human needed. Keep the last 15 lines; fold older
 
 2026-12-08 · done P0 (plan split, CLAUDE.md, CONTEXT.md, tracker files, design inputs in docs/design) · next P1.1 scaffold Next.js · human: push this repo; answer Q-1 to Q-3 with Hassan
 2026-12-08 · added docs/specs/SRS.md and SDS.md (reference copies) · next P1.1 · human: commit and push docs/specs
+2026-12-09 · P0.10 plan revision 2 (backend MVP alignment, Better Auth, MVP/post-MVP split) · next P1.1 · human: commit + push; clone educonnect-backend next to this repo; send C-1..C-6, Q-2..Q-7 to Hassan
+Old plan files to delete (P0.11): docs/plan/03-scaffold.md 04-ui-kit.md 05-shells.md 06-data.md 07-features.md 08-integration.md 09-quality.md 10-release.md
+2026-12-09 · SRS conformed to backend MVP (votes, ZIP, closed state, Better Auth); docs/specs/SRS.md regenerated; plan and tracker updated for up/down votes · next P1.1 · human: commit + push
+2026-12-09 · P0.11 settings + old plan files removed (chore/p0-11); P1.1 Next 16.5.1 app scaffolded, typecheck/lint/build pass; backend cloned, CONTEXT updated · next P1.2 Tailwind v3 + tokens · human: commit + push both branches; run pnpm approve-builds if pnpm warns
+2026-12-09 · P1.2 Tailwind 3.4 + tokens.css + Inter/JetBrains Mono via next/font; build passes · next P1.3 · human: none
+2026-12-09 · P1.3 ESLint (a11y, import sort), Prettier+Tailwind, noUncheckedIndexedAccess, Vitest token-rules test, scripts incl. check · next P1.4 · human: none
+2026-12-09 · P1.4 Vitest 5 + jsdom + Testing Library + user-event + vitest-axe, smoke test passes · next P1.5 · human: none
+2026-12-09 · P1.5 Playwright mobile-360 + desktop-1440 (mocks, build+start) + live project, axe; 4 e2e pass; live not run (needs backend) · next P1.6 · human: none
+2026-12-09 · P1.6 Zod env (lib/env.ts), /api rewrite to BACKEND_ORIGIN (skipped with mocks), security headers + CSP, .env.example; check + e2e pass · next P1.7 · human: none
+2026-12-09 · P1.7 GitHub Actions CI (check, build, e2e mocks), unverified until pushed · next P1.8 Vercel (human) · human: push branches, open PR, connect Vercel
