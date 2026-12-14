@@ -1,13 +1,15 @@
 # Backend sync report
 
-- **Backend commit reviewed:** `073679c` (main, Phases 1–3)
+- **Backend commit reviewed:** `d80a7db` (main, Phases 1–4)
 - **Frontend commit:** `7c12fc5` (branch `chore/spec-sync`)
-- **Date:** 2026-12-12
+- **Date:** 2026-12-14
 - **Compared with:** SRS v1.0 and SDS v1.0 (December 2026), `docs/specs/` in the frontend repo
 
 The review was done by reading the code. The backend tests were not run and nothing in the backend was changed. The role problem (row 1) was also reproduced in a separate throwaway project using `better-auth` 1.7.30 with the same options and an in-memory database.
 
 **Second check (2026-12-12):** `git pull` brought no new commits, so the backend is still at `073679c`. No rows are resolved yet. The backend docs were read in full for the parts not covered before; that added row 16 and one line in section 1.
+
+**Third check:** the backend moved to `d80a7db` (Phase 4, Q&A). No file for sign-in, roles, sessions or the admin seed changed, so rows 1–16 are all still open. Rows 17–23 come from the new Q&A code, read but not run.
 
 ## Fix first
 
@@ -20,8 +22,8 @@ The review was done by reading the code. The backend tests were not run and noth
 
 | File | Outdated text | Final v1.0 |
 | --- | --- | --- |
-| `docs/database.md` lines 5, 26–31, 209 and `docs/erd/*.png` | 32 tables, old figures and page numbers, `EduConnect_Schema.sql` note | 33 tables, 277 columns, 67 foreign keys; includes `auth_account` |
-| `AGENTS.md` line 125 | "full 32-table ERDs" | 33 tables |
+| `docs/database.md` lines 5, 26–31, 262 and `docs/erd/*.png` | 32 tables, old figures and page numbers, `EduConnect_Schema.sql` note | 33 tables, 277 columns, 67 foreign keys; includes `auth_account` |
+| `AGENTS.md` line 126 | "full 32-table ERDs" | 33 tables |
 | `docs/implementation_plan.md` line 20, `docs/decisions.md` line 26 | "SDS custom JWT + `user_session` + `auth_token`" design | The SDS now specifies Better Auth database sessions |
 
 `docs/api-specification.md` also says sign-up and sign-in return `{ user, session, token }`. With `better-auth` 1.7.30, sign-up returns `{ token, user }` and sign-in `{ redirect, token, user }`; only `get-session` returns `session`.
@@ -47,7 +49,18 @@ Also new in v1.0: SRS Appendix C (traceability) and SDS section 3.2 (scalability
 | 13 | Sign-up errors have no field names | FR-002 | `auth.config.ts:128-150` returns only the first message | Return the field with each error if possible | Minor |
 | 14 | Messages outside the central file | NFR-45 | `auth.config.ts:29-41` has inline message text | Move to `src/constants/messages.ts` | Minor |
 | 15 | Membership `interest` | FR-013, SDS `community_membership.interest` | No column | Add with profiles (post-MVP) | Minor |
-| 16 | Question attachments | FR-025 (optional attachments), SDS `stored_file.post_id` | Phase 4 of the plan has no attachments | Add to Phase 4 or 6, or note it as post-MVP | Minor |
+| 16 | Question attachments | FR-025 (optional attachments), SDS `stored_file.post_id` | Phase 4 is built without attachments | Add to Phase 4 or 6, or note it as post-MVP | Minor |
+| 17 | Removing a question leaves its answers and comments published | FR-039 | `src/modules/qa/questions/questions.service.ts:189-202` changes only the question row, so Phase 5 search would still return the children | Remove the children in the same transaction, or filter on the parent in search | Mismatch |
+| 18 | Admin moderation of posts | FR-112, FR-114 | Admins can lock a thread (`questions.service.ts:209-231`) with no reason, notification or log, and cannot remove another user's post | Add with moderation (post-MVP), or note it in the plan | Mismatch |
+| 19 | Locked threads still change | FR-026 covers new answers only | Votes (`answers/answers.service.ts:136-196`) and deleting one's own posts are allowed on a locked thread; edits are refused | Decide what "locked" means and apply it everywhere | Minor |
+| 20 | Membership not checked on changes | FR-022, BR-2 | Edit and remove-vote work after leaving the community or once it is archived | Use the member check on those routes too, or confirm this is intended | Minor |
+| 21 | Short emoji title gives a server error | FR-025 | Zod counts UTF-16 units but `ck_post_title_by_type` counts characters, and check violations (23514) are not mapped (`src/middleware/error.middleware.ts:28-35`) | Count characters in the schema and map 23514 to 400 | Minor |
+| 22 | Thread is not paginated | SDS 3.2 | `questions/questions.repository.ts:325-379` returns every answer and comment | Page the answers if threads grow | Minor |
+| 23 | Verified answers | FR-028, FR-117, SDS `post.verified_by`, `verified_at` | No columns or route | Add post-MVP | Minor |
+
+**Q&A code that matches:** one vote of +1 or −1 per member, changeable and removable, with self-voting blocked in the service and by a database trigger (FR-029); closed and locked questions refuse new answers (FR-026); one accepted answer, set only by the asker, inside a transaction (FR-027, NFR-28); title 5–200 and body up to 20,000 (FR-025); edited posts are marked, deletion keeps the row, and sorting and the unanswered filter work (FR-030); posting needs membership (FR-022).
+
+Q-6 is answered: the body is stored as sent, trimmed, so the client must render and sanitise it.
 
 ### Planned work compared with the final documents
 
@@ -66,7 +79,6 @@ Also new in v1.0: SRS Appendix C (traceability) and SDS section 3.2 (scalability
 | --- | --- |
 | Q-2 | What is the Render URL of the backend? |
 | Q-3 | Only `CORS_ORIGIN` (one value) is trusted. How will Vercel preview URLs be allowed? |
-| Q-6 | Are post bodies stored as plain Markdown? |
 | Q-7 | Can the search response say whether it ran semantic or keyword search, why, and the remaining quota? |
 | Q-8 | Can auth errors carry stable codes (lockout, suspended) and the remaining lockout time? |
 | C-6 | Can there be an endpoint for recent or unanswered questions across a user's courses? |
