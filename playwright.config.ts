@@ -41,6 +41,6 @@ export default defineConfig({
         url: baseURL,
         reuseExistingServer: !process.env.CI,
         timeout: 240_000,
-        env: { NEXT_PUBLIC_API_MOCK: live ? "0" : "1" },
+        env: { NEXT_PUBLIC_API_MOCK: live ? "0" : "1", ENABLE_DEV_GALLERY: "1" },
       },
 });

@@ -18,6 +18,7 @@ jobs:
     timeout-minutes: 20
     env:
       NEXT_PUBLIC_API_MOCK: "1"
+      ENABLE_DEV_GALLERY: "1"
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4

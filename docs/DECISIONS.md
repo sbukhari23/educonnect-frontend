@@ -33,6 +33,8 @@ Format: date · decision · why. Close a C-/Q- line by moving it to Decisions wi
 - 2026-12-12 · Backend trusts and allows one origin, CORS_ORIGIN, default http://localhost:3000 (setup.md) · run the frontend on port 3000 against a local backend
 - 2026-12-14 · Backend d80a7db: post bodies are stored as sent (trimmed); the client renders Markdown and sanitises · closes Q-6
 
+- 2026-12-14 · /dev/components is 404 in production builds unless ENABLE_DEV_GALLERY=1 (set by CI and Playwright only) · e2e axe review needs it on a `next start` build
+
 ## Conflicts (raise with Hassan)
 - C-4 · NFR-35 requires recording the accepted Terms/Privacy version and time (SDS terms_version, terms_accepted_at); backend records neither and has no plan for it. Frontend keeps the checkbox
 - C-6 · No endpoint for recent/unanswered questions across a user's courses; MVP Home shows My Courses and search. Ask for a feed endpoint

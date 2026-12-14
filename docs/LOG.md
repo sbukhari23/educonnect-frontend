@@ -16,3 +16,12 @@ Old plan files to delete (P0.11): docs/plan/03-scaffold.md 04-ui-kit.md 05-shell
 2026-12-12 · Spec and backend sync: CONTRACT.md from backend 073679c, limits/types, plan updated (auth path /api/v1/auth, reset post-MVP), backend review report · next P2.1 · human: send report to Hassan, decide C-8
 2026-12-12 · Imported backend docs (CONTRACT rebuilt, docs/backend/ summaries); backend unchanged at 073679c; MSW still not built (P4.5) · next P2.1 · human: send report to Hassan, confirm C-8
 2026-12-14 · Q&A routes synced into CONTRACT.md, types and backend summaries (backend d80a7db) · next P2.1 · human: push chore/spec-sync when ready
+2026-12-14 · PR #2 merged; backend report sent to Hassan; context updated · next P2.1 · human: P1.8 Vercel, Hassan's reply (blockers, C-8)
+2026-12-14 · P2.1 C:/Program Files/Git/dev/components gallery (theme toggle, foundations demo, 404 in production), unit + e2e axe pass · next P2.2 · human: none
+2026-12-14 · P2.2 Button (4 variants, 3 sizes, loading), IconButton, Link; lib/cn.ts; cva, tailwind-merge 2, lucide added · next P2.3 · human: none
+2026-12-14 · P2.3 TextField, PasswordField (+strength), Textarea (counter from limits), native Select, Checkbox, RadioGroup, Switch, FieldError · next P2.4 · human: none
+2026-12-14 · P2.4 InlineAlert, Banner, Toast (Radix, errors stay), Badge, StatusChip, AiLabel; radix-ui added · next P2.5 · human: none
+2026-12-14 · P2.5 Card, Avatar (presence), Tag, EmptyState, Skeleton, Spinner, ProgressBar · next P2.6 · human: none
+2026-12-14 · P2.6 Dialog, Sheet, ConfirmDialog, Popover, Menu, Tabs, Breadcrumbs, Pagination/LoadMore (Radix) · next P2.7 · human: none
+2026-12-14 · P2.7 FileDropzone (limits.ts), VoteControl, MarkdownEditor + sanitised Markdown; react-markdown, rehype-sanitize added · next P2.8 · human: none
+2026-12-14 · P2.8 Kit review at 360/1440/320, light and dark, axe incl. open overlays, 44 px targets; KIT-1..4 fixed; 50 unit + 16 e2e pass · next P3.1 · human: none

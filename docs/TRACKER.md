@@ -13,14 +13,14 @@
 - [x] P1.7 GitHub Actions CI
 - [ ] P1.8 Vercel project (human step) → docs/DEPLOY.md
 ## P2 UI kit → 05-ui-kit.md
-- [ ] P2.1 /dev/components gallery (dev only)
-- [ ] P2.2 Button, IconButton, Link
-- [ ] P2.3 Form fields: Text, Password, Textarea (with counter), Select, Checkbox, Radio, Switch, Field error
-- [ ] P2.4 Feedback: Inline alert, Toast, Banner, Badge, Status chip, AI label
-- [ ] P2.5 Display: Card, Avatar, Tag, Empty state, Skeleton, Spinner, Progress bar
-- [ ] P2.6 Overlays and navigation: Dialog, Confirm dialog, Sheet, Popover, Menu, Tabs, Breadcrumbs, Pagination/Load more
-- [ ] P2.7 Domain: File dropzone, Vote control, Markdown editor + safe renderer
-- [ ] P2.8 Kit review (a11y, 360 px, dark)
+- [x] P2.1 /dev/components gallery (dev only)
+- [x] P2.2 Button, IconButton, Link
+- [x] P2.3 Form fields: Text, Password, Textarea (with counter), Select, Checkbox, Radio, Switch, Field error
+- [x] P2.4 Feedback: Inline alert, Toast, Banner, Badge, Status chip, AI label
+- [x] P2.5 Display: Card, Avatar, Tag, Empty state, Skeleton, Spinner, Progress bar
+- [x] P2.6 Overlays and navigation: Dialog, Confirm dialog, Sheet, Popover, Menu, Tabs, Breadcrumbs, Pagination/Load more
+- [x] P2.7 Domain: File dropzone, Vote control, Markdown editor + safe renderer
+- [x] P2.8 Kit review (a11y, 360 px, dark)
 ## P3 Shells and routing → 06-shells.md
 - [ ] P3.1 Route map, feature flags (lib/features.ts)
 - [ ] P3.2 Public shell

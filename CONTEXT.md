@@ -1,10 +1,11 @@
 # CONTEXT (read first every session)
 
-Updated: 2026-12-14 after the Q&A contract sync
+Updated: 2026-12-14 session handoff
 
 ## Status
 
-Phase: P1 · Next task: P1.8 (Vercel, human step) then P2.1 · Blocked: none
+Phase: P3 · Next task: P3.1 (P1.8 Vercel is a human step, does not block) · Blocked: none
+Git: PRs #1 and #2 merged into main. Backend review report sent to Hassan; awaiting fixes (2 blockers) and answers. After a new backend push: pull the clone and re-check.
 Backend: synced at commit d80a7db (2026-12-14): P1 foundation, P2 auth, P3 communities, P4 Q&A done · P5 search, P6 resources not built. Clone: D:/FYP/educonnect-backend (read-only). Review: docs/BACKEND_SYNC_REPORT.md · summaries: docs/backend/.
 
 ## Stack
@@ -25,7 +26,7 @@ pnpm dev · pnpm typecheck · pnpm lint · pnpm test · pnpm e2e (mocks) · pnpm
 
 ## Built so far
 
-P1 scaffold and tooling; docs/api/CONTRACT.md; lib/limits.ts, lib/api types and error codes. No screens, MSW or Better Auth client yet.
+P1 scaffold and tooling; P2 UI kit (components/ui, lib/cn.ts, gallery at /dev/components; P2 branches are stacked and unpushed); docs/api/CONTRACT.md; lib/limits.ts, lib/api types and error codes. No screens, MSW or Better Auth client yet.
 
 ## Open conflicts / questions (details in DECISIONS.md)
 
