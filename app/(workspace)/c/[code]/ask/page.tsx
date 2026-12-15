@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 
-import { PagePlaceholder } from "@/components/layout/PagePlaceholder";
+import { AskQuestion } from "@/features/qa/components/AskQuestion";
 
 export const metadata: Metadata = { title: "Ask a question" };
 
-export default function AskPage() {
-  return <PagePlaceholder title="Ask a question" screen="S-21" />;
+export default async function AskPage({ params }: PageProps<"/c/[code]/ask">) {
+  const { code } = await params;
+  return <AskQuestion code={decodeURIComponent(code)} />;
 }
