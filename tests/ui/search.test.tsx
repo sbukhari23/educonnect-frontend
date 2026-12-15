@@ -23,7 +23,7 @@ describe("search", () => {
     nav.search = "";
     show();
     expect(
-      screen.getByText("Search questions and resources", { selector: "h2" }),
+      screen.getByText("Search questions and answers", { selector: "h2" }),
     ).toBeInTheDocument();
   });
 
@@ -58,8 +58,14 @@ describe("search", () => {
   });
 
   it.each([
-    ["quota", "Daily AI search limit reached. Showing keyword results."],
-    ["fallback", "AI search is unavailable. Showing keyword results."],
+    [
+      "quota",
+      "You have reached your daily limit of 50 AI-assisted requests. Showing keyword search results instead.",
+    ],
+    [
+      "fallback",
+      "Semantic search is temporarily unavailable. Showing keyword search results instead.",
+    ],
   ])("says why results are keyword-based (%s)", async (state, message) => {
     window.history.replaceState(null, "", `/?mock=${state}`);
     nav.search = "q=virtual";
@@ -77,15 +83,21 @@ describe("search", () => {
       "href",
       "/c/CS-212/ask?title=zzzz",
     );
-    await user.selectOptions(screen.getByLabelText("Show"), "resource");
-    expect(nav.replace).toHaveBeenCalledWith("/search?q=zzzz&type=resource", { scroll: false });
+    await user.selectOptions(screen.getByLabelText("Show"), "answer");
+    expect(nav.replace).toHaveBeenCalledWith("/search?q=zzzz&type=answer", { scroll: false });
+  });
+
+  it("asks for at least two characters", () => {
+    nav.search = "q=a";
+    show();
+    expect(screen.getByText("Type at least 2 characters.")).toBeInTheDocument();
   });
 
   it("submits the query through the address", async () => {
     nav.search = "";
     const user = userEvent.setup();
     show();
-    await user.type(screen.getByLabelText("Search questions and resources"), "heap{Enter}");
+    await user.type(screen.getByLabelText("Search questions and answers"), "heap{Enter}");
     expect(nav.replace).toHaveBeenCalledWith("/search?q=heap", { scroll: false });
   });
 });

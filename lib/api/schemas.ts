@@ -136,21 +136,24 @@ export const resourceUrlSchema = z.object({
 }) satisfies z.ZodType<T.ResourceUrl>;
 
 export const searchResultSchema = z.object({
-  type: z.enum(["question", "answer", "resource"]),
   id: z.string(),
-  communityId: z.string(),
-  communityCode: z.string(),
-  title: z.string(),
-  snippet: z.string(),
-  questionId: z.string().nullable(),
+  postType: z.enum(["question", "answer", "resource"]),
+  community: z.object({ id: z.string(), code: z.string(), name: z.string() }),
   author: authorSchema,
+  parentId: z.string().nullable(),
+  parentTitle: z.string().nullable(),
+  title: z.string().nullable(),
+  snippet: z.string(),
+  score: z.number(),
   createdAt: z.string(),
+  editedAt: z.string().nullable(),
 }) satisfies z.ZodType<T.SearchResult>;
 
-export const searchMetaSchema = z.object({
-  page: z.number(),
-  limit: z.number(),
-  total: z.number(),
-  mode: z.enum(["semantic", "keyword"]),
+export const searchAnswerSchema = z.object({
+  query: z.string(),
+  mode: z.enum(["semantic", "keyword_fallback"]),
   fallbackReason: z.enum(["ai_unavailable", "quota_exceeded"]).nullable(),
-}) satisfies z.ZodType<T.SearchMeta>;
+  notice: z.string().nullable(),
+  aiQuota: z.object({ limit: z.number(), used: z.number(), remaining: z.number() }),
+  items: z.array(searchResultSchema),
+}) satisfies z.ZodType<T.SearchAnswer>;

@@ -16,6 +16,9 @@ export const COMMUNITY_NAME_MAX_LENGTH = 150;
 export const COMMUNITY_DESCRIPTION_MAX_LENGTH = 2000;
 
 export const SEARCH_QUERY_MAX_LENGTH = 100;
+/** Search across posts (GET /search): 2 to 300 characters. */
+export const SEARCH_TEXT_MIN_LENGTH = 2;
+export const SEARCH_TEXT_MAX_LENGTH = 300;
 export const DEFAULT_PAGE_SIZE = 20;
 export const MAX_PAGE_SIZE = 50;
 

@@ -53,7 +53,7 @@
 - [x] P8.3 Build S-26 Resource detail (preview, download, edit/delete own)
 - [x] P8.4 Build S-15 Search + S-16 No results (semantic/keyword mode banner, quota message, filters)
 - [ ] P8.5 Wire resources; e2e live
-- [ ] P8.6 Wire search; e2e live incl. keyword fallback
+- [ ] P8.6 Wire search (contract synced and mocked to real shape, 9d9127a; live e2e needs backend running)
 ## PQ MVP quality and release → 10-quality-release.md
 - [ ] PQ.1 E2E smoke flow (backend plan section 5) against local backend
 - [ ] PQ.2 Accessibility audit (axe + keyboard + screen reader spot check)

@@ -16,8 +16,9 @@ import { RelativeTime } from "@/components/ui/RelativeTime";
 import { Select } from "@/components/ui/Select";
 import { TextField } from "@/components/ui/TextField";
 import { useMyCommunities } from "@/features/communities/api";
-import type { MyCommunitySummary, SearchMeta, SearchResult, SearchType } from "@/lib/api/types";
-import { SEARCH_QUERY_MAX_LENGTH } from "@/lib/limits";
+import type { MyCommunitySummary, SearchResult, SearchType } from "@/lib/api/types";
+import { features } from "@/lib/features";
+import { SEARCH_TEXT_MAX_LENGTH, SEARCH_TEXT_MIN_LENGTH } from "@/lib/limits";
 import { routes } from "@/lib/routes";
 import { useQueryParams } from "@/lib/useQueryParams";
 
@@ -31,53 +32,54 @@ const typeInfo = {
   resource: { label: "Resource", icon: FileText },
 } as const;
 
-const typeOptions = (Object.keys(typeInfo) as SearchType[]).map((value) => ({
-  value,
-  label: `${typeInfo[value].label}s`,
-}));
+const typeOptions = (Object.keys(typeInfo) as SearchType[])
+  .filter((value) => value !== "resource" || features.resources)
+  .map((value) => ({
+    value,
+    label: `${typeInfo[value].label}s`,
+  }));
 
 function hrefOf(result: SearchResult) {
-  if (result.type === "resource") return routes.resource(result.communityCode, result.id);
-  if (result.type === "answer") {
-    return `${routes.question(result.communityCode, result.questionId ?? result.id)}#answer-${result.id}`;
+  const code = result.community.code;
+  if (result.postType === "resource") return routes.resource(code, result.id);
+  if (result.postType === "answer" && result.parentId) {
+    return `${routes.question(code, result.parentId)}#answer-${result.id}`;
   }
-  return routes.question(result.communityCode, result.id);
+  return routes.question(code, result.id);
 }
 
-function ModeNotice({ meta }: { meta: SearchMeta }) {
-  if (meta.mode === "semantic") {
+type Answer = NonNullable<ReturnType<typeof useSearch>["data"]>;
+
+function ModeNotice({ answer }: { answer: Answer }) {
+  if (answer.mode === "semantic") {
     return (
       <p className="flex flex-wrap items-center gap-2 text-body-sm text-content-secondary">
-        <AiLabel kind="ranked" /> Results are ranked by meaning.
+        <AiLabel kind="ranked" /> Results are ranked by meaning. {answer.aiQuota.remaining} of{" "}
+        {answer.aiQuota.limit} AI searches left today.
       </p>
     );
   }
-  const reason =
-    meta.fallbackReason === "quota_exceeded"
-      ? "Daily AI search limit reached. Showing keyword results."
-      : meta.fallbackReason === "ai_unavailable"
-        ? "AI search is unavailable. Showing keyword results."
-        : "Showing keyword results.";
   return (
     <div className="flex flex-col items-start gap-2">
       <AiLabel kind="keyword" />
-      <InlineAlert tone="warning">{reason}</InlineAlert>
+      <InlineAlert tone="warning">{answer.notice ?? "Showing keyword results."}</InlineAlert>
     </div>
   );
 }
 
 function ResultItem({ result }: { result: SearchResult }) {
-  const { label, icon: Icon } = typeInfo[result.type];
+  const { label, icon: Icon } = typeInfo[result.postType];
+  const title = result.title ?? result.parentTitle ?? "Answer";
   return (
     <Card as="li" className="flex flex-col gap-2">
       <p className="flex items-center gap-2 text-caption font-semibold text-content-secondary">
         <Icon aria-hidden="true" className="size-4" />
         {label}
         <span aria-hidden="true">·</span>
-        {result.communityCode}
+        {result.community.code}
       </p>
       <h2 className="text-h3">
-        <Link href={hrefOf(result)}>{result.title}</Link>
+        <Link href={hrefOf(result)}>{title}</Link>
       </h2>
       <p className="line-clamp-2 text-body-sm">{result.snippet}</p>
       <p className="flex flex-wrap gap-x-2 text-body-sm text-content-secondary">
@@ -126,6 +128,7 @@ function NoResults({ q, courses }: { q: string; courses: MyCommunitySummary[] })
 export function SearchPage() {
   const { params, update } = useQueryParams();
   const q = (params.get("q") ?? "").trim();
+  const tooShort = q !== "" && q.length < SEARCH_TEXT_MIN_LENGTH;
   const communityId = params.get("communityId") ?? "";
   const type = (params.get("type") ?? "") as SearchType | "";
   const page = Math.max(1, Number(params.get("page")) || 1);
@@ -154,10 +157,10 @@ export function SearchPage() {
         <div className="flex items-end gap-2">
           <div className="flex-1">
             <TextField
-              label="Search questions and resources"
+              label="Search questions and answers"
               type="search"
               value={text}
-              maxLength={SEARCH_QUERY_MAX_LENGTH}
+              maxLength={SEARCH_TEXT_MAX_LENGTH}
               onChange={(event) => setText(event.target.value)}
             />
           </div>
@@ -186,11 +189,15 @@ export function SearchPage() {
           />
         </div>
       </form>
-      {q === "" ? (
+      {q === "" || tooShort ? (
         <EmptyState
           icon={Search}
-          title="Search questions and resources"
-          description="Type a topic, a question or a course code."
+          title="Search questions and answers"
+          description={
+            tooShort
+              ? `Type at least ${SEARCH_TEXT_MIN_LENGTH} characters.`
+              : "Type a topic, a question or a course code."
+          }
         />
       ) : (
         <QueryBoundary
@@ -204,20 +211,20 @@ export function SearchPage() {
             />
           }
         >
-          {({ items, meta }) => (
+          {(answer) => (
             <>
-              <ModeNotice meta={meta} />
+              <ModeNotice answer={answer} />
               <p role="status" className="text-body-sm text-content-secondary">
-                {meta.total} {meta.total === 1 ? "result" : "results"} for “{q}”
+                {answer.meta.total} {answer.meta.total === 1 ? "result" : "results"} for “{q}”
               </p>
               <ul className="flex flex-col gap-3">
-                {items.map((result) => (
-                  <ResultItem key={`${result.type}-${result.id}`} result={result} />
+                {answer.items.map((result) => (
+                  <ResultItem key={`${result.postType}-${result.id}`} result={result} />
                 ))}
               </ul>
               <Pagination
-                page={meta.page}
-                pageCount={Math.ceil(meta.total / meta.limit)}
+                page={answer.meta.page}
+                pageCount={Math.ceil(answer.meta.total / answer.meta.limit)}
                 onPageChange={(next) => update({ page: next })}
                 label="Result pages"
               />

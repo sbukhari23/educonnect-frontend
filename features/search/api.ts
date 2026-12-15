@@ -4,22 +4,22 @@ import { keepPreviousData, useQuery } from "@tanstack/react-query";
 
 import { api } from "@/lib/api/client";
 import { keys } from "@/lib/api/keys";
-import { searchMetaSchema, searchResultSchema } from "@/lib/api/schemas";
-import type { SearchMeta, SearchQuery } from "@/lib/api/types";
+import { searchAnswerSchema } from "@/lib/api/schemas";
+import type { SearchQuery } from "@/lib/api/types";
+import { SEARCH_TEXT_MIN_LENGTH } from "@/lib/limits";
 
-// PROVISIONAL (Q-9): the backend says which mode answered in `meta`, as Q-7 asks.
 export function useSearch(query: SearchQuery) {
   return useQuery({
     queryKey: keys.search.results(query),
-    enabled: query.q.trim() !== "",
+    enabled: query.q.trim().length >= SEARCH_TEXT_MIN_LENGTH,
     placeholderData: keepPreviousData,
     queryFn: async ({ signal }) => {
-      const { items, meta } = await api.list("/search", {
+      const { data, meta } = await api.getWithMeta("/search", {
         query,
-        schema: searchResultSchema,
+        schema: searchAnswerSchema,
         signal,
       });
-      return { items, meta: searchMetaSchema.parse(meta) satisfies SearchMeta };
+      return { ...data, meta };
     },
   });
 }

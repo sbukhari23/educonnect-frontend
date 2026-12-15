@@ -132,26 +132,36 @@ export type ResourceBody = { title: string; description?: string | null };
 export type ResourceUrl = { url: string; expiresAt: string };
 export type ListResourcesQuery = PageQuery & { kind?: ResourceKind };
 
+// CONFIRMED (backend d80a7db..origin/main, Phase 5): GET /search.
 export type SearchType = "question" | "answer" | "resource";
-export type SearchMode = "semantic" | "keyword";
+export type SearchMode = "semantic" | "keyword_fallback";
 export type SearchFallbackReason = "ai_unavailable" | "quota_exceeded";
 
 export type SearchResult = {
-  type: SearchType;
   id: string;
-  communityId: string;
-  communityCode: string;
-  title: string;
-  snippet: string;
-  /** For answers: the question that holds them. */
-  questionId: string | null;
+  postType: SearchType;
+  community: { id: string; code: string; name: string };
   author: PostAuthor;
+  /** For answers: the question that holds them. */
+  parentId: string | null;
+  parentTitle: string | null;
+  title: string | null;
+  snippet: string;
+  score: number;
   createdAt: string;
+  editedAt: string | null;
 };
 
-export type SearchMeta = PaginationMeta & {
+export type AiQuota = { limit: number; used: number; remaining: number };
+
+export type SearchAnswer = {
+  query: string;
   mode: SearchMode;
   fallbackReason: SearchFallbackReason | null;
+  /** Plain-language explanation of a fallback, from the backend. */
+  notice: string | null;
+  aiQuota: AiQuota;
+  items: SearchResult[];
 };
 
 export type SearchQuery = PageQuery & { q: string; communityId?: string; type?: SearchType };
