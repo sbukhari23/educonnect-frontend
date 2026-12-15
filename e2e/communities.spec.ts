@@ -24,3 +24,15 @@ test("courses do not scroll sideways", async ({ page }) => {
   );
   expect(overflow).toBeLessThanOrEqual(0);
 });
+
+test("an administrator creates a course", async ({ page }) => {
+  await page.goto("/login");
+  await page.getByRole("button", { name: "Sign in as admin" }).click();
+  await page.getByRole("link", { name: "Admin" }).first().click();
+  await expect(page.getByRole("heading", { name: "Courses" })).toBeVisible();
+  await page.getByRole("button", { name: "New course" }).click();
+  await page.getByLabel(/Course code/).fill("se-300");
+  await page.getByLabel(/Course name/).fill("Software Engineering");
+  await page.getByRole("button", { name: "Create course" }).click();
+  await expect(page.getByText("SE-300 · Software Engineering")).toBeVisible();
+});
