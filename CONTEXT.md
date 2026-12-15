@@ -4,7 +4,7 @@ Updated: 2026-12-14 session handoff
 
 ## Status
 
-Phase: P5 · Next task: P5.1 (P1.8 Vercel is a human step, does not block) · Blocked: P4.5 partly (Q-9)
+Phase: P9 (all MVP screens built on mocks) · Wire-up to the backend still to do: P5.2, P6.3, P7.4, P8.5, P8.6 (need the backend running; resources and search need Hassan's routes, Q-9) · P1.8 Vercel is a human step
 Git: PRs #1 and #2 merged into main. Backend review report sent to Hassan; awaiting fixes (2 blockers) and answers. After a new backend push: pull the clone and re-check.
 Backend: synced at commit d80a7db (2026-12-14): P1 foundation, P2 auth, P3 communities, P4 Q&A done · P5 search, P6 resources not built. Clone: D:/FYP/educonnect-backend (read-only). Review: docs/BACKEND_SYNC_REPORT.md · summaries: docs/backend/.
 
@@ -26,7 +26,7 @@ pnpm dev · pnpm typecheck · pnpm lint · pnpm test · pnpm e2e (mocks) · pnpm
 
 ## Built so far
 
-P1 scaffold and tooling; P2 UI kit (components/ui, lib/cn.ts, gallery at /dev/components); P3 shells, guards (proxy.ts, lib/auth/session.ts), app states ; P4 data layer: lib/api (client, schemas, keys, upload), features/{communities,qa}/api.ts, mocks/ (MSW 3, built routes only) on stacked feat/p4-* branches (unpushed); docs/api/CONTRACT.md; lib/limits.ts, lib/api types and error codes. No screens yet (placeholders only); mock sign-in on /login when NEXT_PUBLIC_API_MOCK=1.
+P1 scaffold and tooling; P2 UI kit (components/ui, lib/cn.ts, gallery at /dev/components); P3 shells, guards (proxy.ts, lib/auth/session.ts), app states ; P4 data layer: lib/api (client, schemas, keys, upload), features/{communities,qa}/api.ts, mocks/ (MSW 3, built routes only) (merged); P5.1 public screens (features/auth, features/legal); P6 communities, home and admin courses; P7 Q&A (list, ask, thread); P8 resources (library, upload, detail) and search, on PROVISIONAL mocked shapes (docs/api/CONTRACT.md). Branches P5.1 to P8.4 are stacked and unpushed (last: feat/p8-4-search); docs/api/CONTRACT.md; lib/limits.ts, lib/api types and error codes. Mock sign-in on /login when NEXT_PUBLIC_API_MOCK=1.
 
 ## Open conflicts / questions (details in DECISIONS.md)
 

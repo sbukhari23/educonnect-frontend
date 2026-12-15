@@ -1,4 +1,5 @@
 // File rules (FR-044), shared by the dropzone and the upload helper.
+import type { ResourceKind } from "@/lib/api/types";
 import { MAX_RESOURCE_FILE_BYTES, RESOURCE_FILE_TYPES } from "@/lib/limits";
 
 export const allowedExtensions = Object.keys(RESOURCE_FILE_TYPES);
@@ -18,4 +19,14 @@ export function validateFile(file: File): string | undefined {
     return `This file is larger than ${maxMegabytes} MB.`;
   }
   return undefined;
+}
+
+/** Which kind of resource a file is, from its MIME type. */
+export function kindOfMime(mimeType: string): ResourceKind {
+  if (mimeType === "application/pdf") return "pdf";
+  if (mimeType.includes("wordprocessingml")) return "document";
+  if (mimeType.includes("presentationml")) return "slides";
+  if (mimeType.startsWith("image/")) return "image";
+  if (mimeType.startsWith("video/")) return "video";
+  return "text";
 }

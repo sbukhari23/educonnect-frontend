@@ -1,6 +1,6 @@
 # API contract
 
-Source: backend `docs/api-specification.md` and code at commit `d80a7db` (Phases 1–4). **CONFIRMED** = built; `073679c` sections are unchanged in `d80a7db`. **DRAFT** = not built; operations come from the backend plan and paths are not named unless shown.
+Source: backend `docs/api-specification.md` and code at commit `9d9127a` (Phases 1–5; only search is new since `d80a7db`). **CONFIRMED** = built; `073679c` sections are unchanged in `d80a7db`. **DRAFT** = not built; operations come from the backend plan and paths are not named unless shown.
 
 ## Conventions
 
@@ -120,3 +120,27 @@ Limits: `title` 5–200, `body` 1–20000, both trimmed. Bodies are stored as se
 Error codes for DRAFT routes follow the table above; the AI quota response is not defined yet (Q-7).
 
 Checked 2026-12-14 (P4.1): backend HEAD is still `d80a7db`. Its plan names only `GET /api/v1/search`; resource paths and both response shapes are unnamed, so no types or mocks exist for them yet (Q-9).
+
+## Search (CONFIRMED `9d9127a`)
+
+`GET /search`, any signed-in user. Query: `q` required, trimmed, 2 to 300 characters; `communityId?` (uuid; 404 if the course does not exist); `type?` question, answer or resource; `page`, `limit` 1-50 (default 20). Removed posts, unfinished uploads and comments never appear.
+
+`data`: `{ query, mode: "semantic" | "keyword_fallback", fallbackReason: "ai_unavailable" | "quota_exceeded" | null, notice: string | null, aiQuota: { limit: 50, used, remaining }, items }`; `meta`: `{ page, limit, total }`.
+Item: `{ id, postType, community: { id, code, name }, author: { id, name, role }, parentId, parentTitle, title, snippet, score, createdAt, editedAt }`. Answers have `title: null` and point at their question with `parentId` and `parentTitle`. Fallback is not an error: the answer is 200 and `notice` holds plain-language text (answers Q-7). Errors: 400 VALIDATION_ERROR, 401, 404.
+
+## PROVISIONAL resources (frontend assumption, 2026-12-15)
+
+Not built by the backend (its Phase 6; plan in its `docs/implementation_plan.md` matches these steps: two-step upload, `awaiting_file`, 25 MB, signed URLs valid 300 s). Hidden unless `NEXT_PUBLIC_FEATURE_RESOURCES=1` or mocks are on. The screens and mocks use these shapes so the UI can be finished; they are in `lib/api/types.ts` ("PROVISIONAL"), `features/resources/api.ts`, `features/search/api.ts` and `mocks/handlers/`. They follow the backend plan (`docs/implementation_plan.md` phases 5 and 6). Replace with the real routes when Hassan defines them, then re-run the mocks tests.
+
+| Route | Body or query | Answer |
+| --- | --- | --- |
+| `GET /communities/:id/resources` | `kind?` pdf, document, slides, text, image, video; `page`, `limit` | list of `Resource` |
+| `POST /communities/:id/resources` | `title` 5-200, `description?` | `Resource` with status `awaiting_file` (step 1) |
+| `POST /resources/:id/file` | multipart, field `file`, up to 25 MB, types in `lib/limits.ts` | `Resource` with status `published` (step 2; repeat to retry) |
+| `GET /resources/:id` | | `Resource` |
+| `PATCH /resources/:id` | `title?`, `description?` | `Resource` |
+| `DELETE /resources/:id` | | 204 |
+| `GET /resources/:id/url` | `disposition` inline or attachment | `{ url, expiresAt }`, valid 300 s |
+
+`Resource` = `{ id, communityId, title, description, status, file: { name, mimeType, sizeBytes, kind } | null, uploader, createdAt, editedAt }`.
+

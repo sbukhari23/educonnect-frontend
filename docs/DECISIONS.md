@@ -44,6 +44,19 @@ Format: date · decision · why. Close a C-/Q- line by moving it to Decisions wi
 
 - 2026-12-14 · MSW 3 (current release) instead of 2; `?mock=quota|fallback` come with the search mocks
 
+- 2026-12-14 · Display, h1 and h2 are weight 600: the screen images show them bold, the design token file omits the weight
+- 2026-12-14 · S-02 offers "Peer Mentor" without "(needs verification)": verification is post-MVP
+- 2026-12-14 · S-07 shows the reason from the log in answer only; no date, appeal button or support address, because the backend provides none
+- 2026-12-14 · Terms, Privacy and Guidelines are draft text written for the MVP and labelled as a draft; the team must review them
+
+- 2026-12-15 · Course pages use the code in the address (/c/CS-212) but the API only gets a course by id, so the code is looked up in My courses (status all), then in the course search. Ask Hassan for GET by code; the page shows "Not found" for an archived course the user never joined
+
+- 2026-12-15 · Resource and search screens and mocks use PROVISIONAL shapes (docs/api/CONTRACT.md) so the UI can be finished before the backend exists; Q-9 stays open until Hassan defines them. Mock switches: ?mock=quota, fallback, uploadfail
+
+- 2026-12-15 · ResourcePreview uses <img> with an eslint-disable for @next/next/no-img-element: previews come from short-lived signed URLs that next/image cannot optimise
+
+- 2026-12-15 · Synced search to backend 9d9127a (real shape, 2-300 chars, mode keyword_fallback, backend notice text shown). Q-7 answered. Resources stay provisional and hidden against the real backend (features.resources) until its Phase 6 exists; they are on with mocks
+
 ## Conflicts (raise with Hassan)
 - C-4 · NFR-35 requires recording the accepted Terms/Privacy version and time (SDS terms_version, terms_accepted_at); backend records neither and has no plan for it. Frontend keeps the checkbox
 - C-6 · No endpoint for recent/unanswered questions across a user's courses; MVP Home shows My Courses and search. Ask for a feed endpoint
@@ -53,6 +66,6 @@ Format: date · decision · why. Close a C-/Q- line by moving it to Decisions wi
 ## Open questions
 - Q-2 · Backend URL on Render for BACKEND_ORIGIN (still TBD in backend setup.md; local is http://localhost:4000)
 - Q-3 · CORS_ORIGIN is a single origin and is the only trusted origin: how will Vercel preview URLs be allowed?
-- Q-7 · Search response must say which mode ran (semantic or keyword) and why (AI unavailable or quota used), ideally with remaining quota
+- Q-7 (ANSWERED 9d9127a: mode, fallbackReason, notice and aiQuota are in `data`) · Search response must say which mode ran (semantic or keyword) and why (AI unavailable or quota used), ideally with remaining quota
 - Q-8 · Can auth errors carry stable codes (lockout, suspended) and the remaining lockout time? Today only the HTTP status and English message
 - Q-9 · Resource route paths and the resource and search response shapes are not defined by the backend. Needed before resource and search mocks (P4.5) and screens (P8)

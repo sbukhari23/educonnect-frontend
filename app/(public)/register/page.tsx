@@ -1,9 +1,15 @@
 import type { Metadata } from "next";
 
-import { PagePlaceholder } from "@/components/layout/PagePlaceholder";
+import { AuthCard } from "@/features/auth/components/AuthCard";
+import { RegisterForm } from "@/features/auth/components/RegisterForm";
 
 export const metadata: Metadata = { title: "Create your account" };
 
 export default function RegisterPage() {
-  return <PagePlaceholder title="Create your account" screen="S-02" />;
+  return (
+    <AuthCard>
+      <h1 className="text-h1 text-content-primary">Create your account</h1>
+      <RegisterForm />
+    </AuthCard>
+  );
 }

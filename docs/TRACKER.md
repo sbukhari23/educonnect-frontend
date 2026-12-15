@@ -36,24 +36,24 @@
 - [!] P4.5 MSW handlers + seed data for all MVP groups, state switches: confirmed groups done; resources and search wait on Q-9
 - [x] P4.6 Upload helper with progress, cancel and retry
 ## P5 MVP Auth → 08-mvp-features.md (needs B-P2 to wire)
-- [ ] P5.1 Build S-01 Landing, S-02 Register, S-05 Log in, S-07 Suspended, S-08 Legal (mocks)
+- [x] P5.1 Build S-01 Landing, S-02 Register, S-05 Log in, S-07 Suspended, S-08 Legal (mocks)
 - [ ] P5.2 Wire auth to backend; e2e live: register → log in → log out; lockout; 401/403 handling
 ## P6 MVP Communities → 08-mvp-features.md (needs B-P3 to wire)
-- [ ] P6.1 Build S-17 Browse, S-18 Community home (Q&A and Resources tabs), My Courses in nav, S-14 Home (MVP)
-- [ ] P6.2 Build admin communities: create, edit, archive (S-47 communities tab)
+- [x] P6.1 Build S-17 Browse, S-18 Community home (Q&A and Resources tabs), My Courses in nav, S-14 Home (MVP)
+- [x] P6.2 Build admin communities: create, edit, archive (S-47 communities tab)
 - [ ] P6.3 Wire communities + admin; e2e live
 ## P7 MVP Q&A → 08-mvp-features.md (needs B-P4 to wire)
-- [ ] P7.1 Build S-20 Question list (sort, unanswered filter)
-- [ ] P7.2 Build S-21 Ask question (draft autosave, limits)
-- [ ] P7.3 Build S-22 Thread: answers, comments, votes, accept, edit/delete, closed/locked state
+- [x] P7.1 Build S-20 Question list (sort, unanswered filter)
+- [x] P7.2 Build S-21 Ask question (draft autosave, limits)
+- [x] P7.3 Build S-22 Thread: answers, comments, votes, accept, edit/delete, closed/locked state
 - [ ] P7.4 Wire Q&A; e2e live
 ## P8 MVP Resources and Search → 08-mvp-features.md (needs B-P6, B-P5 to wire)
-- [ ] P8.1 Build S-24 Resource library (type filter)
-- [ ] P8.2 Build S-25 Upload (two-step, progress, retry keeps metadata)
-- [ ] P8.3 Build S-26 Resource detail (preview, download, edit/delete own)
-- [ ] P8.4 Build S-15 Search + S-16 No results (semantic/keyword mode banner, quota message, filters)
+- [x] P8.1 Build S-24 Resource library (type filter)
+- [x] P8.2 Build S-25 Upload (two-step, progress, retry keeps metadata)
+- [x] P8.3 Build S-26 Resource detail (preview, download, edit/delete own)
+- [x] P8.4 Build S-15 Search + S-16 No results (semantic/keyword mode banner, quota message, filters)
 - [ ] P8.5 Wire resources; e2e live
-- [ ] P8.6 Wire search; e2e live incl. keyword fallback
+- [ ] P8.6 Wire search (contract synced and mocked to real shape, 9d9127a; live e2e needs backend running)
 ## PQ MVP quality and release → 10-quality-release.md
 - [ ] PQ.1 E2E smoke flow (backend plan section 5) against local backend
 - [ ] PQ.2 Accessibility audit (axe + keyboard + screen reader spot check)

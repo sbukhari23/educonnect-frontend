@@ -52,6 +52,8 @@ export const membershipSchema = z.object({
   joinedAt: z.string(),
 }) satisfies z.ZodType<T.CommunityMembership>;
 
+const authorSchema = z.object({ id: z.string(), name: z.string(), role });
+
 const postBase = z.object({
   id: z.string(),
   communityId: z.string(),
@@ -59,7 +61,7 @@ const postBase = z.object({
   createdAt: z.string(),
   editedAt: z.string().nullable(),
   isEdited: z.boolean(),
-  author: z.object({ id: z.string(), name: z.string(), role }),
+  author: authorSchema,
 });
 
 export const questionSchema = postBase.extend({
@@ -105,3 +107,53 @@ export const threadStateSchema = z.object({
   id: z.string(),
   threadState: z.enum(["open", "closed", "locked"]),
 }) satisfies z.ZodType<T.ThreadStateResult>;
+
+// PROVISIONAL (Q-9): see the note in types.ts.
+const resourceKind = z.enum(["pdf", "document", "slides", "text", "image", "video"]);
+
+export const resourceSchema = z.object({
+  id: z.string(),
+  communityId: z.string(),
+  title: z.string(),
+  description: z.string().nullable(),
+  status: z.enum(["awaiting_file", "published"]),
+  file: z
+    .object({
+      name: z.string(),
+      mimeType: z.string(),
+      sizeBytes: z.number(),
+      kind: resourceKind,
+    })
+    .nullable(),
+  uploader: authorSchema,
+  createdAt: z.string(),
+  editedAt: z.string().nullable(),
+}) satisfies z.ZodType<T.Resource>;
+
+export const resourceUrlSchema = z.object({
+  url: z.string(),
+  expiresAt: z.string(),
+}) satisfies z.ZodType<T.ResourceUrl>;
+
+export const searchResultSchema = z.object({
+  id: z.string(),
+  postType: z.enum(["question", "answer", "resource"]),
+  community: z.object({ id: z.string(), code: z.string(), name: z.string() }),
+  author: authorSchema,
+  parentId: z.string().nullable(),
+  parentTitle: z.string().nullable(),
+  title: z.string().nullable(),
+  snippet: z.string(),
+  score: z.number(),
+  createdAt: z.string(),
+  editedAt: z.string().nullable(),
+}) satisfies z.ZodType<T.SearchResult>;
+
+export const searchAnswerSchema = z.object({
+  query: z.string(),
+  mode: z.enum(["semantic", "keyword_fallback"]),
+  fallbackReason: z.enum(["ai_unavailable", "quota_exceeded"]).nullable(),
+  notice: z.string().nullable(),
+  aiQuota: z.object({ limit: z.number(), used: z.number(), remaining: z.number() }),
+  items: z.array(searchResultSchema),
+}) satisfies z.ZodType<T.SearchAnswer>;

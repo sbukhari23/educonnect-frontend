@@ -2,8 +2,8 @@ import type { ReactNode } from "react";
 
 import { type legalDocs, routes } from "@/lib/routes";
 
-import { buttonVariants } from "../ui/button-variants";
 import { Link } from "../ui/Link";
+import { AccountLinks } from "./AccountLinks";
 import { Logo } from "./Logo";
 import { SkipLink } from "./SkipLink";
 
@@ -20,18 +20,7 @@ export function PublicShell({ children }: { children: ReactNode }) {
       <header className="border-b border-border-divider bg-surface">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-4 py-2">
           <Logo href={routes.landing} />
-          <nav aria-label="Account" className="flex gap-2">
-            <Link
-              href={routes.login}
-              variant="button"
-              className={buttonVariants({ variant: "ghost" })}
-            >
-              Log in
-            </Link>
-            <Link href={routes.register} variant="button" className={buttonVariants()}>
-              Register
-            </Link>
-          </nav>
+          <AccountLinks />
         </div>
       </header>
       <main id="main" tabIndex={-1} className="mx-auto w-full max-w-7xl flex-1 p-4 md:p-8">

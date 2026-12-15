@@ -11,6 +11,12 @@ export const invalidates = {
     keys.questions.thread(questionId),
     keys.questions.lists(communityId),
   ],
+  /** A resource changed: its page, the course's list, and any search results. */
+  resource: (communityId: string, id: string) => [
+    keys.resources.detail(id),
+    keys.resources.lists(communityId),
+    keys.search.all,
+  ],
 };
 
 export function invalidate(client: QueryClient, queryKeys: QueryKey[]) {

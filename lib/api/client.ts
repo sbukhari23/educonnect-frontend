@@ -114,6 +114,13 @@ export const api = {
   patch: <T>(path: string, options?: RequestOptions<T>) => one<T>("PATCH", path, options),
   delete: <T = void>(path: string, options?: RequestOptions<T>) => one<T>("DELETE", path, options),
 
+  /** A GET whose `data` is one object and which also carries pagination `meta` (search). */
+  async getWithMeta<T>(path: string, options: RequestOptions<T> = {}) {
+    const { data, meta } = await request("GET", path, options);
+    if (!meta) throw new ApiError({ kind: "invalid", message: "Expected pagination details" });
+    return { data: validate(options.schema, data), meta };
+  },
+
   /** A paginated GET. `schema` describes one item. */
   async list<T>(path: string, options: RequestOptions<T> = {}): Promise<Page<T>> {
     const { data, meta } = await request("GET", path, options);

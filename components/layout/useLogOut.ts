@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useCallback } from "react";
 
 import { signOut } from "@/lib/auth/client";
+import { clearDrafts } from "@/lib/drafts";
 import { routes } from "@/lib/routes";
 
 import { useToast } from "../ui/Toast";
@@ -18,6 +19,7 @@ export function useLogOut() {
       await signOut();
       // Nothing from this account may be shown to the next one.
       queryClient.clear();
+      clearDrafts();
       router.replace(routes.login);
       // Drops server-rendered pages cached for the old session.
       router.refresh();

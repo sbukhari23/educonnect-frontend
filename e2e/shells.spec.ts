@@ -23,12 +23,12 @@ test("a signed-out visitor is sent to log in, then back", async ({ page }) => {
   await expectAccessibleAndFits(page);
   await page.getByRole("button", { name: "Sign in as student" }).click();
   await expect(page).toHaveURL(/\/c\/CS-212$/);
-  await expect(page.getByRole("heading", { name: "Community" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Object Oriented Programming" })).toBeVisible();
 });
 
 test("the workspace shell is accessible and logs out", async ({ page }) => {
   await signIn(page, "student");
-  await expect(page.getByRole("heading", { name: "Home" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /Hello, / })).toBeVisible();
   await expectAccessibleAndFits(page);
   await page.getByRole("button", { name: "Account menu for Ayesha Khan" }).click();
   await page.getByRole("menuitem", { name: "Log out" }).click();
@@ -39,12 +39,12 @@ test("the workspace shell is accessible and logs out", async ({ page }) => {
 
 test("a student is refused the admin area and an admin is not", async ({ page }) => {
   await signIn(page, "student");
-  await expect(page.getByRole("heading", { name: "Home" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /Hello, / })).toBeVisible();
   await page.goto("/admin/communities");
   await expect(page.getByRole("heading", { name: "You do not have access" })).toBeVisible();
 
   await signIn(page, "admin", "/admin/communities");
-  await expect(page.getByRole("heading", { name: "Manage communities" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Courses", level: 1 })).toBeVisible();
   await expectAccessibleAndFits(page);
 });
 
@@ -74,7 +74,8 @@ test("unknown pages and lost connections are explained", async ({ page, context 
 test("button-styled links stay readable on hover", async ({ page }) => {
   await page.goto("/");
   for (const name of ["Log in", "Register"]) {
-    const link = page.getByRole("link", { name, exact: true });
+    const header = page.getByRole("navigation", { name: "Account" });
+    const link = header.getByRole("link", { name, exact: true });
     await link.hover();
     await expect(link).toHaveCSS("text-decoration-line", "none");
     await expectAccessibleAndFits(page);

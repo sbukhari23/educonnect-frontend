@@ -109,3 +109,59 @@ export type VoteResult = { answerId: string; voteScore: number; userVote: VoteVa
 export type AcceptedAnswer = { questionId: string; answerId: string; acceptedAt: string };
 export type ThreadStateResult = { id: string; threadState: ThreadState };
 export type ListQuestionsQuery = PageQuery & { sort?: QuestionSort; unanswered?: boolean };
+
+// PROVISIONAL (Q-9): the backend has not built resources or search yet. These shapes follow its
+// plan (docs/implementation_plan.md, phases 5 and 6) and are expected to change when it does.
+export type ResourceKind = "pdf" | "document" | "slides" | "text" | "image" | "video";
+export type ResourceStatus = "awaiting_file" | "published";
+
+export type Resource = {
+  id: string;
+  communityId: string;
+  title: string;
+  description: string | null;
+  status: ResourceStatus;
+  /** Null until step 2 (the file) is done. */
+  file: { name: string; mimeType: string; sizeBytes: number; kind: ResourceKind } | null;
+  uploader: PostAuthor;
+  createdAt: string;
+  editedAt: string | null;
+};
+
+export type ResourceBody = { title: string; description?: string | null };
+export type ResourceUrl = { url: string; expiresAt: string };
+export type ListResourcesQuery = PageQuery & { kind?: ResourceKind };
+
+// CONFIRMED (backend d80a7db..origin/main, Phase 5): GET /search.
+export type SearchType = "question" | "answer" | "resource";
+export type SearchMode = "semantic" | "keyword_fallback";
+export type SearchFallbackReason = "ai_unavailable" | "quota_exceeded";
+
+export type SearchResult = {
+  id: string;
+  postType: SearchType;
+  community: { id: string; code: string; name: string };
+  author: PostAuthor;
+  /** For answers: the question that holds them. */
+  parentId: string | null;
+  parentTitle: string | null;
+  title: string | null;
+  snippet: string;
+  score: number;
+  createdAt: string;
+  editedAt: string | null;
+};
+
+export type AiQuota = { limit: number; used: number; remaining: number };
+
+export type SearchAnswer = {
+  query: string;
+  mode: SearchMode;
+  fallbackReason: SearchFallbackReason | null;
+  /** Plain-language explanation of a fallback, from the backend. */
+  notice: string | null;
+  aiQuota: AiQuota;
+  items: SearchResult[];
+};
+
+export type SearchQuery = PageQuery & { q: string; communityId?: string; type?: SearchType };

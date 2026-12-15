@@ -3,6 +3,7 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
 import { api, type Page } from "@/lib/api/client";
+import { ApiError } from "@/lib/api/errors";
 import { invalidate, invalidates, optimisticUpdate } from "@/lib/api/invalidation";
 import { keys } from "@/lib/api/keys";
 import {
@@ -12,6 +13,7 @@ import {
   myCommunitySchema,
 } from "@/lib/api/schemas";
 import type { CommunityBody, CommunityStatus, CommunitySummary, PageQuery } from "@/lib/api/types";
+import { MAX_PAGE_SIZE } from "@/lib/limits";
 
 type ListQuery = PageQuery & { search?: string };
 type StatusQuery = ListQuery & { status?: CommunityStatus | "all" };
@@ -38,6 +40,35 @@ export function useCommunity(id: string) {
   });
 }
 
+/**
+ * The backend has no lookup by code, so find it among the user's courses, then among all active
+ * ones. Pages use codes in addresses (docs/DECISIONS.md).
+ */
+export function useCommunityByCode(code: string) {
+  return useQuery({
+    queryKey: keys.communities.byCode(code),
+    queryFn: async ({ signal }): Promise<CommunitySummary> => {
+      const find = (list: CommunitySummary[]) =>
+        list.find((c) => c.code.toLowerCase() === code.toLowerCase());
+      const mine = await api.list("/communities/me", {
+        query: { status: "all", limit: MAX_PAGE_SIZE },
+        schema: myCommunitySchema,
+        signal,
+      });
+      const own = find(mine.items);
+      if (own) return own;
+      const all = await api.list("/communities", {
+        query: { search: code, limit: MAX_PAGE_SIZE },
+        schema: communitySchema,
+        signal,
+      });
+      const found = find(all.items);
+      if (!found) throw new ApiError({ kind: "http", status: 404, message: "Course not found" });
+      return found;
+    },
+  });
+}
+
 /** Joins or leaves at once on screen, and rolls back if the server refuses. */
 export function useMembership(communityId: string) {
   const client = useQueryClient();
@@ -58,6 +89,11 @@ export function useMembership(communityId: string) {
         keys.communities.detail(communityId),
         change,
       );
+      const undoCode = await optimisticUpdate<CommunitySummary>(
+        client,
+        [...keys.communities.all, "byCode"],
+        change,
+      );
       const undoLists = await optimisticUpdate<Page<CommunitySummary>>(
         client,
         [...keys.communities.all, "list"],
@@ -65,6 +101,7 @@ export function useMembership(communityId: string) {
       );
       return () => {
         undoDetail();
+        undoCode();
         undoLists();
       };
     },

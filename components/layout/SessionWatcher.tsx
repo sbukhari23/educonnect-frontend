@@ -6,6 +6,7 @@ import { useEffect, useRef } from "react";
 
 import { setUnauthorizedHandler } from "@/lib/api/client";
 import { fetchCurrentUser } from "@/lib/auth/client";
+import { clearDrafts } from "@/lib/drafts";
 import { isProtectedPath, routes } from "@/lib/routes";
 
 /** How long after the last renewal the next click or key press renews the session again. */
@@ -31,6 +32,7 @@ export function SessionWatcher() {
       if (ended) return;
       ended = true;
       queryClient.clear();
+      clearDrafts();
       const next = `${pathname}${window.location.search}`;
       router.replace(`${routes.login}?reason=expired&next=${encodeURIComponent(next)}`);
     }

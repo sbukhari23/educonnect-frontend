@@ -28,9 +28,9 @@ const config: Config = {
     },
     fontFamily: { sans: [v("font-sans")], mono: [v("font-mono")] },
     fontSize: {
-      display: ["32px", { lineHeight: "40px" }],
-      h1: ["24px", { lineHeight: "32px" }],
-      h2: ["20px", { lineHeight: "28px" }],
+      display: ["32px", { lineHeight: "40px", fontWeight: "600" }],
+      h1: ["24px", { lineHeight: "32px", fontWeight: "600" }],
+      h2: ["20px", { lineHeight: "28px", fontWeight: "600" }],
       h3: ["16px", { lineHeight: "24px", fontWeight: "600" }],
       body: ["16px", { lineHeight: "24px" }],
       "body-sm": ["14px", { lineHeight: "20px" }],

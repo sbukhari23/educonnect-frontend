@@ -37,3 +37,14 @@ Old plan files to delete (P0.11): docs/plan/03-scaffold.md 04-ui-kit.md 05-shell
 2026-12-14 · P4.4 query keys, invalidation map, communities + Q&A hooks with optimistic vote/accept/join · next P4.5 · human: none
 2026-12-14 · P4.5 MSW 3 handlers for health, auth, users, communities, Q&A; ?mock=empty|error|slow|locked · next P4.6 · human: Q-9 (resource/search shapes)
 2026-12-14 · P4.6 XHR upload helper (progress, cancel, retry; path and field from caller); P4 done except resource/search mocks · next P5.1 · human: Q-9, push P4
+2026-12-14 · P5.1 landing, register, log in, suspended, legal (mocks); heading weight fixed · next P5.2 · human: review draft legal text
+2026-12-15 · P6.1 Browse courses, community page shell and tabs, Home with My courses (mocks) · next P6.2 · human: none
+2026-12-15 · P6.2 Admin courses: list, search, filter, create, edit, archive (mocks) · next P7.1 · human: none
+2026-12-15 · P7.1 Question list: sort, unanswered filter, states (mocks) · next P7.2 · human: none
+2026-12-15 · P7.2 Ask a question: limits, Markdown preview, draft autosave, non-member and archived states (mocks) · next P7.3 · human: none
+2026-12-15 · P7.3 Question thread: answers, comments, votes, accept, edit/delete, close/lock (mocks) · next P8.1 · human: none
+2026-12-15 · P8.1 Resource library with type filter; provisional resource and search data layer and mocks (Q-9) · next P8.2 · human: none
+2026-12-15 · P8.2 Upload resource: two steps, progress, cancel, retry keeps details (mocks) · next P8.3 · human: none
+2026-12-15 · P8.3 Resource detail: preview, download with fresh link, edit/delete own (mocks) · next P8.4 · human: none
+2026-12-15 · P8.4 Search: AI-ranked and keyword modes, filters, no-results ask prompt (mocks) · next P9.1 · human: none
+- 2026-12-15 · Synced search to backend 9d9127a (real contract, Q-7 answered); resources hidden against real backend behind features.resources; no database here, so live wiring (P5.2, P6.3, P7.4, P8.6) still needs Postgres + pgvector

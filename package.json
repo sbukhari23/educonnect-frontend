@@ -16,6 +16,7 @@
     "e2e:live": "cross-env E2E_LIVE=1 playwright test"
   },
   "dependencies": {
+    "@hookform/resolvers": "^7.0.15",
     "@tanstack/react-query": "^5.108.7",
     "better-auth": "^1.7.30",
     "class-variance-authority": "^0.7.1",
@@ -25,6 +26,7 @@
     "radix-ui": "^1.8.4",
     "react": "19.3.1",
     "react-dom": "19.3.1",
+    "react-hook-form": "^7.93.0",
     "react-markdown": "^10.1.0",
     "rehype-sanitize": "^6.0.0",
     "tailwind-merge": "^2.6.2",
