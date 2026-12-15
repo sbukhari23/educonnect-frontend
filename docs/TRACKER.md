@@ -51,7 +51,7 @@
 - [x] P8.1 Build S-24 Resource library (type filter)
 - [x] P8.2 Build S-25 Upload (two-step, progress, retry keeps metadata)
 - [x] P8.3 Build S-26 Resource detail (preview, download, edit/delete own)
-- [ ] P8.4 Build S-15 Search + S-16 No results (semantic/keyword mode banner, quota message, filters)
+- [x] P8.4 Build S-15 Search + S-16 No results (semantic/keyword mode banner, quota message, filters)
 - [ ] P8.5 Wire resources; e2e live
 - [ ] P8.6 Wire search; e2e live incl. keyword fallback
 ## PQ MVP quality and release → 10-quality-release.md

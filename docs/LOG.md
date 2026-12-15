@@ -46,3 +46,4 @@ Old plan files to delete (P0.11): docs/plan/03-scaffold.md 04-ui-kit.md 05-shell
 2026-12-15 · P8.1 Resource library with type filter; provisional resource and search data layer and mocks (Q-9) · next P8.2 · human: none
 2026-12-15 · P8.2 Upload resource: two steps, progress, cancel, retry keeps details (mocks) · next P8.3 · human: none
 2026-12-15 · P8.3 Resource detail: preview, download with fresh link, edit/delete own (mocks) · next P8.4 · human: none
+2026-12-15 · P8.4 Search: AI-ranked and keyword modes, filters, no-results ask prompt (mocks) · next P9.1 · human: none
