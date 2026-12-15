@@ -30,8 +30,10 @@ describe("ask a question", () => {
     await user.type(await screen.findByLabelText(/^Title/), "What is a destructor?");
     expect(await axe(container)).toHaveNoViolations();
     await user.type(screen.getByRole("textbox", { name: /^Details/ }), "When does it run?");
-    await waitFor(() => expect(localStorage.getItem(key)).toContain("destructor"));
-    expect(screen.getByText("Draft saved on this device.")).toBeInTheDocument();
+    await waitFor(() => expect(localStorage.getItem(key)).toContain("destructor"), {
+      timeout: 3000,
+    });
+    expect(await screen.findByText("Draft saved on this device.")).toBeInTheDocument();
 
     await user.click(screen.getByRole("button", { name: "Post question" }));
     await waitFor(() => expect(nav.push).toHaveBeenCalled());

@@ -4,11 +4,7 @@ async function openCourse(page: Page) {
   await page.goto("/login");
   await page.getByRole("button", { name: "Sign in as student" }).click();
   await expect(page.getByRole("heading", { name: /Hello, Ayesha/ })).toBeVisible();
-  await page
-    .getByRole("link", { name: /^Open CS-212/ })
-    .or(page.getByRole("link", { name: /CS-212/ }).first())
-    .first()
-    .click();
+  await page.getByRole("link", { name: "Object Oriented Programming" }).first().click();
   await expect(page.getByRole("heading", { name: "Object Oriented Programming" })).toBeVisible();
 }
 

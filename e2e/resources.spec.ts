@@ -4,10 +4,7 @@ async function openResources(page: Page) {
   await page.goto("/login");
   await page.getByRole("button", { name: "Sign in as student" }).click();
   await expect(page.getByRole("heading", { name: /Hello, Ayesha/ })).toBeVisible();
-  await page
-    .getByRole("link", { name: /CS-212/ })
-    .first()
-    .click();
+  await page.getByRole("link", { name: "Object Oriented Programming" }).first().click();
   await page.getByRole("link", { name: "Resources", exact: true }).click();
   await expect(page.getByRole("heading", { name: "Past paper 2025" })).toBeVisible();
 }

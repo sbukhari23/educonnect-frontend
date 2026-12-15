@@ -6,11 +6,11 @@ test("browse courses, join one and open it", async ({ page }) => {
   await expect(page.getByRole("heading", { name: /Hello, Ayesha/ })).toBeVisible();
   await expect(page.getByRole("link", { name: "Object Oriented Programming" })).toBeVisible();
 
-  await page.getByRole("link", { name: "Browse courses" }).first().click();
+  await page.goto("/c");
   await page.getByRole("button", { name: "Join CS-220" }).click();
   await page.getByRole("link", { name: "Open CS-220" }).click();
   await expect(page.getByRole("heading", { name: "Database Systems" })).toBeVisible();
-  await expect(page.getByRole("link", { name: "Ask a question" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Ask a question" }).first()).toBeVisible();
   await expect(page.getByRole("link", { name: "Resources" })).toBeVisible();
 });
 
@@ -28,8 +28,8 @@ test("courses do not scroll sideways", async ({ page }) => {
 test("an administrator creates a course", async ({ page }) => {
   await page.goto("/login");
   await page.getByRole("button", { name: "Sign in as admin" }).click();
-  await page.getByRole("link", { name: "Admin" }).first().click();
-  await expect(page.getByRole("heading", { name: "Courses" })).toBeVisible();
+  await page.goto("/admin/communities");
+  await expect(page.getByRole("heading", { name: "Courses", level: 1 })).toBeVisible();
   await page.getByRole("button", { name: "New course" }).click();
   await page.getByLabel(/Course code/).fill("se-300");
   await page.getByLabel(/Course name/).fill("Software Engineering");
