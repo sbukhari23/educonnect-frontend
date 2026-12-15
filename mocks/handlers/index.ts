@@ -1,8 +1,10 @@
-// Only routes the backend has built. Resources and search are added when their shapes exist (Q-9).
+// Routes the backend has built, plus provisional resources and search (Q-9).
 import { authHandlers } from "./auth";
 import { commonHandlers } from "./common";
 import { communityHandlers } from "./communities";
 import { qaHandlers } from "./qa";
+import { resourceHandlers } from "./resources";
+import { searchHandlers } from "./search";
 import { userHandlers } from "./users";
 
 export const handlers = [
@@ -11,4 +13,6 @@ export const handlers = [
   ...userHandlers,
   ...communityHandlers,
   ...qaHandlers,
+  ...resourceHandlers,
+  ...searchHandlers,
 ];

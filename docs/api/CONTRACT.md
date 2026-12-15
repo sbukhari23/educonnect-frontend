@@ -120,3 +120,21 @@ Limits: `title` 5–200, `body` 1–20000, both trimmed. Bodies are stored as se
 Error codes for DRAFT routes follow the table above; the AI quota response is not defined yet (Q-7).
 
 Checked 2026-12-14 (P4.1): backend HEAD is still `d80a7db`. Its plan names only `GET /api/v1/search`; resource paths and both response shapes are unnamed, so no types or mocks exist for them yet (Q-9).
+
+## PROVISIONAL resources and search (frontend assumption, 2026-12-15)
+
+Not built by the backend (Q-9). The screens and mocks use these shapes so the UI can be finished; they are in `lib/api/types.ts` ("PROVISIONAL"), `features/resources/api.ts`, `features/search/api.ts` and `mocks/handlers/`. They follow the backend plan (`docs/implementation_plan.md` phases 5 and 6). Replace with the real routes when Hassan defines them, then re-run the mocks tests.
+
+| Route | Body or query | Answer |
+| --- | --- | --- |
+| `GET /communities/:id/resources` | `kind?` pdf, document, slides, text, image, video; `page`, `limit` | list of `Resource` |
+| `POST /communities/:id/resources` | `title` 5-200, `description?` | `Resource` with status `awaiting_file` (step 1) |
+| `POST /resources/:id/file` | multipart, field `file`, up to 25 MB, types in `lib/limits.ts` | `Resource` with status `published` (step 2; repeat to retry) |
+| `GET /resources/:id` | | `Resource` |
+| `PATCH /resources/:id` | `title?`, `description?` | `Resource` |
+| `DELETE /resources/:id` | | 204 |
+| `GET /resources/:id/url` | `disposition` inline or attachment | `{ url, expiresAt }`, valid 300 s |
+| `GET /search` | `q` 1-100, `communityId?`, `type?` question, answer, resource, `page`, `limit` | list of `SearchResult`; `meta` adds `mode` (semantic or keyword) and `fallbackReason` (ai_unavailable, quota_exceeded or null) |
+
+`Resource` = `{ id, communityId, title, description, status, file: { name, mimeType, sizeBytes, kind } | null, uploader, createdAt, editedAt }`.
+

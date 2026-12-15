@@ -109,3 +109,49 @@ export type VoteResult = { answerId: string; voteScore: number; userVote: VoteVa
 export type AcceptedAnswer = { questionId: string; answerId: string; acceptedAt: string };
 export type ThreadStateResult = { id: string; threadState: ThreadState };
 export type ListQuestionsQuery = PageQuery & { sort?: QuestionSort; unanswered?: boolean };
+
+// PROVISIONAL (Q-9): the backend has not built resources or search yet. These shapes follow its
+// plan (docs/implementation_plan.md, phases 5 and 6) and are expected to change when it does.
+export type ResourceKind = "pdf" | "document" | "slides" | "text" | "image" | "video";
+export type ResourceStatus = "awaiting_file" | "published";
+
+export type Resource = {
+  id: string;
+  communityId: string;
+  title: string;
+  description: string | null;
+  status: ResourceStatus;
+  /** Null until step 2 (the file) is done. */
+  file: { name: string; mimeType: string; sizeBytes: number; kind: ResourceKind } | null;
+  uploader: PostAuthor;
+  createdAt: string;
+  editedAt: string | null;
+};
+
+export type ResourceBody = { title: string; description?: string | null };
+export type ResourceUrl = { url: string; expiresAt: string };
+export type ListResourcesQuery = PageQuery & { kind?: ResourceKind };
+
+export type SearchType = "question" | "answer" | "resource";
+export type SearchMode = "semantic" | "keyword";
+export type SearchFallbackReason = "ai_unavailable" | "quota_exceeded";
+
+export type SearchResult = {
+  type: SearchType;
+  id: string;
+  communityId: string;
+  communityCode: string;
+  title: string;
+  snippet: string;
+  /** For answers: the question that holds them. */
+  questionId: string | null;
+  author: PostAuthor;
+  createdAt: string;
+};
+
+export type SearchMeta = PaginationMeta & {
+  mode: SearchMode;
+  fallbackReason: SearchFallbackReason | null;
+};
+
+export type SearchQuery = PageQuery & { q: string; communityId?: string; type?: SearchType };
