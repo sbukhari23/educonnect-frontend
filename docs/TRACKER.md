@@ -43,7 +43,7 @@
 - [x] P6.2 Build admin communities: create, edit, archive (S-47 communities tab)
 - [ ] P6.3 Wire communities + admin; e2e live
 ## P7 MVP Q&A → 08-mvp-features.md (needs B-P4 to wire)
-- [ ] P7.1 Build S-20 Question list (sort, unanswered filter)
+- [x] P7.1 Build S-20 Question list (sort, unanswered filter)
 - [ ] P7.2 Build S-21 Ask question (draft autosave, limits)
 - [ ] P7.3 Build S-22 Thread: answers, comments, votes, accept, edit/delete, closed/locked state
 - [ ] P7.4 Wire Q&A; e2e live

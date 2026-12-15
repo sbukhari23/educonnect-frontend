@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 
+import { QuestionList } from "@/features/qa/components/QuestionList";
+
 export const metadata: Metadata = { title: "Questions" };
 
 export default function QuestionsPage() {
-  return <p className="text-body text-content-secondary">Questions are listed here.</p>;
+  return <QuestionList />;
 }

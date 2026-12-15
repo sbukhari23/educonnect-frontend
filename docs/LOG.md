@@ -40,3 +40,4 @@ Old plan files to delete (P0.11): docs/plan/03-scaffold.md 04-ui-kit.md 05-shell
 2026-12-14 · P5.1 landing, register, log in, suspended, legal (mocks); heading weight fixed · next P5.2 · human: review draft legal text
 2026-12-15 · P6.1 Browse courses, community page shell and tabs, Home with My courses (mocks) · next P6.2 · human: none
 2026-12-15 · P6.2 Admin courses: list, search, filter, create, edit, archive (mocks) · next P7.1 · human: none
+2026-12-15 · P7.1 Question list: sort, unanswered filter, states (mocks) · next P7.2 · human: none
