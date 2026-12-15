@@ -39,7 +39,7 @@
 - [x] P5.1 Build S-01 Landing, S-02 Register, S-05 Log in, S-07 Suspended, S-08 Legal (mocks)
 - [ ] P5.2 Wire auth to backend; e2e live: register → log in → log out; lockout; 401/403 handling
 ## P6 MVP Communities → 08-mvp-features.md (needs B-P3 to wire)
-- [ ] P6.1 Build S-17 Browse, S-18 Community home (Q&A and Resources tabs), My Courses in nav, S-14 Home (MVP)
+- [x] P6.1 Build S-17 Browse, S-18 Community home (Q&A and Resources tabs), My Courses in nav, S-14 Home (MVP)
 - [ ] P6.2 Build admin communities: create, edit, archive (S-47 communities tab)
 - [ ] P6.3 Wire communities + admin; e2e live
 ## P7 MVP Q&A → 08-mvp-features.md (needs B-P4 to wire)

@@ -49,6 +49,8 @@ Format: date · decision · why. Close a C-/Q- line by moving it to Decisions wi
 - 2026-12-14 · S-07 shows the reason from the log in answer only; no date, appeal button or support address, because the backend provides none
 - 2026-12-14 · Terms, Privacy and Guidelines are draft text written for the MVP and labelled as a draft; the team must review them
 
+- 2026-12-15 · Course pages use the code in the address (/c/CS-212) but the API only gets a course by id, so the code is looked up in My courses (status all), then in the course search. Ask Hassan for GET by code; the page shows "Not found" for an archived course the user never joined
+
 ## Conflicts (raise with Hassan)
 - C-4 · NFR-35 requires recording the accepted Terms/Privacy version and time (SDS terms_version, terms_accepted_at); backend records neither and has no plan for it. Frontend keeps the checkbox
 - C-6 · No endpoint for recent/unanswered questions across a user's courses; MVP Home shows My Courses and search. Ask for a feed endpoint

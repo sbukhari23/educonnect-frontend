@@ -1,7 +1,7 @@
 import { Card } from "@/components/ui/Card";
 import { InlineAlert } from "@/components/ui/InlineAlert";
 import { Link } from "@/components/ui/Link";
-import { cn } from "@/lib/cn";
+import { NavTabs } from "@/components/ui/NavTabs";
 import { type LegalDoc, legalDocs, routes } from "@/lib/routes";
 
 import { LEGAL_UPDATED, legalContent } from "./content";
@@ -20,24 +20,13 @@ export function LegalDocument({ doc }: { doc: LegalDoc }) {
   }));
   return (
     <article className="mx-auto flex w-full max-w-3xl flex-col gap-4">
-      <nav aria-label="Legal pages" className="flex border-b border-border-divider">
-        {(Object.keys(tabs) as LegalDoc[]).map((key) => (
-          <Link
-            key={key}
-            href={routes.legal(key)}
-            variant="button"
-            aria-current={key === doc ? "page" : undefined}
-            className={cn(
-              "inline-flex min-h-12 items-center border-b-2 px-4",
-              key === doc
-                ? "border-primary-600 font-semibold text-primary-600"
-                : "border-transparent",
-            )}
-          >
-            {tabs[key]}
-          </Link>
-        ))}
-      </nav>
+      <NavTabs
+        label="Legal pages"
+        items={(Object.keys(tabs) as LegalDoc[]).map((key) => ({
+          href: routes.legal(key),
+          label: tabs[key],
+        }))}
+      />
       <h1 className="text-h1 text-content-primary">{legalDocs[doc]}</h1>
       <p className="text-caption text-content-secondary">Last updated {LEGAL_UPDATED}</p>
       <InlineAlert tone="warning">This is a draft and is still being reviewed.</InlineAlert>

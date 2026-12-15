@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 
-import { PagePlaceholder } from "@/components/layout/PagePlaceholder";
+import { HomeScreen } from "@/features/home/HomeScreen";
+import { requireUser } from "@/lib/auth/session";
 
 export const metadata: Metadata = { title: "Home" };
 
-export default function HomePage() {
-  return <PagePlaceholder title="Home" screen="S-14" />;
+export default async function HomePage() {
+  const { name } = await requireUser();
+  return <HomeScreen firstName={name.split(" ")[0] ?? name} />;
 }

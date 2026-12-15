@@ -8,6 +8,7 @@ export const keys = {
     list: (query: PageQuery & { search?: string }) => ["communities", "list", query] as const,
     mine: (query: PageQuery & { status?: string }) => ["communities", "mine", query] as const,
     detail: (id: string) => ["communities", "detail", id] as const,
+    byCode: (code: string) => ["communities", "byCode", code.toLowerCase()] as const,
     admin: (query: PageQuery & { search?: string; status?: string }) =>
       ["communities", "admin", query] as const,
   },
