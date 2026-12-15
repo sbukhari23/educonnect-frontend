@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 
-import { PagePlaceholder } from "@/components/layout/PagePlaceholder";
+import { UploadResource } from "@/features/resources/components/UploadResource";
 
 export const metadata: Metadata = { title: "Upload a resource" };
 
-export default function UploadPage() {
-  return <PagePlaceholder title="Upload a resource" screen="S-25" />;
+export default async function UploadPage({ params }: PageProps<"/c/[code]/resources/upload">) {
+  const { code } = await params;
+  return <UploadResource code={decodeURIComponent(code)} />;
 }

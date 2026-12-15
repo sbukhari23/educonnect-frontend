@@ -110,17 +110,23 @@ export const resourceHandlers = [
     if (scenario() === "uploadfail") {
       return fail(503, "SERVICE_UNAVAILABLE", "File storage is unavailable");
     }
-    const file = (await request.formData().catch(() => null))?.get("file");
-    if (!(file instanceof File)) return invalid("file", "Choose a file");
-    const problem = validateFile(file);
+    // jsdom (unit tests) sends a body that cannot be read here; the browser's worker can read it.
+    const form = await request.formData().catch(() => null);
+    const entry = form?.get("file");
+    if (form && (!entry || typeof entry === "string")) return invalid("file", "Choose a file");
+    // Not `instanceof File`: the File class differs between the page and the request body.
+    const file = entry as File | undefined;
+    const problem = file && validateFile(file);
     if (problem) return invalid("file", problem);
     let url = "/mock/sample.pdf";
     try {
-      url = URL.createObjectURL(file);
+      if (file) url = URL.createObjectURL(file);
     } catch {
       // No object URLs here (tests): the sample file stands in.
     }
-    r.file = { name: file.name, mimeType: file.type, sizeBytes: file.size, url };
+    r.file = file
+      ? { name: file.name, mimeType: file.type, sizeBytes: file.size, url }
+      : { name: "upload.pdf", mimeType: "application/pdf", sizeBytes: 1024, url };
     r.status = "published";
     return ok(resource(r));
   }),

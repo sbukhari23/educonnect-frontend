@@ -49,7 +49,7 @@
 - [ ] P7.4 Wire Q&A; e2e live
 ## P8 MVP Resources and Search → 08-mvp-features.md (needs B-P6, B-P5 to wire)
 - [x] P8.1 Build S-24 Resource library (type filter)
-- [ ] P8.2 Build S-25 Upload (two-step, progress, retry keeps metadata)
+- [x] P8.2 Build S-25 Upload (two-step, progress, retry keeps metadata)
 - [ ] P8.3 Build S-26 Resource detail (preview, download, edit/delete own)
 - [ ] P8.4 Build S-15 Search + S-16 No results (semantic/keyword mode banner, quota message, filters)
 - [ ] P8.5 Wire resources; e2e live
