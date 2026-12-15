@@ -53,6 +53,8 @@ Format: date · decision · why. Close a C-/Q- line by moving it to Decisions wi
 
 - 2026-12-15 · Resource and search screens and mocks use PROVISIONAL shapes (docs/api/CONTRACT.md) so the UI can be finished before the backend exists; Q-9 stays open until Hassan defines them. Mock switches: ?mock=quota, fallback, uploadfail
 
+- 2026-12-15 · ResourcePreview uses <img> with an eslint-disable for @next/next/no-img-element: previews come from short-lived signed URLs that next/image cannot optimise
+
 ## Conflicts (raise with Hassan)
 - C-4 · NFR-35 requires recording the accepted Terms/Privacy version and time (SDS terms_version, terms_accepted_at); backend records neither and has no plan for it. Frontend keeps the checkbox
 - C-6 · No endpoint for recent/unanswered questions across a user's courses; MVP Home shows My Courses and search. Ask for a feed endpoint

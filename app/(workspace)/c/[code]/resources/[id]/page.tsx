@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 
-import { PagePlaceholder } from "@/components/layout/PagePlaceholder";
+import { ResourceDetail } from "@/features/resources/components/ResourceDetail";
 
 export const metadata: Metadata = { title: "Resource" };
 
-export default function ResourcePage() {
-  return <PagePlaceholder title="Resource" screen="S-26" />;
+export default async function ResourcePage({ params }: PageProps<"/c/[code]/resources/[id]">) {
+  const { code, id } = await params;
+  return <ResourceDetail code={decodeURIComponent(code)} id={decodeURIComponent(id)} />;
 }
