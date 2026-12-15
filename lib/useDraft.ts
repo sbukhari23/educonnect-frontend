@@ -15,7 +15,11 @@ export function useDraftSaver<T extends Record<string, string>>(key: string, val
 
   useEffect(() => {
     const timer = setTimeout(() => {
-      if (discarded.current) return;
+      // The first save after discard() is skipped: it would bring the posted text back.
+      if (discarded.current) {
+        discarded.current = false;
+        return;
+      }
       if (isEmpty) removeDraft(key);
       else writeDraft(key, JSON.parse(json));
       setSavedJson(json);

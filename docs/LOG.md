@@ -42,3 +42,4 @@ Old plan files to delete (P0.11): docs/plan/03-scaffold.md 04-ui-kit.md 05-shell
 2026-12-15 · P6.2 Admin courses: list, search, filter, create, edit, archive (mocks) · next P7.1 · human: none
 2026-12-15 · P7.1 Question list: sort, unanswered filter, states (mocks) · next P7.2 · human: none
 2026-12-15 · P7.2 Ask a question: limits, Markdown preview, draft autosave, non-member and archived states (mocks) · next P7.3 · human: none
+2026-12-15 · P7.3 Question thread: answers, comments, votes, accept, edit/delete, close/lock (mocks) · next P8.1 · human: none

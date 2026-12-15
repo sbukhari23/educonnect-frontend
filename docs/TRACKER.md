@@ -45,7 +45,7 @@
 ## P7 MVP Q&A → 08-mvp-features.md (needs B-P4 to wire)
 - [x] P7.1 Build S-20 Question list (sort, unanswered filter)
 - [x] P7.2 Build S-21 Ask question (draft autosave, limits)
-- [ ] P7.3 Build S-22 Thread: answers, comments, votes, accept, edit/delete, closed/locked state
+- [x] P7.3 Build S-22 Thread: answers, comments, votes, accept, edit/delete, closed/locked state
 - [ ] P7.4 Wire Q&A; e2e live
 ## P8 MVP Resources and Search → 08-mvp-features.md (needs B-P6, B-P5 to wire)
 - [ ] P8.1 Build S-24 Resource library (type filter)

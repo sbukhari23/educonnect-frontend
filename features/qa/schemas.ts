@@ -18,6 +18,7 @@ const postBody = (empty: string) =>
     );
 
 export const postBodySchema = postBody("Write something first.");
+export const bodyOnlySchema = z.object({ body: postBodySchema });
 
 export const questionSchema = z.object({
   title: z

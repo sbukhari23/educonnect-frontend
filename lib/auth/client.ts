@@ -11,7 +11,11 @@ import type { CurrentUser } from "@/lib/api/types";
 import { isMockMode, setMockSession } from "./mock";
 
 export const authClient = createAuthClient({
+  // The browser calls its own origin; Next.js forwards /api to the backend.
+  baseURL: typeof window === "undefined" ? undefined : window.location.origin,
   basePath: "/api/v1/auth",
+  // Looked up per call, so tests and the mock server can replace fetch after this module loads.
+  fetchOptions: { customFetchImpl: (input, init) => globalThis.fetch(input, init) },
   plugins: [inferAdditionalFields({ user: { role: { type: "string", required: false } } })],
 });
 

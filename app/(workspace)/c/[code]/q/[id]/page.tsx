@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 
-import { PagePlaceholder } from "@/components/layout/PagePlaceholder";
+import { QuestionThread } from "@/features/qa/components/QuestionThread";
 
 export const metadata: Metadata = { title: "Question" };
 
-export default function QuestionPage() {
-  return <PagePlaceholder title="Question" screen="S-22" />;
+export default async function QuestionPage({ params }: PageProps<"/c/[code]/q/[id]">) {
+  const { code, id } = await params;
+  return <QuestionThread code={decodeURIComponent(code)} questionId={decodeURIComponent(id)} />;
 }
