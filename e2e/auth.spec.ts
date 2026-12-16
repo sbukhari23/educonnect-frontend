@@ -43,9 +43,12 @@ test("a suspended account sees why", async ({ page }) => {
 test("public pages do not scroll sideways", async ({ page }) => {
   for (const path of ["/", "/register", "/login", "/suspended", "/legal/privacy"]) {
     await page.goto(path);
-    const overflow = await page.evaluate(
-      () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
-    );
-    expect(overflow, path).toBeLessThanOrEqual(0);
+    // A page can navigate again just after it loads, so measure again if it does.
+    await expect(async () => {
+      const overflow = await page.evaluate(
+        () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+      );
+      expect(overflow, path).toBeLessThanOrEqual(0);
+    }).toPass({ timeout: 10_000 });
   }
 });
