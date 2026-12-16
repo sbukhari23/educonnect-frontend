@@ -70,6 +70,7 @@ Format: date · decision · why. Close a C-/Q- line by moving it to Decisions wi
 - 2026-12-16 · Admin Unarchive button on mock data only; ask Hassan for the unarchive route and add it to the SRS (FR-024) · user request
 
 - 2026-12-16 · Font is Google Sans; shadcn/ui adopted as styling and tokens inside our existing components (same APIs); 44px minimum targets kept · user request
+- 2026-12-16 · Added remark-gfm so pasted addresses become links; all post links open in a new tab; edit, delete and thread controls sit in a three-dot menu · user request
 
 ## Open questions
 - Q-2 · Backend URL on Render for BACKEND_ORIGIN (still TBD in backend setup.md; local is http://localhost:4000)

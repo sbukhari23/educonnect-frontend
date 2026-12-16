@@ -33,3 +33,15 @@ test("ask a question", async ({ page }) => {
   await expect(page.getByRole("heading", { name: "What does final mean?" })).toBeVisible();
   await expect(page.getByText("No answers yet.")).toBeVisible();
 });
+
+test("delete from the three-dot menu asks first and keeps focus", async ({ page }) => {
+  await openCourse(page);
+  await page.getByRole("link", { name: "How do virtual functions work?" }).click();
+  const menu = page.getByRole("button", { name: "More actions for this answer" }).first();
+  await menu.click();
+  await page.getByRole("menuitem", { name: "Delete" }).click();
+  await expect(page.getByRole("alertdialog")).toBeVisible();
+  await page.getByRole("button", { name: "Cancel" }).click();
+  await expect(page.getByRole("alertdialog")).toBeHidden();
+  await expect(menu).toBeFocused();
+});

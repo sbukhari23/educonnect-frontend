@@ -30,7 +30,7 @@ P1 scaffold and tooling; P2 UI kit (components/ui, lib/cn.ts, gallery at /dev/co
 
 ## UI feedback round (2026-12-16), one phase at a time
 
-1. [x] Resources synced to backend · 2. [x] My courses page with All/Active/Archived filter, back buttons · 3. [x] shadcn/ui styling + Google Sans (components.json; future shadcn adds go to components/shadcn) · 4. [ ] Posts: sizes, button affordance, three-dot menus, post/answer/comment cues, links open in new tab · 5. [ ] WYSIWYG editor (live bold/italic)
+1. [x] Resources synced to backend · 2. [x] My courses page with All/Active/Archived filter, back buttons · 3. [x] shadcn/ui styling + Google Sans (components.json; future shadcn adds go to components/shadcn) · 4. [x] Posts: Question/Answer labels, indented comments, three-dot menu (features/qa/components/PostActions), links open in new tab (GFM autolinks) · 5. [ ] WYSIWYG editor (live bold/italic)
 
 ## Open conflicts / questions (details in DECISIONS.md)
 

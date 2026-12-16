@@ -32,17 +32,25 @@ const statuses = {
 
 export type Status = keyof typeof statuses;
 
-export function StatusChip({ status, className }: { status: Status; className?: string }) {
+type Props = {
+  status: Status;
+  /** `lg` for a state that must stand out, such as the accepted answer. */
+  size?: "sm" | "lg";
+  className?: string;
+};
+
+export function StatusChip({ status, size = "sm", className }: Props) {
   const { label, icon: Icon, color } = statuses[status];
   return (
     <span
       className={cn(
         "inline-flex items-center gap-1 rounded-full border bg-surface px-2 py-1 text-caption",
         color,
+        size === "lg" && "px-3 text-body-sm font-semibold",
         className,
       )}
     >
-      <Icon aria-hidden="true" className="size-3" />
+      <Icon aria-hidden="true" className={size === "lg" ? "size-4" : "size-3"} />
       {label}
     </span>
   );

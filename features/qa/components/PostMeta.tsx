@@ -7,12 +7,14 @@ type Props = {
   author: PostAuthor;
   createdAt: string;
   isEdited: boolean;
+  /** What the author did, so a question, answer and comment read differently. */
+  verb: "asked" | "answered" | "commented";
   /** Shown after the name, for example "You". */
   suffix?: string;
 };
 
 /** Who wrote a post and when. Peer Mentors are named in words, not by colour. */
-export function PostMeta({ author, createdAt, isEdited, suffix }: Props) {
+export function PostMeta({ author, createdAt, isEdited, verb, suffix }: Props) {
   return (
     <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-body-sm text-content-secondary">
       <Avatar name={author.name} decorative />
@@ -21,7 +23,7 @@ export function PostMeta({ author, createdAt, isEdited, suffix }: Props) {
         {suffix && ` (${suffix})`}
       </span>
       {author.role !== "student" && <span>{roleLabels[author.role]}</span>}
-      <span aria-hidden="true">·</span>
+      <span>{verb}</span>
       <RelativeTime date={createdAt} />
       {isEdited && (
         <>

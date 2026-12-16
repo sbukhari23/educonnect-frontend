@@ -83,7 +83,7 @@ export function MainNav({ role, courses, layout, onNavigate }: MainNavProps) {
                     within(href) && "font-semibold text-primary-600",
                   )}
                 >
-                  {course.code}
+                  <span className="whitespace-nowrap">{course.code}</span>
                   <span className={cn("truncate", layout === "rail" && "hidden lg:inline")}>
                     {course.name}
                   </span>
