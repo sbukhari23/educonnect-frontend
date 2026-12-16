@@ -19,6 +19,8 @@ serveMockApi("admin");
 
 const show = () => render(<AdminCommunities />, { wrapper: appWrapper() });
 
+vi.mock("@/lib/features", () => ({ features: { unarchive: true } }));
+
 describe("admin courses", () => {
   it("lists every course with its status", async () => {
     const { container } = show();
@@ -73,6 +75,15 @@ describe("admin courses", () => {
     expect(within(dialog).getByText("Archive CS-220?")).toBeInTheDocument();
     await user.click(within(dialog).getByRole("button", { name: "Archive" }));
     expect(await screen.findByText("Archived CS-220")).toBeInTheDocument();
+  });
+
+  it("unarchives after confirming", async () => {
+    const user = userEvent.setup();
+    show();
+    await user.click(await screen.findByRole("button", { name: "Unarchive CS-110" }));
+    const dialog = await screen.findByRole("alertdialog");
+    await user.click(within(dialog).getByRole("button", { name: "Unarchive" }));
+    expect(await screen.findByText("Unarchived CS-110")).toBeInTheDocument();
   });
 
   it("explains an empty result", async () => {

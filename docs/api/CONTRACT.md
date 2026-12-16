@@ -144,3 +144,6 @@ Checked by reading `src/modules/resources`; not run live yet.
 
 `Resource` = `{ id, communityId, title, description, status, createdAt, editedAt, isEdited, author, file: { id, originalName, mimeType, fileType, sizeBytes, sha256, createdAt } | null }`.
 
+## Proposed to the backend (not built)
+
+`PATCH /admin/communities/:communityId/unarchive` (admin) → `CommunityRecord` with status `active`, safe to repeat, like the archive route. Frontend: button behind `features.unarchive` (mocks only).

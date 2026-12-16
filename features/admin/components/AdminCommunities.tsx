@@ -13,8 +13,13 @@ import { Pagination } from "@/components/ui/Pagination";
 import { Select } from "@/components/ui/Select";
 import { TextField } from "@/components/ui/TextField";
 import { useToast } from "@/components/ui/Toast";
-import { useAdminCommunities, useArchiveCommunity } from "@/features/communities/api";
+import {
+  useAdminCommunities,
+  useArchiveCommunity,
+  useUnarchiveCommunity,
+} from "@/features/communities/api";
 import type { CommunityStatus, CommunitySummary } from "@/lib/api/types";
+import { features } from "@/lib/features";
 import { SEARCH_QUERY_MAX_LENGTH } from "@/lib/limits";
 import { useQueryParams } from "@/lib/useQueryParams";
 
@@ -44,6 +49,7 @@ function StatusLabel({ status }: { status: CommunityStatus }) {
 
 function Row({ community, onEdit }: { community: CommunitySummary; onEdit: () => void }) {
   const archive = useArchiveCommunity();
+  const unarchive = useUnarchiveCommunity();
   const toast = useToast();
   return (
     <Card as="li" className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
@@ -65,6 +71,22 @@ function Row({ community, onEdit }: { community: CommunitySummary; onEdit: () =>
         <Button variant="secondary" aria-label={`Edit ${community.code}`} onClick={onEdit}>
           Edit
         </Button>
+        {community.status === "archived" && features.unarchive && (
+          <ConfirmDialog
+            trigger={
+              <Button variant="secondary" aria-label={`Unarchive ${community.code}`}>
+                Unarchive
+              </Button>
+            }
+            title={`Unarchive ${community.code}?`}
+            description="It returns to Browse courses and members can post again."
+            confirmLabel="Unarchive"
+            onConfirm={async () => {
+              await unarchive.mutateAsync(community.id);
+              toast({ title: `Unarchived ${community.code}`, tone: "success" });
+            }}
+          />
+        )}
         {community.status === "active" && (
           <ConfirmDialog
             trigger={

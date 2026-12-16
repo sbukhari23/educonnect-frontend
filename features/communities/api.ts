@@ -136,6 +136,12 @@ export const useUpdateCommunity = (id: string) =>
     api.patch(`/admin/communities/${id}`, { body, schema: communityRecordSchema }),
   );
 
+// Proposed route: not in the backend yet (features.unarchive).
+export const useUnarchiveCommunity = () =>
+  useAdminWrite((id: string) =>
+    api.patch(`/admin/communities/${id}/unarchive`, { schema: communityRecordSchema }),
+  );
+
 export const useArchiveCommunity = () =>
   useAdminWrite((id: string) =>
     api.patch(`/admin/communities/${id}/archive`, { schema: communityRecordSchema }),

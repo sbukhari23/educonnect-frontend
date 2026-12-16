@@ -67,6 +67,8 @@ Format: date · decision · why. Close a C-/Q- line by moving it to Decisions wi
 
 - 2026-12-16 · "My courses" nav item opens /my-courses (phone tab too); Browse courses stays in the sidebar and as a button on that page · user request
 
+- 2026-12-16 · Admin Unarchive button on mock data only; ask Hassan for the unarchive route and add it to the SRS (FR-024) · user request
+
 ## Open questions
 - Q-2 · Backend URL on Render for BACKEND_ORIGIN (still TBD in backend setup.md; local is http://localhost:4000)
 - Q-3 · CORS_ORIGIN is a single origin and is the only trusted origin: how will Vercel preview URLs be allowed?

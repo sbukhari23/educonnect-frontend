@@ -165,6 +165,16 @@ export const communityHandlers = [
     return ok(community);
   }),
 
+  // Proposed to the backend; not built there yet.
+  http.patch(api("/admin/communities/:communityId/unarchive"), ({ params }) => {
+    const user = guard("admin");
+    if (user instanceof Response) return user;
+    const community = find(params.communityId);
+    if (!community) return notFound();
+    community.status = "active";
+    return ok(community);
+  }),
+
   http.patch(api("/admin/communities/:communityId"), async ({ request, params }) => {
     const user = guard("admin");
     if (user instanceof Response) return user;
