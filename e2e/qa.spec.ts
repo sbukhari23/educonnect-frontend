@@ -52,6 +52,7 @@ test("formatting shows while typing and is kept after posting", async ({ page })
   const box = page.getByRole("textbox", { name: /Write your answer/ });
   await box.click();
   await page.getByRole("button", { name: "Bold" }).click();
+  await expect(box).toBeFocused();
   await page.keyboard.type("Note");
   await expect(box.locator("strong")).toHaveText("Note");
   await page.getByRole("button", { name: "Bold" }).click();

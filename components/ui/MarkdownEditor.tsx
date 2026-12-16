@@ -224,6 +224,8 @@ export function MarkdownEditor({
             title={title}
             aria-pressed={active?.includes(name) ?? false}
             disabled={disabled || !editor}
+            // A click must not take focus from the text, or keys typed right after it are lost.
+            onMouseDown={(event) => event.preventDefault()}
             onClick={() => (run ? run(editor!) : setLinking((open) => !open))}
             className={cn(
               "inline-flex min-h-touch min-w-touch items-center justify-center rounded-control border border-transparent hover:bg-overlay-hover disabled:opacity-50 aria-pressed:border-primary-600 aria-pressed:bg-tint-primary aria-pressed:text-primary-600",
