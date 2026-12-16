@@ -144,7 +144,8 @@ function FileStep({
       setProgress(undefined);
       if (isCancelled(error)) {
         setProblem({ message: "Upload cancelled. Your details are saved.", retry: true });
-      } else if (error instanceof ApiError && error.status === 400) {
+      } else if (error instanceof ApiError && [400, 409, 413].includes(error.status ?? 0)) {
+        // The same file would be refused again, so no retry.
         setProblem({ message: fieldErrors(error).file ?? userMessage(error), retry: false });
       } else {
         setProblem({ message: "Upload failed. Your details are saved. Retry.", retry: true });

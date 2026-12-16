@@ -48,3 +48,7 @@ Edit the backend repo; commit secrets or `.env*` (except `.env.example`); push, 
 1. typecheck + lint + related tests pass.
 2. TRACKER status (`[x]`, or `[!] reason`); CONTEXT.md only if a fact changed; one LOG line.
 3. Commit on the task branch with a conventional message. Do not push; tell the user it is ready. Stop.
+
+## At every milestone (phase finished, or end of a session)
+
+Update every relevant md file so the next session starts cold without losing anything: TRACKER (statuses, blockers with reasons), CONTEXT.md (current state, new ids/paths/commands, open questions), DECISIONS (new decisions, answered Q-ids), LOG (one line: done, next task, human needed), and any docs/plan file whose content changed. Remove stale facts instead of appending. Commit the md updates with the work.

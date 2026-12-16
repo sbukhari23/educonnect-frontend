@@ -8,7 +8,6 @@ import { buttonVariants } from "@/components/ui/button-variants";
 import { Link } from "@/components/ui/Link";
 import { NavTabs } from "@/components/ui/NavTabs";
 import type { CommunitySummary } from "@/lib/api/types";
-import { features } from "@/lib/features";
 import { routes } from "@/lib/routes";
 
 import { useCommunityByCode } from "../api";
@@ -67,9 +66,7 @@ export function CommunityShell({ code, children }: { code: string; children: Rea
               label="Course sections"
               items={[
                 { href: routes.community(community.code), label: "Questions" },
-                ...(features.resources
-                  ? [{ href: routes.resources(community.code), label: "Resources" }]
-                  : []),
+                { href: routes.resources(community.code), label: "Resources" },
               ]}
             />
             {children}

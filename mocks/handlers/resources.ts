@@ -1,8 +1,8 @@
-// PROVISIONAL (Q-9): routes follow the backend's plan, not a built API.
+// Mirrors backend src/modules/resources, commit 7888189.
 import { http } from "msw/http";
 
 import type { Resource } from "@/lib/api/types";
-import { kindOfMime, validateFile } from "@/lib/files";
+import { fileTypeOfMime, validateFile } from "@/lib/files";
 import {
   POST_BODY_MAX_LENGTH,
   QUESTION_TITLE_MAX_LENGTH,
@@ -33,12 +33,16 @@ const resource = (r: MockResource): Resource => ({
   description: r.description,
   status: r.status,
   file: r.file && {
-    name: r.file.name,
+    id: r.id,
+    originalName: r.file.name,
     mimeType: r.file.mimeType,
+    fileType: fileTypeOfMime(r.file.mimeType),
     sizeBytes: r.file.sizeBytes,
-    kind: kindOfMime(r.file.mimeType),
+    sha256: "0".repeat(64),
+    createdAt: r.createdAt,
   },
-  uploader: personOf(r.authorId),
+  author: personOf(r.authorId),
+  isEdited: r.editedAt !== null,
   createdAt: r.createdAt,
   editedAt: r.editedAt,
 });
@@ -66,11 +70,11 @@ export const resourceHandlers = [
     const user = guard();
     if (user instanceof Response) return user;
     if (!db.communities.some((c) => c.id === params.communityId)) return notFound();
-    const kind = new URL(request.url).searchParams.get("kind");
+    const kind = new URL(request.url).searchParams.get("type");
     const list = db.resources
       .filter((r) => r.communityId === params.communityId && r.status === "published")
       .map(resource)
-      .filter((r) => !kind || r.file?.kind === kind)
+      .filter((r) => !kind || r.file?.fileType === kind)
       .sort((a, b) => b.createdAt.localeCompare(a.createdAt));
     return paginate(request, list);
   }),
@@ -107,6 +111,7 @@ export const resourceHandlers = [
     const r = visible(params.resourceId, user.id);
     if (!r) return notFound();
     if (r.authorId !== user.id) return forbidden();
+    if (r.status !== "awaiting_file") return fail(409, "CONFLICT", "A file is already uploaded");
     if (scenario() === "uploadfail") {
       return fail(503, "SERVICE_UNAVAILABLE", "File storage is unavailable");
     }
@@ -128,19 +133,21 @@ export const resourceHandlers = [
       ? { name: file.name, mimeType: file.type, sizeBytes: file.size, url }
       : { name: "upload.pdf", mimeType: "application/pdf", sizeBytes: 1024, url };
     r.status = "published";
-    return ok(resource(r));
+    return ok(resource(r), 201);
   }),
 
-  http.get(api("/resources/:resourceId/url"), ({ params }) => {
-    const user = guard();
-    if (user instanceof Response) return user;
-    const r = visible(params.resourceId, user.id);
-    if (!r?.file) return notFound();
-    return ok({
-      url: r.file.url,
-      expiresAt: new Date(Date.now() + SIGNED_URL_EXPIRY_SECONDS * 1000).toISOString(),
-    });
-  }),
+  ...["preview", "download"].map((disposition) =>
+    http.get(api(`/resources/:resourceId/${disposition}`), ({ params }) => {
+      const user = guard();
+      if (user instanceof Response) return user;
+      const r = visible(params.resourceId, user.id);
+      if (!r?.file) return notFound();
+      return ok({
+        url: r.file.url,
+        expiresAt: new Date(Date.now() + SIGNED_URL_EXPIRY_SECONDS * 1000).toISOString(),
+      });
+    }),
+  ),
 
   http.get(api("/resources/:resourceId"), ({ params }) => {
     const user = guard();
@@ -173,7 +180,7 @@ export const resourceHandlers = [
     if (user instanceof Response) return user;
     const r = visible(params.resourceId, user.id);
     if (!r) return notFound();
-    if (r.authorId !== user.id && user.role !== "admin") return forbidden();
+    if (r.authorId !== user.id) return forbidden();
     db.resources = db.resources.filter((item) => item !== r);
     return noContent();
   }),

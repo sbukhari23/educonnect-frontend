@@ -48,3 +48,5 @@ Old plan files to delete (P0.11): docs/plan/03-scaffold.md 04-ui-kit.md 05-shell
 2026-12-15 · P8.3 Resource detail: preview, download with fresh link, edit/delete own (mocks) · next P8.4 · human: none
 2026-12-15 · P8.4 Search: AI-ranked and keyword modes, filters, no-results ask prompt (mocks) · next P9.1 · human: none
 - 2026-12-15 · Synced search to backend 9d9127a (real contract, Q-7 answered); resources hidden against real backend behind features.resources; no database here, so live wiring (P5.2, P6.3, P7.4, P8.6) still needs Postgres + pgvector
+2026-12-15 · P9.1 checked, blocked (backend has no email verification or reset) · next live wiring P5.2/P6.3/P7.4/P8.6 or PQ.1 (need Postgres + pgvector) · human: ask Hassan to enable verification/reset, or pick another task
+- 2026-12-16 · Resources synced to backend 7888189 (mocks, tests pass); UI feedback phase 1 of 5 · next phase 2 navigation · human: none

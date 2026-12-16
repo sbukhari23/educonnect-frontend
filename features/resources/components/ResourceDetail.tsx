@@ -38,14 +38,14 @@ function Detail({
   const remove = useDeleteResource(community.id, resource.id);
   const [editing, setEditing] = useState(false);
   const [downloading, setDownloading] = useState(false);
-  const own = resource.uploader.id === user.id;
-  const kind = resource.file ? resourceKinds[resource.file.kind] : null;
+  const own = resource.author.id === user.id;
+  const kind = resource.file ? resourceKinds[resource.file.fileType] : null;
 
   async function download() {
     setDownloading(true);
     try {
       // A fresh link each time: they expire after a few minutes.
-      const { url } = await fetchResourceUrl(resource.id, "attachment");
+      const { url } = await fetchResourceUrl(resource.id, "download");
       goTo(url);
     } catch (error) {
       toast({ title: "Could not download", description: userMessage(error), tone: "danger" });
@@ -75,10 +75,10 @@ function Detail({
               </span>
             )}
             <span aria-hidden="true">·</span>
-            <span>Shared by {resource.uploader.name}</span>
+            <span>Shared by {resource.author.name}</span>
             <span aria-hidden="true">·</span>
             <RelativeTime date={resource.createdAt} />
-            {resource.editedAt && <span>· Edited</span>}
+            {resource.isEdited && <span>· Edited</span>}
           </p>
           {resource.description && (
             <p className="whitespace-pre-line text-body">{resource.description}</p>
@@ -92,7 +92,7 @@ function Detail({
             {resource.file && (
               <Button onClick={download} loading={downloading}>
                 <Download aria-hidden="true" className="size-4" />
-                Download<span className="sr-only">, {resource.file.name}</span>
+                Download<span className="sr-only">, {resource.file.originalName}</span>
               </Button>
             )}
             {own && (
@@ -100,7 +100,7 @@ function Detail({
                 Edit details
               </Button>
             )}
-            {(own || user.role === "admin") && (
+            {own && (
               <ConfirmDialog
                 trigger={<Button variant="secondary">Delete</Button>}
                 title="Delete this resource?"

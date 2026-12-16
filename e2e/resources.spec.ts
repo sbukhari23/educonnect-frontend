@@ -11,7 +11,7 @@ async function openResources(page: Page) {
 
 test("browse resources and open one with a preview", async ({ page }) => {
   await openResources(page);
-  await page.getByLabel("File type").selectOption("image");
+  await page.getByLabel("File type").selectOption("png");
   await expect(page.getByRole("link", { name: "Inheritance diagram" })).toBeVisible();
   await expect(page.getByRole("link", { name: "Past paper 2025" })).toHaveCount(0);
   await page.getByRole("link", { name: "Inheritance diagram" }).click();
