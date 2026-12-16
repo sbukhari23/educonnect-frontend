@@ -13,7 +13,14 @@ describe("routes", () => {
   });
 
   it("protects workspace and admin paths only", () => {
-    for (const path of ["/home", "/c", "/c/CS-212/ask", "/admin/communities", "/search"]) {
+    for (const path of [
+      "/home",
+      "/my-courses",
+      "/c",
+      "/c/CS-212/ask",
+      "/admin/communities",
+      "/search",
+    ]) {
       expect(isProtectedPath(path), path).toBe(true);
     }
     for (const path of ["/", "/login", "/legal/terms", "/careers", "/dev/components"]) {

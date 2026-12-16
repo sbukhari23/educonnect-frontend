@@ -3,6 +3,7 @@
 import { createContext, type ReactNode, useContext } from "react";
 
 import { QueryBoundary } from "@/components/layout/QueryBoundary";
+import { BackLink } from "@/components/ui/BackLink";
 import { Banner } from "@/components/ui/Banner";
 import { buttonVariants } from "@/components/ui/button-variants";
 import { Link } from "@/components/ui/Link";
@@ -30,6 +31,7 @@ export function CommunityShell({ code, children }: { code: string; children: Rea
         <CommunityContext.Provider value={community}>
           <div className="flex flex-col gap-4">
             <header className="flex flex-col gap-3">
+              <BackLink href={routes.myCourses} />
               <p className="text-caption font-semibold text-content-secondary">{community.code}</p>
               <h1 className="text-h1">{community.name}</h1>
               {community.description && <p className="text-body">{community.description}</p>}

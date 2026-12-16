@@ -21,7 +21,7 @@ export function BottomTabs({ role, courses, onLogOut }: BottomTabsProps) {
   const [menuOpen, setMenuOpen] = useState(false);
   const tabs = [
     homeItem,
-    { label: "Courses", href: routes.communities, icon: BookOpen },
+    { label: "Courses", href: routes.myCourses, icon: BookOpen },
     { label: "Search", href: routes.search, icon: Search },
   ];
 

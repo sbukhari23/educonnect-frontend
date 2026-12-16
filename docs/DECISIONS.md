@@ -65,6 +65,8 @@ Format: date · decision · why. Close a C-/Q- line by moving it to Decisions wi
 
 - 2026-12-16 · Resources synced to backend 7888189 and the features.resources flag removed (MVP); delete is uploader-only as in the backend; CSP allows https://*.supabase.co for previews · Phase 6 exists
 
+- 2026-12-16 · "My courses" nav item opens /my-courses (phone tab too); Browse courses stays in the sidebar and as a button on that page · user request
+
 ## Open questions
 - Q-2 · Backend URL on Render for BACKEND_ORIGIN (still TBD in backend setup.md; local is http://localhost:4000)
 - Q-3 · CORS_ORIGIN is a single origin and is the only trusted origin: how will Vercel preview URLs be allowed?

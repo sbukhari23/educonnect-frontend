@@ -1,3 +1,4 @@
+import { BackLink } from "@/components/ui/BackLink";
 import { Card } from "@/components/ui/Card";
 import { InlineAlert } from "@/components/ui/InlineAlert";
 import { Link } from "@/components/ui/Link";
@@ -20,6 +21,7 @@ export function LegalDocument({ doc }: { doc: LegalDoc }) {
   }));
   return (
     <article className="mx-auto flex w-full max-w-3xl flex-col gap-4">
+      <BackLink href={routes.landing} />
       <NavTabs
         label="Legal pages"
         items={(Object.keys(tabs) as LegalDoc[]).map((key) => ({
