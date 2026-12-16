@@ -69,6 +69,8 @@ Format: date · decision · why. Close a C-/Q- line by moving it to Decisions wi
 
 - 2026-12-16 · Admin Unarchive button on mock data only; ask Hassan for the unarchive route and add it to the SRS (FR-024) · user request
 
+- 2026-12-16 · Font is Google Sans; shadcn/ui adopted as styling and tokens inside our existing components (same APIs); 44px minimum targets kept · user request
+
 ## Open questions
 - Q-2 · Backend URL on Render for BACKEND_ORIGIN (still TBD in backend setup.md; local is http://localhost:4000)
 - Q-3 · CORS_ORIGIN is a single origin and is the only trusted origin: how will Vercel preview URLs be allowed?

@@ -52,3 +52,4 @@ Old plan files to delete (P0.11): docs/plan/03-scaffold.md 04-ui-kit.md 05-shell
 - 2026-12-16 · Resources synced to backend 7888189 (mocks, tests pass); UI feedback phase 1 of 5 · next phase 2 navigation · human: none
 - 2026-12-16 · UI feedback phase 2 of 5: My courses page with filter, Back buttons (185 unit, 60 e2e pass) · next phase 3 shadcn/ui + Google Sans · human: none
 - 2026-12-16 · Added admin Unarchive (mocks only) · next phase 3 shadcn/ui + Google Sans · human: ask Hassan for PATCH /admin/communities/:id/unarchive
+- 2026-12-16 · UI feedback phase 3 of 5: Google Sans, shadcn styling (186 unit, 60 e2e pass) · next phase 4 posts · human: none

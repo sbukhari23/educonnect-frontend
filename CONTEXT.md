@@ -5,7 +5,7 @@ Updated: 2026-12-16
 ## Status
 
 Phase: P9 (all MVP screens built on mocks) · Wire-up to the backend still to do: P5.2, P6.3, P7.4, P8.5, P8.6 (need the backend running; resources and search need Hassan's routes, Q-9) · P1.8 Vercel is a human step
-Git: PRs #1 and #2 merged; later branches unpushed (last: feat/ui2-navigation). Testing against the real backend happens on Hassan's machine; this machine uses mocks.
+Git: PRs #1 and #2 merged; later branches unpushed (last: feat/ui3-shadcn-font). Testing against the real backend happens on Hassan's machine; this machine uses mocks.
 Backend: synced at 7888189 (2026-12-16): auth, communities, Q&A, search, resources built. Auth unchanged since the review, so BACKEND_SYNC_REPORT.md blockers are open. Clone: D:/FYP/educonnect-backend (read-only).
 
 ## Stack
@@ -30,7 +30,7 @@ P1 scaffold and tooling; P2 UI kit (components/ui, lib/cn.ts, gallery at /dev/co
 
 ## UI feedback round (2026-12-16), one phase at a time
 
-1. [x] Resources synced to backend · 2. [x] My courses page with All/Active/Archived filter, back buttons · 3. [ ] shadcn/ui + Google Sans · 4. [ ] Posts: sizes, button affordance, three-dot menus, post/answer/comment cues, links open in new tab · 5. [ ] WYSIWYG editor (live bold/italic)
+1. [x] Resources synced to backend · 2. [x] My courses page with All/Active/Archived filter, back buttons · 3. [x] shadcn/ui styling + Google Sans (components.json; future shadcn adds go to components/shadcn) · 4. [ ] Posts: sizes, button affordance, three-dot menus, post/answer/comment cues, links open in new tab · 5. [ ] WYSIWYG editor (live bold/italic)
 
 ## Open conflicts / questions (details in DECISIONS.md)
 
