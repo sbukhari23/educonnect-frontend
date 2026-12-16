@@ -48,6 +48,9 @@ type FieldShellProps = FieldProps & {
   required?: boolean;
   className?: string;
   children: ReactNode;
+  /** For a control that is not a form element, such as a rich text box. */
+  labelId?: string;
+  onLabelClick?: () => void;
 };
 
 export function FieldShell({
@@ -60,10 +63,14 @@ export function FieldShell({
   required,
   className,
   children,
+  labelId,
+  onLabelClick,
 }: FieldShellProps) {
   return (
     <div className={cn("flex flex-col gap-1", className)}>
-      <label htmlFor={controlId} className="text-body-sm">
+      {/* The click only moves focus, which keyboard users do with Tab. */}
+      {/* eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-noninteractive-element-interactions */}
+      <label id={labelId} htmlFor={controlId} onClick={onLabelClick} className="text-body-sm">
         {label}
         <Requirement required={required} />
       </label>

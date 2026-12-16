@@ -6,7 +6,7 @@ import { describe, expect, it, vi } from "vitest";
 import { DomainDemo } from "@/app/dev/components/demos/Domain";
 import { FileDropzone } from "@/components/ui/FileDropzone";
 import { Markdown } from "@/components/ui/Markdown";
-import { applyFormat, MarkdownEditor } from "@/components/ui/MarkdownEditor";
+import { MarkdownEditor } from "@/components/ui/MarkdownEditor";
 import { type Vote, VoteControl } from "@/components/ui/VoteControl";
 import { validateFile } from "@/lib/files";
 import { MAX_RESOURCE_FILE_BYTES } from "@/lib/limits";
@@ -98,23 +98,28 @@ describe("domain components", () => {
     expect(screen.getByText("pic")).toHaveAttribute("href", "https://example.com/a.png");
   });
 
-  it("formats the selection", () => {
-    expect(applyFormat("hello world", 6, 11, "bold").value).toBe("hello **world**");
-    expect(applyFormat("a\nb", 0, 3, "list").value).toBe("- a\n- b");
-    expect(applyFormat("", 0, 0, "link").value).toBe("[link text](https://)");
-  });
-
-  it("types, formats and previews in the editor", async () => {
+  it("shows formatting as you type and reports Markdown", async () => {
     const user = userEvent.setup();
+    const onChange = vi.fn();
     function Editor() {
-      const [value, setValue] = useState("");
-      return <MarkdownEditor label="Body" value={value} onChange={setValue} />;
+      const [value, setValue] = useState("Hi **there**");
+      return (
+        <MarkdownEditor
+          label="Body"
+          value={value}
+          onChange={(next) => {
+            onChange(next);
+            setValue(next);
+          }}
+        />
+      );
     }
-    render(<Editor />);
-    await user.type(screen.getByRole("textbox", { name: "Body" }), "Hi ");
-    await user.click(screen.getByRole("button", { name: "Bold" }));
-    expect(screen.getByRole("textbox", { name: "Body" })).toHaveValue("Hi **bold text**");
-    await user.click(screen.getByRole("tab", { name: "Preview" }));
-    expect(screen.getByText("bold text").tagName).toBe("STRONG");
+    const { container } = render(<Editor />);
+    const box = await screen.findByRole("textbox", { name: "Body" });
+    expect(box.querySelector("strong")).toHaveTextContent("there");
+    await user.click(screen.getByRole("button", { name: "Bulleted list" }));
+    expect(box.querySelector("ul")).not.toBeNull();
+    expect(onChange).toHaveBeenLastCalledWith("- Hi **there**");
+    expect(await axe(container)).toHaveNoViolations();
   });
 });

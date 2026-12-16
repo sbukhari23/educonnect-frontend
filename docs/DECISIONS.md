@@ -71,6 +71,7 @@ Format: date · decision · why. Close a C-/Q- line by moving it to Decisions wi
 
 - 2026-12-16 · Font is Google Sans; shadcn/ui adopted as styling and tokens inside our existing components (same APIs); 44px minimum targets kept · user request
 - 2026-12-16 · Added remark-gfm so pasted addresses become links; all post links open in a new tab; edit, delete and thread controls sit in a three-dot menu · user request
+- 2026-12-16 · Answer and question editor is Tiptap with live formatting; storage stays Markdown so the backend is unchanged; Write/Preview tabs removed; comments keep the plain box · user request
 
 ## Open questions
 - Q-2 · Backend URL on Render for BACKEND_ORIGIN (still TBD in backend setup.md; local is http://localhost:4000)

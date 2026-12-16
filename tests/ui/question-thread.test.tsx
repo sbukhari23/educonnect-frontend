@@ -110,7 +110,8 @@ describe("question thread", () => {
     await choose(user, "answer", "Edit");
     const box = screen.getByRole("textbox", { name: /Edit your answer/ });
     await user.clear(box);
-    await user.type(box, "Mark the method virtual.");
+    // jsdom drops keystrokes after a clear, so paste. Real typing is covered in e2e/qa.spec.ts.
+    await user.paste("Mark the method virtual.");
     await user.click(screen.getByRole("button", { name: "Save answer" }));
     expect(await screen.findByText("Mark the method virtual.")).toBeInTheDocument();
     expect(screen.getByText("Edited")).toBeInTheDocument();

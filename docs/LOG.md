@@ -54,3 +54,4 @@ Old plan files to delete (P0.11): docs/plan/03-scaffold.md 04-ui-kit.md 05-shell
 - 2026-12-16 · Added admin Unarchive (mocks only) · next phase 3 shadcn/ui + Google Sans · human: ask Hassan for PATCH /admin/communities/:id/unarchive
 - 2026-12-16 · UI feedback phase 3 of 5: Google Sans, shadcn styling (186 unit, 60 e2e pass) · next phase 4 posts · human: none
 - 2026-12-16 · UI feedback phase 4 of 5: post labels, comment indent, three-dot menus, new-tab links · next phase 5 WYSIWYG editor · human: none
+- 2026-12-16 · UI feedback phase 5 of 5: rich text editor (190 unit, 67 e2e pass) · next test checklist for Hassan · human: none

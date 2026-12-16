@@ -1,65 +1,135 @@
 "use client";
 
-import { Bold, Code, Italic, Link2, List, type LucideIcon } from "lucide-react";
-import { Tabs, Toolbar } from "radix-ui";
-import { useRef, useState } from "react";
+import { TaskItem, TaskList } from "@tiptap/extension-list";
+import { TableKit } from "@tiptap/extension-table";
+import { Markdown } from "@tiptap/markdown";
+import { type Editor, EditorContent, useEditor, useEditorState } from "@tiptap/react";
+import StarterKit from "@tiptap/starter-kit";
+import {
+  Bold,
+  Code,
+  Italic,
+  Link2,
+  List,
+  ListOrdered,
+  type LucideIcon,
+  SquareCode,
+} from "lucide-react";
+import { Toolbar } from "radix-ui";
+import { useEffect, useRef, useState } from "react";
 
 import { cn } from "@/lib/cn";
+import { fromEditorMarkdown, toEditorMarkdown } from "@/lib/editor-markdown";
 import { POST_BODY_MAX_LENGTH } from "@/lib/limits";
 
+import { Button } from "./Button";
 import { controlClasses, type FieldProps, FieldShell, invalidClasses, useFieldIds } from "./Field";
-import { Markdown } from "./Markdown";
 import { focusRing } from "./styles";
 import { CharacterCount } from "./Textarea";
+import { TextField } from "./TextField";
 
-export type Format = "bold" | "italic" | "code" | "list" | "link";
-
-/** Applies a Markdown format to the selected text and returns the new selection. */
-export function applyFormat(value: string, start: number, end: number, format: Format) {
-  const selected = value.slice(start, end);
-  const wrap = (before: string, after: string, fallback: string) => {
-    const inner = selected || fallback;
-    return {
-      value: value.slice(0, start) + before + inner + after + value.slice(end),
-      start: start + before.length,
-      end: start + before.length + inner.length,
-    };
-  };
-
-  switch (format) {
-    case "bold":
-      return wrap("**", "**", "bold text");
-    case "italic":
-      return wrap("_", "_", "italic text");
-    case "code":
-      return selected.includes("\n") ? wrap("```\n", "\n```", "code") : wrap("`", "`", "code");
-    case "link":
-      return wrap("[", "](https://)", "link text");
-    case "list": {
-      const lineStart = start === 0 ? 0 : value.lastIndexOf("\n", start - 1) + 1;
-      const block = value.slice(lineStart, end);
-      const listed = block.replace(/^/gm, "- ");
-      return {
-        value: value.slice(0, lineStart) + listed + value.slice(end),
-        start: start + 2,
-        end: end + listed.length - block.length,
-      };
-    }
-  }
-}
-
-const tools: { format: Format; label: string; icon: LucideIcon }[] = [
-  { format: "bold", label: "Bold", icon: Bold },
-  { format: "italic", label: "Italic", icon: Italic },
-  { format: "code", label: "Code", icon: Code },
-  { format: "list", label: "Bulleted list", icon: List },
-  { format: "link", label: "Link", icon: Link2 },
+const extensions = [
+  // Underline has no Markdown form, so it is not offered.
+  StarterKit.configure({ underline: false, link: { openOnClick: false } }),
+  TableKit,
+  TaskList,
+  TaskItem,
+  Markdown,
 ];
 
-const tabClasses = cn(
-  "min-h-12 min-w-12 rounded-control px-3 text-body-sm text-content-secondary hover:bg-overlay-hover aria-selected:bg-tint-primary aria-selected:font-semibold aria-selected:text-primary-600",
-  focusRing,
-);
+type Tool = {
+  name: string;
+  label: string;
+  icon: LucideIcon;
+  run?: (editor: Editor) => void;
+};
+
+const tools: Tool[] = [
+  { name: "bold", label: "Bold", icon: Bold, run: (e) => e.chain().focus().toggleBold().run() },
+  {
+    name: "italic",
+    label: "Italic",
+    icon: Italic,
+    run: (e) => e.chain().focus().toggleItalic().run(),
+  },
+  { name: "code", label: "Code", icon: Code, run: (e) => e.chain().focus().toggleCode().run() },
+  {
+    name: "codeBlock",
+    label: "Code block",
+    icon: SquareCode,
+    run: (e) => e.chain().focus().toggleCodeBlock().run(),
+  },
+  {
+    name: "bulletList",
+    label: "Bulleted list",
+    icon: List,
+    run: (e) => e.chain().focus().toggleBulletList().run(),
+  },
+  {
+    name: "orderedList",
+    label: "Numbered list",
+    icon: ListOrdered,
+    run: (e) => e.chain().focus().toggleOrderedList().run(),
+  },
+  // Opens the address box instead of running at once.
+  { name: "link", label: "Link", icon: Link2 },
+];
+
+/** Asks for the address of a link, in place of a browser prompt. */
+function LinkBox({ editor, onDone }: { editor: Editor; onDone: () => void }) {
+  const [url, setUrl] = useState<string>(editor.getAttributes("link").href ?? "");
+
+  const inputRef = useRef<HTMLInputElement>(null);
+  useEffect(() => inputRef.current?.focus(), []);
+
+  function apply() {
+    const trimmed = url.trim();
+    if (!trimmed) return;
+    const href = /^(https?:|mailto:)/i.test(trimmed) ? trimmed : `https://${trimmed}`;
+    const chain = editor.chain().focus();
+    if (editor.state.selection.empty && !editor.isActive("link")) {
+      chain.insertContent({ type: "text", text: href, marks: [{ type: "link", attrs: { href } }] });
+    } else {
+      chain.extendMarkRange("link").setLink({ href });
+    }
+    chain.run();
+    onDone();
+  }
+
+  return (
+    <div className="flex flex-wrap items-end gap-2">
+      <TextField
+        label="Web address"
+        type="url"
+        ref={inputRef}
+        value={url}
+        onChange={(event) => setUrl(event.target.value)}
+        onKeyDown={(event) => {
+          // Enter must add the link, not submit the post.
+          if (event.key === "Enter") {
+            event.preventDefault();
+            apply();
+          }
+          if (event.key === "Escape") onDone();
+        }}
+      />
+      <Button variant="secondary" onClick={apply}>
+        Add link
+      </Button>
+      {editor.isActive("link") && (
+        <Button
+          variant="ghost"
+          onClick={() => {
+            editor.chain().focus().extendMarkRange("link").unsetLink().run();
+            onDone();
+          }}
+        >
+          Remove link
+        </Button>
+      )}
+    </div>
+  );
+}
 
 export type MarkdownEditorProps = FieldProps & {
   value: string;
@@ -68,11 +138,10 @@ export type MarkdownEditorProps = FieldProps & {
   id?: string;
   required?: boolean;
   disabled?: boolean;
-  placeholder?: string;
   limit?: number;
-  rows?: number;
 };
 
+/** A rich text box: formatting shows as you type, and the value stays Markdown. */
 export function MarkdownEditor({
   value,
   onChange,
@@ -83,89 +152,90 @@ export function MarkdownEditor({
   id,
   required,
   disabled,
-  placeholder,
   limit = POST_BODY_MAX_LENGTH,
-  rows = 8,
 }: MarkdownEditorProps) {
-  const [tab, setTab] = useState("write");
-  const textareaRef = useRef<HTMLTextAreaElement>(null);
+  const [linking, setLinking] = useState(false);
   const { controlId, hintId, errorId, describedBy } = useFieldIds(id, { hint, error });
   const countId = `${controlId}-count`;
+  const labelId = `${controlId}-label`;
   const invalid = Boolean(error) || value.length > limit;
+  // What the editor last reported, to tell an outside change (such as a reset) from typing.
+  const reported = useRef(value);
 
-  function format(kind: Format) {
-    const textarea = textareaRef.current;
-    if (!textarea) return;
-    const next = applyFormat(value, textarea.selectionStart, textarea.selectionEnd, kind);
-    onChange(next.value);
-    // Restore the selection after React has written the new value.
-    requestAnimationFrame(() => {
-      textarea.focus();
-      textarea.setSelectionRange(next.start, next.end);
+  const editor = useEditor({
+    extensions,
+    content: toEditorMarkdown(value),
+    contentType: "markdown",
+    immediatelyRender: false,
+    injectCSS: false,
+    editable: !disabled,
+    editorProps: {
+      attributes: {
+        id: controlId,
+        role: "textbox",
+        "aria-multiline": "true",
+        "aria-labelledby": labelId,
+        "aria-describedby": describedBy(countId) ?? "",
+        "aria-invalid": String(invalid),
+        "aria-required": String(Boolean(required)),
+        class: cn(
+          controlClasses,
+          "rich-text min-h-touch py-3",
+          focusRing,
+          invalid && invalidClasses,
+        ),
+      },
+    },
+    onUpdate: ({ editor: current }) => {
+      const next = current.isEmpty ? "" : fromEditorMarkdown(current.getMarkdown());
+      reported.current = next;
+      onChange(next);
+    },
+    onBlur,
+  });
+
+  useEffect(() => {
+    if (!editor || value === reported.current) return;
+    reported.current = value;
+    editor.commands.setContent(toEditorMarkdown(value), {
+      contentType: "markdown",
+      emitUpdate: false,
     });
-  }
+  }, [editor, value]);
+
+  const active = useEditorState({
+    editor,
+    selector: ({ editor: current }) =>
+      tools.filter((tool) => current?.isActive(tool.name)).map((tool) => tool.name),
+  });
 
   return (
-    <FieldShell {...{ controlId, hintId, errorId, label, hint, error, required }}>
-      <Tabs.Root value={tab} onValueChange={setTab} className="flex flex-col gap-2">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <Tabs.List aria-label={`${label}: write or preview`} className="flex gap-1">
-            <Tabs.Trigger value="write" className={tabClasses}>
-              Write
-            </Tabs.Trigger>
-            <Tabs.Trigger value="preview" className={tabClasses}>
-              Preview
-            </Tabs.Trigger>
-          </Tabs.List>
-          {tab === "write" && (
-            <Toolbar.Root aria-label="Formatting" className="flex flex-wrap gap-1">
-              {tools.map(({ format: kind, label: name, icon: Icon }) => (
-                <Toolbar.Button
-                  key={kind}
-                  type="button"
-                  aria-label={name}
-                  title={name}
-                  disabled={disabled}
-                  onClick={() => format(kind)}
-                  className={cn(
-                    "inline-flex size-12 items-center justify-center rounded-control hover:bg-overlay-hover disabled:opacity-50",
-                    focusRing,
-                  )}
-                >
-                  <Icon aria-hidden="true" className="size-4" />
-                </Toolbar.Button>
-              ))}
-            </Toolbar.Root>
-          )}
-        </div>
-        {/* Kept mounted so the label always points at the textarea. */}
-        <Tabs.Content value="write" forceMount hidden={tab !== "write"}>
-          <textarea
-            ref={textareaRef}
-            id={controlId}
-            value={value}
-            rows={rows}
-            required={required}
-            disabled={disabled}
-            placeholder={placeholder}
-            aria-invalid={invalid || undefined}
-            aria-describedby={describedBy(countId)}
-            onChange={(event) => onChange(event.target.value)}
-            onBlur={onBlur}
-            className={cn(controlClasses, "py-3", focusRing, invalid && invalidClasses)}
-          />
-        </Tabs.Content>
-        <Tabs.Content
-          value="preview"
-          className={cn("rounded-input border border-border-divider bg-surface p-3", focusRing)}
-        >
-          {value.trim() ? (
-            <Markdown>{value}</Markdown>
-          ) : (
-            <p className="text-content-secondary">Nothing to preview yet.</p>
-          )}
-        </Tabs.Content>
-      </Tabs.Root>
+    <FieldShell
+      {...{ controlId, hintId, errorId, label, hint, error, required }}
+      labelId={labelId}
+      onLabelClick={() => editor?.commands.focus()}
+    >
+      <Toolbar.Root aria-label="Formatting" className="flex flex-wrap md:gap-1">
+        {tools.map(({ name, label: title, icon: Icon, run }) => (
+          <Toolbar.Button
+            key={name}
+            type="button"
+            aria-label={title}
+            title={title}
+            aria-pressed={active?.includes(name) ?? false}
+            disabled={disabled || !editor}
+            onClick={() => (run ? run(editor!) : setLinking((open) => !open))}
+            className={cn(
+              "inline-flex min-h-touch min-w-touch items-center justify-center rounded-control border border-transparent hover:bg-overlay-hover disabled:opacity-50 aria-pressed:border-primary-600 aria-pressed:bg-tint-primary aria-pressed:text-primary-600",
+              focusRing,
+            )}
+          >
+            <Icon aria-hidden="true" className="size-4" />
+          </Toolbar.Button>
+        ))}
+      </Toolbar.Root>
+      {linking && editor && <LinkBox editor={editor} onDone={() => setLinking(false)} />}
+      <EditorContent editor={editor} />
       <CharacterCount id={countId} length={value.length} limit={limit} />
     </FieldShell>
   );
