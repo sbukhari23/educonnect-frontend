@@ -1,11 +1,15 @@
 /** Security headers for every route. Pure function so it can be unit-tested. */
 export function securityHeaders(opts: { dev: boolean }): { key: string; value: string }[] {
+  // Signed preview links for uploaded files point at the backend's Supabase Storage.
+  const storage = "https://*.supabase.co";
   const csp = [
     "default-src 'self'",
     // Next.js inlines hydration scripts; a nonce-based policy needs a proxy and can replace this later.
     `script-src 'self' 'unsafe-inline'${opts.dev ? " 'unsafe-eval'" : ""}`,
     "style-src 'self' 'unsafe-inline'",
-    "img-src 'self' data: blob:",
+    `img-src 'self' data: blob: ${storage}`,
+    `media-src 'self' blob: ${storage}`,
+    `frame-src 'self' blob: ${storage}`,
     "font-src 'self'",
     `connect-src 'self'${opts.dev ? " ws:" : ""}`,
     "worker-src 'self' blob:",

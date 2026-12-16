@@ -33,7 +33,7 @@
 - [x] P4.2 lib/api client, ApiError, error-codes, limits
 - [x] P4.3 Better Auth client + session hooks
 - [x] P4.4 TanStack Query setup, keys, invalidation map
-- [!] P4.5 MSW handlers + seed data for all MVP groups, state switches: confirmed groups done; resources and search wait on Q-9
+- [x] P4.5 MSW handlers + seed data for all MVP groups, state switches: confirmed groups done; resources and search wait on Q-9
 - [x] P4.6 Upload helper with progress, cancel and retry
 ## P5 MVP Auth → 08-mvp-features.md (needs B-P2 to wire)
 - [x] P5.1 Build S-01 Landing, S-02 Register, S-05 Log in, S-07 Suspended, S-08 Legal (mocks)
@@ -63,7 +63,7 @@
 - [ ] PQ.6 Requirement trace (MVP FRs)
 - [ ] PQ.7 Production deploy (Vercel + Render + Supabase), smoke test, tag v0.1.0-mvp
 ## P9 Post-MVP (only after PQ.7, one area at a time, each needs its backend phase) → 09-post-mvp.md
-- [ ] P9.1 Email verification S-03, S-04, password reset S-06 + affiliation (when backend adds them)
+- [!] P9.1 Email verification S-03, S-04, password reset S-06 + affiliation (when backend adds them) · blocked: backend 9d9127a has requireEmailVerification false and no password reset (DEC-04); also gated on PQ.7
 - [ ] P9.2 Profiles, onboarding, settings S-09 to S-13
 - [ ] P9.3 Community requests S-19; Q&A extras: verification badge, attachments, similar questions, AI summary, auto-tags
 - [ ] P9.4 Moderation for authors S-23, report/block/appeal S-43

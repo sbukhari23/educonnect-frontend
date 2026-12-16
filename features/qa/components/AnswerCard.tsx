@@ -1,5 +1,6 @@
 "use client";
 
+import { CircleCheck } from "lucide-react";
 import { useState } from "react";
 
 import { Button } from "@/components/ui/Button";
@@ -10,11 +11,13 @@ import { useToast } from "@/components/ui/Toast";
 import { VoteControl } from "@/components/ui/VoteControl";
 import { userMessage } from "@/lib/api/errors";
 import type { Answer } from "@/lib/api/types";
+import { cn } from "@/lib/cn";
 
 import { useAcceptAnswer, useDeleteAnswer, useEditAnswer, useVote } from "../api";
 import { Comments } from "./Comments";
 import { PostActions } from "./PostActions";
 import { PostEditor } from "./PostEditor";
+import { PostKind } from "./PostKind";
 import { PostMeta } from "./PostMeta";
 import { useThreadView } from "./ThreadContext";
 
@@ -39,7 +42,11 @@ export function AnswerCard({ answer }: { answer: Answer }) {
       : undefined;
 
   return (
-    <Card as="li" id={`answer-${answer.id}`} className="flex gap-4">
+    <Card
+      as="li"
+      id={`answer-${answer.id}`}
+      className={cn("flex gap-4", answer.isAccepted && "border-2 border-success")}
+    >
       <VoteControl
         score={answer.voteScore}
         vote={answer.userVote ?? 0}
@@ -49,7 +56,28 @@ export function AnswerCard({ answer }: { answer: Answer }) {
         }
       />
       <div className="flex min-w-0 flex-1 flex-col gap-3">
-        {answer.isAccepted && <StatusChip status="accepted" />}
+        <div className="flex items-start justify-between gap-2">
+          <div className="flex min-h-touch flex-wrap items-center gap-2">
+            <PostKind kind="answer" />
+            {answer.isAccepted && (
+              <StatusChip status="accepted" size="lg" className="bg-tint-success" />
+            )}
+          </div>
+          {own && !editing && (
+            <PostActions
+              subject="answer"
+              onEdit={locked ? undefined : () => setEditing(true)}
+              onDelete={async () => {
+                try {
+                  await remove.mutateAsync(answer.id);
+                } catch (error) {
+                  fail("Could not delete")(error);
+                }
+              }}
+              deleteDescription="The answer and its comments will no longer be shown. This cannot be undone."
+            />
+          )}
+        </div>
         {editing ? (
           <PostEditor
             label="Edit your answer"
@@ -65,13 +93,14 @@ export function AnswerCard({ answer }: { answer: Answer }) {
           <>
             <Markdown>{answer.body}</Markdown>
             <PostMeta
+              verb="answered"
               author={answer.author}
               createdAt={answer.createdAt}
               isEdited={answer.isEdited}
               suffix={own ? "you" : undefined}
             />
-            <div className="flex flex-wrap items-center gap-2">
-              {isQuestionAuthor && !locked && (
+            {isQuestionAuthor && !locked && (
+              <div>
                 <Button
                   variant="secondary"
                   loading={accept.isPending}
@@ -81,24 +110,11 @@ export function AnswerCard({ answer }: { answer: Answer }) {
                     })
                   }
                 >
+                  <CircleCheck aria-hidden="true" className="size-4" />
                   {answer.isAccepted ? "Remove accepted mark" : "Accept this answer"}
                 </Button>
-              )}
-              {own && (
-                <PostActions
-                  subject="answer"
-                  onEdit={locked ? undefined : () => setEditing(true)}
-                  onDelete={async () => {
-                    try {
-                      await remove.mutateAsync(answer.id);
-                    } catch (error) {
-                      fail("Could not delete")(error);
-                    }
-                  }}
-                  deleteDescription="The answer and its comments will no longer be shown. This cannot be undone."
-                />
-              )}
-            </div>
+              </div>
+            )}
           </>
         )}
         <Comments comments={answer.comments} answerId={answer.id} />

@@ -48,3 +48,10 @@ Old plan files to delete (P0.11): docs/plan/03-scaffold.md 04-ui-kit.md 05-shell
 2026-12-15 · P8.3 Resource detail: preview, download with fresh link, edit/delete own (mocks) · next P8.4 · human: none
 2026-12-15 · P8.4 Search: AI-ranked and keyword modes, filters, no-results ask prompt (mocks) · next P9.1 · human: none
 - 2026-12-15 · Synced search to backend 9d9127a (real contract, Q-7 answered); resources hidden against real backend behind features.resources; no database here, so live wiring (P5.2, P6.3, P7.4, P8.6) still needs Postgres + pgvector
+2026-12-15 · P9.1 checked, blocked (backend has no email verification or reset) · next live wiring P5.2/P6.3/P7.4/P8.6 or PQ.1 (need Postgres + pgvector) · human: ask Hassan to enable verification/reset, or pick another task
+- 2026-12-16 · Resources synced to backend 7888189 (mocks, tests pass); UI feedback phase 1 of 5 · next phase 2 navigation · human: none
+- 2026-12-16 · UI feedback phase 2 of 5: My courses page with filter, Back buttons (185 unit, 60 e2e pass) · next phase 3 shadcn/ui + Google Sans · human: none
+- 2026-12-16 · Added admin Unarchive (mocks only) · next phase 3 shadcn/ui + Google Sans · human: ask Hassan for PATCH /admin/communities/:id/unarchive
+- 2026-12-16 · UI feedback phase 3 of 5: Google Sans, shadcn styling (186 unit, 60 e2e pass) · next phase 4 posts · human: none
+- 2026-12-16 · UI feedback phase 4 of 5: post labels, comment indent, three-dot menus, new-tab links · next phase 5 WYSIWYG editor · human: none
+- 2026-12-16 · UI feedback phase 5 of 5: rich text editor (190 unit, 67 e2e pass) · next test checklist for Hassan · human: none

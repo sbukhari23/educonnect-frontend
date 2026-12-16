@@ -108,8 +108,7 @@ export const threadStateSchema = z.object({
   threadState: z.enum(["open", "closed", "locked"]),
 }) satisfies z.ZodType<T.ThreadStateResult>;
 
-// PROVISIONAL (Q-9): see the note in types.ts.
-const resourceKind = z.enum(["pdf", "document", "slides", "text", "image", "video"]);
+const resourceFileType = z.enum(["pdf", "docx", "pptx", "txt", "png", "jpeg", "mp4"]);
 
 export const resourceSchema = z.object({
   id: z.string(),
@@ -119,15 +118,19 @@ export const resourceSchema = z.object({
   status: z.enum(["awaiting_file", "published"]),
   file: z
     .object({
-      name: z.string(),
+      id: z.string(),
+      originalName: z.string(),
       mimeType: z.string(),
+      fileType: resourceFileType,
       sizeBytes: z.number(),
-      kind: resourceKind,
+      sha256: z.string(),
+      createdAt: z.string(),
     })
     .nullable(),
-  uploader: authorSchema,
+  author: authorSchema,
   createdAt: z.string(),
   editedAt: z.string().nullable(),
+  isEdited: z.boolean(),
 }) satisfies z.ZodType<T.Resource>;
 
 export const resourceUrlSchema = z.object({

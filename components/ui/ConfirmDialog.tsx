@@ -1,14 +1,19 @@
 "use client";
 
 import { AlertDialog } from "radix-ui";
-import { type ReactElement, type ReactNode, useState } from "react";
+import { type ReactElement, type ReactNode, type RefObject, useState } from "react";
 
 import { Button } from "./Button";
 import { dialogClasses, scrimClasses } from "./Dialog";
 import { InlineAlert } from "./InlineAlert";
 
 export type ConfirmDialogProps = {
-  trigger: ReactElement;
+  trigger?: ReactElement;
+  /** Controls the dialog from outside, such as from a menu item. */
+  open?: boolean;
+  onOpenChange?: (open: boolean) => void;
+  /** Where focus goes on close when there is no trigger. */
+  returnFocusRef?: RefObject<HTMLElement | null>;
   /** Name the object and the action, e.g. "Leave CS-212?". */
   title: string;
   /** Say what happens next. */
@@ -22,6 +27,9 @@ export type ConfirmDialogProps = {
 
 export function ConfirmDialog({
   trigger,
+  open: controlledOpen,
+  onOpenChange,
+  returnFocusRef,
   title,
   description,
   confirmLabel,
@@ -29,7 +37,12 @@ export function ConfirmDialog({
   destructive = true,
   onConfirm,
 }: ConfirmDialogProps) {
-  const [open, setOpen] = useState(false);
+  const [ownOpen, setOwnOpen] = useState(false);
+  const open = controlledOpen ?? ownOpen;
+  const setOpen = (next: boolean) => {
+    setOwnOpen(next);
+    onOpenChange?.(next);
+  };
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string>();
 
@@ -54,10 +67,17 @@ export function ConfirmDialog({
 
   return (
     <AlertDialog.Root open={open} onOpenChange={handleOpenChange}>
-      <AlertDialog.Trigger asChild>{trigger}</AlertDialog.Trigger>
+      {trigger && <AlertDialog.Trigger asChild>{trigger}</AlertDialog.Trigger>}
       <AlertDialog.Portal>
         <AlertDialog.Overlay className={scrimClasses} />
-        <AlertDialog.Content className={dialogClasses}>
+        <AlertDialog.Content
+          className={dialogClasses}
+          onCloseAutoFocus={(event) => {
+            if (!returnFocusRef) return;
+            event.preventDefault();
+            returnFocusRef.current?.focus();
+          }}
+        >
           <AlertDialog.Title className="text-h2">{title}</AlertDialog.Title>
           <AlertDialog.Description className="text-body">{description}</AlertDialog.Description>
           {error && <InlineAlert tone="danger">{error}</InlineAlert>}

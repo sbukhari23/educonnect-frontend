@@ -9,8 +9,9 @@ import { cn } from "@/lib/cn";
 import { routes } from "@/lib/routes";
 
 import { Link } from "../ui/Link";
+import { focusRing } from "../ui/styles";
 import { homeItem, visibleItems } from "./navigation";
-import { navItemClasses, NavLink } from "./NavLink";
+import { NavLink } from "./NavLink";
 
 export type Course = { code: string; name: string };
 
@@ -41,24 +42,29 @@ export function MainNav({ role, courses, layout, onNavigate }: MainNavProps) {
         />
       </li>
       <li>
-        <button
-          type="button"
-          aria-expanded={open}
-          aria-controls={listId}
-          onClick={() => setOpen(!open)}
-          className={navItemClasses(inCourse, layout)}
-        >
-          <BookOpen aria-hidden="true" className="size-6 shrink-0" />
-          <span>My courses</span>
-          <ChevronDown
-            aria-hidden="true"
-            className={cn(
-              "size-4 lg:ml-auto",
-              layout === "rail" && "hidden lg:block",
-              !open && "-rotate-90",
-            )}
+        <div className={cn("flex items-center", layout === "rail" && "flex-col lg:flex-row")}>
+          <NavLink
+            href={routes.myCourses}
+            label="My courses"
+            icon={BookOpen}
+            layout={layout}
+            current={inCourse || within(routes.myCourses)}
+            onClick={onNavigate}
           />
-        </button>
+          <button
+            type="button"
+            aria-label="Show course list"
+            aria-expanded={open}
+            aria-controls={listId}
+            onClick={() => setOpen(!open)}
+            className={cn(
+              "flex min-h-12 min-w-12 shrink-0 items-center justify-center rounded-control hover:bg-overlay-hover",
+              focusRing,
+            )}
+          >
+            <ChevronDown aria-hidden="true" className={cn("size-4", !open && "-rotate-90")} />
+          </button>
+        </div>
         <ul id={listId} hidden={!open}>
           {courses.length === 0 && (
             <li className="px-3 py-2 text-caption text-content-secondary">No courses yet</li>
@@ -77,7 +83,7 @@ export function MainNav({ role, courses, layout, onNavigate }: MainNavProps) {
                     within(href) && "font-semibold text-primary-600",
                   )}
                 >
-                  {course.code}
+                  <span className="whitespace-nowrap">{course.code}</span>
                   <span className={cn("truncate", layout === "rail" && "hidden lg:inline")}>
                     {course.name}
                   </span>

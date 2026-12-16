@@ -9,7 +9,6 @@ import { resourceSchema, resourceUrlSchema } from "@/lib/api/schemas";
 import type { ListResourcesQuery, ResourceBody } from "@/lib/api/types";
 import { uploadFile } from "@/lib/api/upload";
 
-// PROVISIONAL (Q-9): paths and field names follow the backend's plan, not a built API.
 export const RESOURCE_FILE_FIELD = "file";
 
 export function useResources(communityId: string, query: ListResourcesQuery = {}) {
@@ -74,8 +73,8 @@ export function useDeleteResource(communityId: string, id: string) {
   });
 }
 
-export const fetchResourceUrl = (id: string, disposition: "inline" | "attachment") =>
-  api.get(`/resources/${id}/url`, { query: { disposition }, schema: resourceUrlSchema });
+export const fetchResourceUrl = (id: string, disposition: "preview" | "download") =>
+  api.get(`/resources/${id}/${disposition}`, { schema: resourceUrlSchema });
 
 const EXPIRY_MARGIN_MS = 30_000;
 const MIN_REFRESH_MS = 5_000;
@@ -84,7 +83,7 @@ const MIN_REFRESH_MS = 5_000;
 export function useResourceUrl(id: string, enabled: boolean) {
   return useQuery({
     queryKey: keys.resources.url(id),
-    queryFn: () => fetchResourceUrl(id, "inline"),
+    queryFn: () => fetchResourceUrl(id, "preview"),
     enabled,
     staleTime: 0,
     gcTime: 0,

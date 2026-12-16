@@ -1,6 +1,7 @@
 import { defineConfig, devices } from "@playwright/test";
 
-const PORT = 3000;
+// Set E2E_PORT when a dev server already holds 3000, or the tests would run against it.
+const PORT = Number(process.env.E2E_PORT ?? 3000);
 const baseURL = process.env.E2E_BASE_URL ?? `http://localhost:${PORT}`;
 const live = process.env.E2E_LIVE === "1";
 

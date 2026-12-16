@@ -23,12 +23,7 @@ export function DomainDemo() {
           disabledReason="You cannot vote on your own answer."
         />
       </div>
-      <MarkdownEditor
-        label="Your answer"
-        value={body}
-        onChange={setBody}
-        placeholder="Write your answer. Code blocks are supported."
-      />
+      <MarkdownEditor label="Your answer" value={body} onChange={setBody} />
       <FileDropzone label="File" file={file} onFileChange={setFile} />
       <FileDropzone label="Uploading" file={null} onFileChange={() => {}} progress={40} />
       <FileDropzone

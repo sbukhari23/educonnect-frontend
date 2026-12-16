@@ -17,7 +17,6 @@ import { Select } from "@/components/ui/Select";
 import { TextField } from "@/components/ui/TextField";
 import { useMyCommunities } from "@/features/communities/api";
 import type { MyCommunitySummary, SearchResult, SearchType } from "@/lib/api/types";
-import { features } from "@/lib/features";
 import { SEARCH_TEXT_MAX_LENGTH, SEARCH_TEXT_MIN_LENGTH } from "@/lib/limits";
 import { routes } from "@/lib/routes";
 import { useQueryParams } from "@/lib/useQueryParams";
@@ -32,12 +31,10 @@ const typeInfo = {
   resource: { label: "Resource", icon: FileText },
 } as const;
 
-const typeOptions = (Object.keys(typeInfo) as SearchType[])
-  .filter((value) => value !== "resource" || features.resources)
-  .map((value) => ({
-    value,
-    label: `${typeInfo[value].label}s`,
-  }));
+const typeOptions = (Object.keys(typeInfo) as SearchType[]).map((value) => ({
+  value,
+  label: `${typeInfo[value].label}s`,
+}));
 
 function hrefOf(result: SearchResult) {
   const code = result.community.code;

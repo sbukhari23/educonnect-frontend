@@ -1,10 +1,10 @@
 "use client";
 
+import { CircleSlash, Lock, LockOpen, RotateCcw } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 
-import { Button } from "@/components/ui/Button";
-import { ConfirmDialog } from "@/components/ui/ConfirmDialog";
+import { Card } from "@/components/ui/Card";
 import { Markdown } from "@/components/ui/Markdown";
 import { StatusChip } from "@/components/ui/StatusChip";
 import { useToast } from "@/components/ui/Toast";
@@ -13,13 +13,14 @@ import { routes } from "@/lib/routes";
 
 import { useDeleteQuestion, useEditQuestion, useSetThreadState } from "../api";
 import { Comments } from "./Comments";
-import { PostActions } from "./PostActions";
+import { type PostAction, PostActions } from "./PostActions";
 import { PostEditor } from "./PostEditor";
+import { PostKind } from "./PostKind";
 import { PostMeta } from "./PostMeta";
 import { useThreadView } from "./ThreadContext";
 
 /** Close, reopen, lock and unlock. Authors may close and reopen; administrators may also lock. */
-function StateControls() {
+function useStateActions(): PostAction[] {
   const { community, thread, user, locked } = useThreadView();
   const setState = useSetThreadState(community.id, thread.id);
   const toast = useToast();
@@ -39,48 +40,46 @@ function StateControls() {
   };
 
   if (locked) {
-    return isAdmin ? (
-      <Button
-        variant="ghost"
-        loading={setState.isPending}
-        onClick={change("open", "Thread unlocked")}
-      >
-        Unlock thread
-      </Button>
-    ) : null;
+    return isAdmin
+      ? [{ label: "Unlock thread", icon: LockOpen, onSelect: change("open", "Thread unlocked") }]
+      : [];
   }
-  return (
-    <>
-      {(isAuthor || isAdmin) &&
-        (thread.threadState === "open" ? (
-          <ConfirmDialog
-            trigger={<Button variant="ghost">Close question</Button>}
-            title="Close this question?"
-            description="People can no longer post answers. You can reopen it later."
-            confirmLabel="Close question"
-            destructive={false}
-            onConfirm={change("closed", "Question closed")}
-          />
-        ) : (
-          <Button
-            variant="ghost"
-            loading={setState.isPending}
-            onClick={change("open", "Question reopened")}
-          >
-            Reopen question
-          </Button>
-        ))}
-      {isAdmin && (
-        <ConfirmDialog
-          trigger={<Button variant="ghost">Lock thread</Button>}
-          title="Lock this thread?"
-          description="No one can add or change anything in it. Only an administrator can unlock it."
-          confirmLabel="Lock thread"
-          onConfirm={change("locked", "Thread locked")}
-        />
-      )}
-    </>
-  );
+  const actions: PostAction[] = [];
+  if (isAuthor || isAdmin) {
+    actions.push(
+      thread.threadState === "open"
+        ? {
+            label: "Close question",
+            icon: CircleSlash,
+            confirm: {
+              title: "Close this question?",
+              description: "People can no longer post answers. You can reopen it later.",
+              confirmLabel: "Close question",
+              destructive: false,
+              onConfirm: change("closed", "Question closed"),
+            },
+          }
+        : {
+            label: "Reopen question",
+            icon: RotateCcw,
+            onSelect: change("open", "Question reopened"),
+          },
+    );
+  }
+  if (isAdmin) {
+    actions.push({
+      label: "Lock thread",
+      icon: Lock,
+      confirm: {
+        title: "Lock this thread?",
+        description:
+          "No one can add or change anything in it. Only an administrator can unlock it.",
+        confirmLabel: "Lock thread",
+        onConfirm: change("locked", "Thread locked"),
+      },
+    });
+  }
+  return actions;
 }
 
 export function QuestionCard() {
@@ -91,6 +90,7 @@ export function QuestionCard() {
   const remove = useDeleteQuestion(community.id, thread.id);
   const [editing, setEditing] = useState(false);
   const own = thread.author.id === user.id;
+  const stateActions = useStateActions();
 
   return (
     <article className="flex flex-col gap-3">
@@ -109,41 +109,47 @@ export function QuestionCard() {
       ) : (
         <>
           <h1 className="text-h1">{thread.title}</h1>
-          <PostMeta
-            author={thread.author}
-            createdAt={thread.createdAt}
-            isEdited={thread.isEdited}
-            suffix={own ? "you" : undefined}
-          />
-          {thread.threadState !== "open" && (
-            <div>
-              <StatusChip status={thread.threadState} />
+          <Card className="flex flex-col gap-3 border-l-4 border-l-primary">
+            <div className="flex items-start justify-between gap-2">
+              <div className="flex min-h-touch flex-wrap items-center gap-2">
+                <PostKind kind="question" />
+                {thread.threadState !== "open" && (
+                  <StatusChip status={thread.threadState} size="lg" />
+                )}
+              </div>
+              <PostActions
+                subject="question"
+                onEdit={own && !locked ? () => setEditing(true) : undefined}
+                onDelete={
+                  own
+                    ? async () => {
+                        try {
+                          await remove.mutateAsync();
+                          toast({ title: "Question deleted", tone: "success" });
+                          router.replace(routes.community(community.code));
+                        } catch (error) {
+                          toast({
+                            title: "Could not delete",
+                            description: userMessage(error),
+                            tone: "danger",
+                          });
+                        }
+                      }
+                    : undefined
+                }
+                deleteDescription="The question and its answers will no longer be shown. This cannot be undone."
+                extra={stateActions}
+              />
             </div>
-          )}
-          <Markdown>{thread.body}</Markdown>
-          <PostActions
-            subject="question"
-            onEdit={own && !locked ? () => setEditing(true) : undefined}
-            onDelete={
-              own
-                ? async () => {
-                    try {
-                      await remove.mutateAsync();
-                      toast({ title: "Question deleted", tone: "success" });
-                      router.replace(routes.community(community.code));
-                    } catch (error) {
-                      toast({
-                        title: "Could not delete",
-                        description: userMessage(error),
-                        tone: "danger",
-                      });
-                    }
-                  }
-                : undefined
-            }
-            deleteDescription="The question and its answers will no longer be shown. This cannot be undone."
-            extra={<StateControls />}
-          />
+            <Markdown>{thread.body}</Markdown>
+            <PostMeta
+              verb="asked"
+              author={thread.author}
+              createdAt={thread.createdAt}
+              isEdited={thread.isEdited}
+              suffix={own ? "you" : undefined}
+            />
+          </Card>
         </>
       )}
       <Comments comments={thread.comments} />

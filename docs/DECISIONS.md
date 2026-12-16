@@ -63,9 +63,19 @@ Format: date · decision · why. Close a C-/Q- line by moving it to Decisions wi
 - C-8 · SRS FR-009 password reset is deferred by the backend (DEC-04); the frontend hides it behind a flag. Waiting for the team to confirm it stays post-MVP
 - C-9 · Security and doc mismatches found in the backend review (role self-escalation, scrypt instead of bcrypt/Argon2, and others): see docs/BACKEND_SYNC_REPORT.md
 
+- 2026-12-16 · Resources synced to backend 7888189 and the features.resources flag removed (MVP); delete is uploader-only as in the backend; CSP allows https://*.supabase.co for previews · Phase 6 exists
+
+- 2026-12-16 · "My courses" nav item opens /my-courses (phone tab too); Browse courses stays in the sidebar and as a button on that page · user request
+
+- 2026-12-16 · Admin Unarchive button on mock data only; ask Hassan for the unarchive route and add it to the SRS (FR-024) · user request
+
+- 2026-12-16 · Font is Google Sans; shadcn/ui adopted as styling and tokens inside our existing components (same APIs); 44px minimum targets kept · user request
+- 2026-12-16 · Added remark-gfm so pasted addresses become links; all post links open in a new tab; edit, delete and thread controls sit in a three-dot menu · user request
+- 2026-12-16 · Answer and question editor is Tiptap with live formatting; storage stays Markdown so the backend is unchanged; Write/Preview tabs removed; comments keep the plain box · user request
+
 ## Open questions
 - Q-2 · Backend URL on Render for BACKEND_ORIGIN (still TBD in backend setup.md; local is http://localhost:4000)
 - Q-3 · CORS_ORIGIN is a single origin and is the only trusted origin: how will Vercel preview URLs be allowed?
 - Q-7 (ANSWERED 9d9127a: mode, fallbackReason, notice and aiQuota are in `data`) · Search response must say which mode ran (semantic or keyword) and why (AI unavailable or quota used), ideally with remaining quota
 - Q-8 · Can auth errors carry stable codes (lockout, suspended) and the remaining lockout time? Today only the HTTP status and English message
-- Q-9 · Resource route paths and the resource and search response shapes are not defined by the backend. Needed before resource and search mocks (P4.5) and screens (P8)
+- Q-9 (ANSWERED 7888189: resource routes and shapes built; see CONTRACT.md) · Resource routes and response shapes

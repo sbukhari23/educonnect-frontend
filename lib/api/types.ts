@@ -110,9 +110,8 @@ export type AcceptedAnswer = { questionId: string; answerId: string; acceptedAt:
 export type ThreadStateResult = { id: string; threadState: ThreadState };
 export type ListQuestionsQuery = PageQuery & { sort?: QuestionSort; unanswered?: boolean };
 
-// PROVISIONAL (Q-9): the backend has not built resources or search yet. These shapes follow its
-// plan (docs/implementation_plan.md, phases 5 and 6) and are expected to change when it does.
-export type ResourceKind = "pdf" | "document" | "slides" | "text" | "image" | "video";
+// CONFIRMED (backend 7888189, Phase 6): /communities/:id/resources and /resources/:id.
+export type ResourceFileType = "pdf" | "docx" | "pptx" | "txt" | "png" | "jpeg" | "mp4";
 export type ResourceStatus = "awaiting_file" | "published";
 
 export type Resource = {
@@ -121,16 +120,25 @@ export type Resource = {
   title: string;
   description: string | null;
   status: ResourceStatus;
-  /** Null until step 2 (the file) is done. */
-  file: { name: string; mimeType: string; sizeBytes: number; kind: ResourceKind } | null;
-  uploader: PostAuthor;
   createdAt: string;
   editedAt: string | null;
+  isEdited: boolean;
+  author: PostAuthor;
+  /** Null until step 2 (the file) is done. */
+  file: {
+    id: string;
+    originalName: string;
+    mimeType: string;
+    fileType: ResourceFileType;
+    sizeBytes: number;
+    sha256: string;
+    createdAt: string;
+  } | null;
 };
 
 export type ResourceBody = { title: string; description?: string | null };
 export type ResourceUrl = { url: string; expiresAt: string };
-export type ListResourcesQuery = PageQuery & { kind?: ResourceKind };
+export type ListResourcesQuery = PageQuery & { type?: ResourceFileType };
 
 // CONFIRMED (backend d80a7db..origin/main, Phase 5): GET /search.
 export type SearchType = "question" | "answer" | "resource";

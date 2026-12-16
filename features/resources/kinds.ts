@@ -1,17 +1,18 @@
 import { File, FileImage, FileText, type LucideIcon, Presentation, Video } from "lucide-react";
 
-import type { ResourceKind } from "@/lib/api/types";
+import type { ResourceFileType } from "@/lib/api/types";
 
-export const resourceKinds: Record<ResourceKind, { label: string; icon: LucideIcon }> = {
+export const resourceKinds: Record<ResourceFileType, { label: string; icon: LucideIcon }> = {
   pdf: { label: "PDF", icon: FileText },
-  document: { label: "Word document", icon: FileText },
-  slides: { label: "Slides", icon: Presentation },
-  text: { label: "Text file", icon: File },
-  image: { label: "Image", icon: FileImage },
-  video: { label: "Video", icon: Video },
+  docx: { label: "Word document", icon: FileText },
+  pptx: { label: "Slides", icon: Presentation },
+  txt: { label: "Text file", icon: File },
+  png: { label: "PNG image", icon: FileImage },
+  jpeg: { label: "JPEG image", icon: FileImage },
+  mp4: { label: "Video", icon: Video },
 };
 
-export const kindOptions = (Object.keys(resourceKinds) as ResourceKind[]).map((value) => ({
+export const kindOptions = (Object.keys(resourceKinds) as ResourceFileType[]).map((value) => ({
   value,
   label: resourceKinds[value].label,
 }));

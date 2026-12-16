@@ -56,7 +56,8 @@ describe("workspace shell", () => {
     setup();
     const nav = within(sidebar());
     expect(nav.getByRole("link", { name: /CS-212/ })).toHaveAttribute("aria-current", "page");
-    const toggle = nav.getByRole("button", { name: "My courses" });
+    const toggle = nav.getByRole("button", { name: "Show course list" });
+    expect(nav.getByRole("link", { name: "My courses" })).toHaveAttribute("href", "/my-courses");
     await user.click(toggle);
     expect(toggle).toHaveAttribute("aria-expanded", "false");
     expect(nav.queryByRole("link", { name: /CS-212/ })).not.toBeInTheDocument();

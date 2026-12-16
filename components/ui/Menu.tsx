@@ -32,7 +32,7 @@ export function Menu({ trigger, items, header, align = "end" }: MenuProps) {
           align={align}
           sideOffset={4}
           collisionPadding={16}
-          className="z-50 max-w-xs rounded-control border border-border-divider bg-surface py-1 text-content-primary shadow-lg"
+          className="z-50 min-w-max max-w-xs rounded-md border border-border bg-popover p-1 text-popover-foreground shadow-md"
         >
           {header && (
             <DropdownMenu.Label className="border-b border-border-divider px-4 py-2 text-body-sm">
@@ -45,8 +45,8 @@ export function Menu({ trigger, items, header, align = "end" }: MenuProps) {
               onSelect={onSelect}
               disabled={disabled}
               className={cn(
-                "flex min-h-12 cursor-pointer select-none items-center gap-3 px-4 text-body-sm focus:bg-overlay-pressed focus:outline-none",
-                destructive && "text-danger",
+                "flex min-h-touch cursor-pointer select-none items-center gap-2 rounded-sm px-3 text-body-sm focus:bg-accent focus:outline-none",
+                destructive && "text-destructive",
                 disabled && "cursor-not-allowed opacity-50",
               )}
             >

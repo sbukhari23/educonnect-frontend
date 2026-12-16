@@ -12,7 +12,7 @@ import { Pagination } from "@/components/ui/Pagination";
 import { RelativeTime } from "@/components/ui/RelativeTime";
 import { Select } from "@/components/ui/Select";
 import { useCommunityContext } from "@/features/communities/components/CommunityShell";
-import type { Resource, ResourceKind } from "@/lib/api/types";
+import type { Resource, ResourceFileType } from "@/lib/api/types";
 import { routes } from "@/lib/routes";
 import { useQueryParams } from "@/lib/useQueryParams";
 
@@ -22,7 +22,7 @@ import { kindOptions, resourceKinds } from "../kinds";
 const PAGE_SIZE = 20;
 
 function ResourceItem({ resource, code }: { resource: Resource; code: string }) {
-  const kind = resource.file ? resourceKinds[resource.file.kind] : null;
+  const kind = resource.file ? resourceKinds[resource.file.fileType] : null;
   const Icon = kind?.icon;
   return (
     <Card as="li" className="flex gap-4">
@@ -41,7 +41,7 @@ function ResourceItem({ resource, code }: { resource: Resource; code: string }) 
             </span>
           )}
           <span aria-hidden="true">·</span>
-          <span>{resource.uploader.name}</span>
+          <span>{resource.author.name}</span>
           <span aria-hidden="true">·</span>
           <RelativeTime date={resource.createdAt} />
         </p>
@@ -53,9 +53,9 @@ function ResourceItem({ resource, code }: { resource: Resource; code: string }) 
 export function ResourceLibrary() {
   const community = useCommunityContext();
   const { params, update } = useQueryParams();
-  const kind = (params.get("kind") ?? "") as ResourceKind | "";
+  const kind = (params.get("type") ?? "") as ResourceFileType | "";
   const page = Math.max(1, Number(params.get("page")) || 1);
-  const query = useResources(community.id, { kind: kind || undefined, page, limit: PAGE_SIZE });
+  const query = useResources(community.id, { type: kind || undefined, page, limit: PAGE_SIZE });
   const canUpload = community.isMember && community.status === "active";
   const upload = (
     <Link href={routes.upload(community.code)} variant="button" className={buttonVariants()}>
@@ -71,7 +71,7 @@ export function ResourceLibrary() {
           value={kind}
           placeholder="All types"
           options={kindOptions}
-          onChange={(event) => update({ kind: event.target.value, page: undefined })}
+          onChange={(event) => update({ type: event.target.value, page: undefined })}
         />
         {canUpload && <div>{upload}</div>}
       </div>

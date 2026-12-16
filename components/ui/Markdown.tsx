@@ -1,5 +1,7 @@
+import { ExternalLink } from "lucide-react";
 import ReactMarkdown, { type Components } from "react-markdown";
 import rehypeSanitize from "rehype-sanitize";
+import remarkGfm from "remark-gfm";
 
 import { cn } from "@/lib/cn";
 
@@ -16,8 +18,10 @@ function Heading({ children }: { children?: React.ReactNode }) {
 function SafeLink({ href, children }: { href?: string; children?: React.ReactNode }) {
   if (!href) return <span>{children}</span>;
   return (
-    <a href={href} rel="nofollow noopener noreferrer" className={linkClasses}>
+    <a href={href} target="_blank" rel="nofollow noopener noreferrer" className={linkClasses}>
       {children}
+      <ExternalLink aria-hidden="true" className="ml-1 inline size-3" />
+      <span className="sr-only"> (opens in a new tab)</span>
     </a>
   );
 }
@@ -48,6 +52,13 @@ const components: Components = {
       {children}
     </pre>
   ),
+  table: ({ children }) => (
+    <div className="overflow-x-auto">
+      <table className="border-collapse text-body-sm">{children}</table>
+    </div>
+  ),
+  th: ({ children }) => <th className="border border-border px-2 py-1 text-left">{children}</th>,
+  td: ({ children }) => <td className="border border-border px-2 py-1">{children}</td>,
   code: ({ children }) => <code className="font-mono text-code">{children}</code>,
 };
 
@@ -55,7 +66,13 @@ const components: Components = {
 export function Markdown({ children, className }: { children: string; className?: string }) {
   return (
     <div className={cn("flex min-w-0 flex-col gap-3 break-words", className)}>
-      <ReactMarkdown skipHtml rehypePlugins={[rehypeSanitize]} components={components}>
+      {/* GFM turns a pasted address into a link. */}
+      <ReactMarkdown
+        skipHtml
+        remarkPlugins={[remarkGfm]}
+        rehypePlugins={[rehypeSanitize]}
+        components={components}
+      >
         {children}
       </ReactMarkdown>
     </div>

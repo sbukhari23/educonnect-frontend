@@ -32,6 +32,7 @@ function QuestionItem({ question, code }: { question: Question; code: string }) 
         <Link href={routes.question(code, question.id)}>{question.title}</Link>
       </h2>
       <PostMeta
+        verb="asked"
         author={question.author}
         createdAt={question.createdAt}
         isEdited={question.isEdited}

@@ -1,12 +1,12 @@
 # CONTEXT (read first every session)
 
-Updated: 2026-12-14 session handoff
+Updated: 2026-12-16
 
 ## Status
 
 Phase: P9 (all MVP screens built on mocks) · Wire-up to the backend still to do: P5.2, P6.3, P7.4, P8.5, P8.6 (need the backend running; resources and search need Hassan's routes, Q-9) · P1.8 Vercel is a human step
-Git: PRs #1 and #2 merged into main. Backend review report sent to Hassan; awaiting fixes (2 blockers) and answers. After a new backend push: pull the clone and re-check.
-Backend: synced at commit d80a7db (2026-12-14): P1 foundation, P2 auth, P3 communities, P4 Q&A done · P5 search, P6 resources not built. Clone: D:/FYP/educonnect-backend (read-only). Review: docs/BACKEND_SYNC_REPORT.md · summaries: docs/backend/.
+Git: PRs #1 and #2 merged; later branches unpushed (last: feat/ui3-shadcn-font). Testing against the real backend happens on Hassan's machine; this machine uses mocks.
+Backend: synced at 7888189 (2026-12-16): auth, communities, Q&A, search, resources built. Auth unchanged since the review, so BACKEND_SYNC_REPORT.md blockers are open. Clone: D:/FYP/educonnect-backend (read-only).
 
 ## Stack
 
@@ -26,8 +26,14 @@ pnpm dev · pnpm typecheck · pnpm lint · pnpm test · pnpm e2e (mocks) · pnpm
 
 ## Built so far
 
-P1 scaffold and tooling; P2 UI kit (components/ui, lib/cn.ts, gallery at /dev/components); P3 shells, guards (proxy.ts, lib/auth/session.ts), app states ; P4 data layer: lib/api (client, schemas, keys, upload), features/{communities,qa}/api.ts, mocks/ (MSW 3, built routes only) (merged); P5.1 public screens (features/auth, features/legal); P6 communities, home and admin courses; P7 Q&A (list, ask, thread); P8 resources (library, upload, detail) and search, on PROVISIONAL mocked shapes (docs/api/CONTRACT.md). Branches P5.1 to P8.4 are stacked and unpushed (last: feat/p8-4-search); docs/api/CONTRACT.md; lib/limits.ts, lib/api types and error codes. Mock sign-in on /login when NEXT_PUBLIC_API_MOCK=1.
+P1 scaffold and tooling; P2 UI kit (components/ui, lib/cn.ts, gallery at /dev/components); P3 shells, guards (proxy.ts, lib/auth/session.ts), app states ; P4 data layer: lib/api (client, schemas, keys, upload), features/{communities,qa}/api.ts, mocks/ (MSW 3, built routes only) (merged); P5.1 public screens (features/auth, features/legal); P6 communities, home and admin courses; P7 Q&A (list, ask, thread); P8 resources (library, upload, detail) and search. Branches P5.1 to P8.4 are stacked and unpushed (last: feat/p8-4-search); docs/api/CONTRACT.md; lib/limits.ts, lib/api types and error codes. Mock sign-in on /login when NEXT_PUBLIC_API_MOCK=1.
+
+## UI feedback round (2026-12-16), one phase at a time
+
+1. [x] Resources synced to backend · 2. [x] My courses page with All/Active/Archived filter, back buttons · 3. [x] shadcn/ui styling + Google Sans (components.json; future shadcn adds go to components/shadcn) · 4. [x] Posts: Question/Answer labels, indented comments, three-dot menu (features/qa/components/PostActions), links open in new tab (GFM autolinks) · 5. [x] Rich text editor (components/ui/MarkdownEditor, Tiptap; value stays Markdown, adapted in lib/editor-markdown.ts; comments stay a plain box). All five done; next: test checklist for Hassan's device
 
 ## Open conflicts / questions (details in DECISIONS.md)
 
-C-4, C-6, C-8, C-9 · Q-2, Q-3, Q-7, Q-8, Q-9
+C-4, C-6, C-8, C-9 · Q-2, Q-3, Q-7, Q-8
+
+Navigation: /my-courses (All/Active/Archived); components/ui/BackLink (also rendered by Breadcrumbs); lib/history.ts. Run e2e with E2E_PORT=3199 while a dev server holds 3000.

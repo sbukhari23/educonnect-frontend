@@ -128,19 +128,22 @@ Checked 2026-12-14 (P4.1): backend HEAD is still `d80a7db`. Its plan names only 
 `data`: `{ query, mode: "semantic" | "keyword_fallback", fallbackReason: "ai_unavailable" | "quota_exceeded" | null, notice: string | null, aiQuota: { limit: 50, used, remaining }, items }`; `meta`: `{ page, limit, total }`.
 Item: `{ id, postType, community: { id, code, name }, author: { id, name, role }, parentId, parentTitle, title, snippet, score, createdAt, editedAt }`. Answers have `title: null` and point at their question with `parentId` and `parentTitle`. Fallback is not an error: the answer is 200 and `notice` holds plain-language text (answers Q-7). Errors: 400 VALIDATION_ERROR, 401, 404.
 
-## PROVISIONAL resources (frontend assumption, 2026-12-15)
+## Resources (backend 7888189, Phase 6)
 
-Not built by the backend (its Phase 6; plan in its `docs/implementation_plan.md` matches these steps: two-step upload, `awaiting_file`, 25 MB, signed URLs valid 300 s). Hidden unless `NEXT_PUBLIC_FEATURE_RESOURCES=1` or mocks are on. The screens and mocks use these shapes so the UI can be finished; they are in `lib/api/types.ts` ("PROVISIONAL"), `features/resources/api.ts`, `features/search/api.ts` and `mocks/handlers/`. They follow the backend plan (`docs/implementation_plan.md` phases 5 and 6). Replace with the real routes when Hassan defines them, then re-run the mocks tests.
+Checked by reading `src/modules/resources`; not run live yet.
 
 | Route | Body or query | Answer |
 | --- | --- | --- |
-| `GET /communities/:id/resources` | `kind?` pdf, document, slides, text, image, video; `page`, `limit` | list of `Resource` |
-| `POST /communities/:id/resources` | `title` 5-200, `description?` | `Resource` with status `awaiting_file` (step 1) |
-| `POST /resources/:id/file` | multipart, field `file`, up to 25 MB, types in `lib/limits.ts` | `Resource` with status `published` (step 2; repeat to retry) |
-| `GET /resources/:id` | | `Resource` |
-| `PATCH /resources/:id` | `title?`, `description?` | `Resource` |
-| `DELETE /resources/:id` | | 204 |
-| `GET /resources/:id/url` | `disposition` inline or attachment | `{ url, expiresAt }`, valid 300 s |
+| `GET /communities/:id/resources` | `type?` pdf, docx, pptx, txt, png, jpeg, mp4; `page`, `limit` (max 50) | list of published `Resource` |
+| `POST /communities/:id/resources` | `title` 5-200, `description?` (member, active course) | 201 `Resource`, `awaiting_file` |
+| `POST /resources/:id/file` | multipart field `file`, up to 25 MB, content must match type | 201 `Resource`, `published`; 400, 409 already uploaded, 413 `PAYLOAD_TOO_LARGE`, 503 (retry) |
+| `GET /resources/:id` | | `Resource` (drafts: uploader only) |
+| `PATCH /resources/:id` | `title?`, `description?` (uploader only) | `Resource` |
+| `DELETE /resources/:id` | uploader only, not admin | 204 |
+| `GET /resources/:id/preview`, `/download` | | `{ url, expiresAt, ... }`, valid 300 s, Supabase Storage URL |
 
-`Resource` = `{ id, communityId, title, description, status, file: { name, mimeType, sizeBytes, kind } | null, uploader, createdAt, editedAt }`.
+`Resource` = `{ id, communityId, title, description, status, createdAt, editedAt, isEdited, author, file: { id, originalName, mimeType, fileType, sizeBytes, sha256, createdAt } | null }`.
 
+## Proposed to the backend (not built)
+
+`PATCH /admin/communities/:communityId/unarchive` (admin) → `CommunityRecord` with status `active`, safe to repeat, like the archive route. Frontend: button behind `features.unarchive` (mocks only).

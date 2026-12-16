@@ -1,5 +1,5 @@
 import { render, screen, waitFor, within } from "@testing-library/react";
-import userEvent from "@testing-library/user-event";
+import userEvent, { type UserEvent } from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 
 import { QuestionThread } from "@/features/qa/components/QuestionThread";
@@ -17,6 +17,11 @@ serveMockApi();
 
 const show = (n: number, code = "CS-212") =>
   render(<QuestionThread code={code} questionId={questionId(n)} />, { wrapper: appWrapper() });
+
+async function choose(user: UserEvent, subject: string, action: string) {
+  await user.click(screen.getByRole("button", { name: `More actions for this ${subject}` }));
+  await user.click(await screen.findByRole("menuitem", { name: action }));
+}
 
 describe("question thread", () => {
   it("shows the question, accepted answer first, and comments", async () => {
@@ -80,7 +85,7 @@ describe("question thread", () => {
     await user.click(await screen.findByRole("button", { name: "Accept this answer" }));
     expect(await screen.findByText("Accepted answer")).toBeInTheDocument();
 
-    await user.click(screen.getByRole("button", { name: "Close question" }));
+    await choose(user, "question", "Close question");
     await user.click(
       within(await screen.findByRole("alertdialog")).getByRole("button", {
         name: "Close question",
@@ -91,7 +96,7 @@ describe("question thread", () => {
     ).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "Post answer" })).not.toBeInTheDocument();
 
-    await user.click(screen.getByRole("button", { name: "Delete this question" }));
+    await choose(user, "question", "Delete");
     await user.click(
       within(await screen.findByRole("alertdialog")).getByRole("button", { name: "Delete" }),
     );
@@ -102,10 +107,11 @@ describe("question thread", () => {
     const user = userEvent.setup();
     show(1);
     await screen.findByText("2 answers");
-    await user.click(screen.getByRole("button", { name: "Edit this answer" }));
+    await choose(user, "answer", "Edit");
     const box = screen.getByRole("textbox", { name: /Edit your answer/ });
     await user.clear(box);
-    await user.type(box, "Mark the method virtual.");
+    // jsdom drops keystrokes after a clear, so paste. Real typing is covered in e2e/qa.spec.ts.
+    await user.paste("Mark the method virtual.");
     await user.click(screen.getByRole("button", { name: "Save answer" }));
     expect(await screen.findByText("Mark the method virtual.")).toBeInTheDocument();
     expect(screen.getByText("Edited")).toBeInTheDocument();
@@ -118,7 +124,9 @@ describe("question thread", () => {
       await screen.findByText("This thread is locked. Nothing in it can be changed."),
     ).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "Post answer" })).not.toBeInTheDocument();
-    expect(screen.queryByRole("button", { name: "Edit this answer" })).not.toBeInTheDocument();
+    await userEvent.click(screen.getByRole("button", { name: "More actions for this answer" }));
+    expect(await screen.findByRole("menuitem", { name: "Delete" })).toBeInTheDocument();
+    expect(screen.queryByRole("menuitem", { name: "Edit" })).not.toBeInTheDocument();
   });
 
   it("lets an administrator lock and unlock, and asks a non-member to join", async () => {
@@ -126,11 +134,13 @@ describe("question thread", () => {
     const user = userEvent.setup();
     show(1);
     expect(await screen.findByText("Join CS-212 to answer")).toBeInTheDocument();
-    await user.click(screen.getByRole("button", { name: "Lock thread" }));
+    await choose(user, "question", "Lock thread");
     await user.click(
       within(await screen.findByRole("alertdialog")).getByRole("button", { name: "Lock thread" }),
     );
-    expect(await screen.findByRole("button", { name: "Unlock thread" })).toBeInTheDocument();
+    await screen.findByText("This thread is locked. Nothing in it can be changed.");
+    await user.click(screen.getByRole("button", { name: "More actions for this question" }));
+    expect(await screen.findByRole("menuitem", { name: "Unlock thread" })).toBeInTheDocument();
   });
 
   it("says when the question does not exist", async () => {

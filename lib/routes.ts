@@ -9,6 +9,7 @@ export const routes = {
   legal: (doc: LegalDoc) => `/legal/${doc}`,
   home: "/home",
   search: "/search",
+  myCourses: "/my-courses",
   communities: "/c",
   community: (code: string) => `/c/${encodeURIComponent(code)}`,
   ask: (code: string) => `/c/${encodeURIComponent(code)}/ask`,
@@ -30,7 +31,7 @@ export const legalDocs = {
 export type LegalDoc = keyof typeof legalDocs;
 
 /** Path prefixes that need a signed-in user. */
-const protectedPrefixes = ["/home", "/search", "/c", "/admin"];
+const protectedPrefixes = ["/home", "/search", "/my-courses", "/c", "/admin"];
 
 export function isProtectedPath(pathname: string) {
   return protectedPrefixes.some((p) => pathname === p || pathname.startsWith(`${p}/`));

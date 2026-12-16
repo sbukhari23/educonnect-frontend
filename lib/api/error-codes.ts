@@ -1,4 +1,4 @@
-// Mirrors backend src/constants/error-codes.ts, commit d80a7db.
+// Mirrors backend src/constants/error-codes.ts, commit 7888189.
 export const ERROR_CODES = [
   "VALIDATION_ERROR",
   "BAD_REQUEST",
@@ -6,6 +6,7 @@ export const ERROR_CODES = [
   "FORBIDDEN",
   "NOT_FOUND",
   "CONFLICT",
+  "PAYLOAD_TOO_LARGE",
   "TOO_MANY_REQUESTS",
   "SERVICE_UNAVAILABLE",
   "INTERNAL_ERROR",

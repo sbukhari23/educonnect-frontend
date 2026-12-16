@@ -4,7 +4,9 @@ test("browse courses, join one and open it", async ({ page }) => {
   await page.goto("/login");
   await page.getByRole("button", { name: "Sign in as student" }).click();
   await expect(page.getByRole("heading", { name: /Hello, Ayesha/ })).toBeVisible();
-  await expect(page.getByRole("link", { name: "Object Oriented Programming" })).toBeVisible();
+  await expect(
+    page.getByRole("main").getByRole("link", { name: "Object Oriented Programming" }),
+  ).toBeVisible();
 
   await page.goto("/c");
   await page.getByRole("button", { name: "Join CS-220" }).click();

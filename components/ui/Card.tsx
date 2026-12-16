@@ -9,7 +9,10 @@ export function Card({ as = "div", className, ...props }: CardProps) {
   const Tag = as as "div";
   return (
     <Tag
-      className={cn("rounded-control border border-border-divider bg-surface p-4", className)}
+      className={cn(
+        "rounded-lg border border-border bg-card p-4 text-card-foreground shadow-sm",
+        className,
+      )}
       {...props}
     />
   );

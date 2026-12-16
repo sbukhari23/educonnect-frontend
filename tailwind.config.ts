@@ -24,6 +24,9 @@ const config: Config = {
       input: v("radius-input"),
       control: v("radius-control"),
       sheet: v("radius-sheet"),
+      sm: v("radius-input"),
+      md: v("radius-control"),
+      lg: v("radius-control"),
       full: v("radius-full"),
     },
     fontFamily: { sans: [v("font-sans")], mono: [v("font-mono")] },
@@ -40,13 +43,33 @@ const config: Config = {
     screens: { md: "768px", lg: "1440px" }, // mobile 360 is the base
     colors: {
       transparent: "transparent",
-      primary: { 600: v("primary-600"), 700: v("primary-700") },
+      primary: {
+        DEFAULT: v("primary-600"),
+        foreground: v("text-on-primary"),
+        600: v("primary-600"),
+        700: v("primary-700"),
+      },
+      // shadcn/ui semantic names, mapped to the EduConnect tokens (components.json).
+      background: v("bg-canvas"),
+      foreground: v("text-primary"),
+      card: { DEFAULT: v("bg-surface"), foreground: v("text-primary") },
+      popover: { DEFAULT: v("bg-surface"), foreground: v("text-primary") },
+      secondary: { DEFAULT: v("bg-surface"), foreground: v("text-primary") },
+      muted: { DEFAULT: v("overlay-hover"), foreground: v("text-secondary") },
+      accent: { DEFAULT: v("overlay-hover"), foreground: v("text-primary") },
+      destructive: { DEFAULT: v("danger-700"), foreground: v("text-on-primary") },
+      input: v("border-control"),
+      ring: v("primary-600"),
       content: {
         primary: v("text-primary"),
         secondary: v("text-secondary"),
         "on-primary": v("text-on-primary"),
       },
-      border: { control: v("border-control"), divider: v("border-divider") },
+      border: {
+        DEFAULT: v("border-divider"),
+        control: v("border-control"),
+        divider: v("border-divider"),
+      },
       success: v("success-700"),
       warning: v("warning-700"),
       danger: v("danger-700"),
@@ -69,6 +92,9 @@ const config: Config = {
     },
     extend: {
       width: { rail: "80px", sidebar: "256px" },
+      // The smallest target size allowed.
+      minHeight: { touch: "44px" },
+      minWidth: { touch: "44px" },
     },
   },
   plugins: [],

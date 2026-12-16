@@ -3,16 +3,16 @@
 import { Button } from "@/components/ui/Button";
 import { InlineAlert } from "@/components/ui/InlineAlert";
 import { Skeleton } from "@/components/ui/Skeleton";
-import type { Resource, ResourceKind } from "@/lib/api/types";
+import type { Resource, ResourceFileType } from "@/lib/api/types";
 
 import { useResourceUrl } from "../api";
 
-const previewable: ResourceKind[] = ["pdf", "image", "video"];
+const previewable: ResourceFileType[] = ["pdf", "png", "jpeg", "mp4"];
 
 export const canPreview = (resource: Resource) =>
   resource.status === "published" &&
   resource.file !== null &&
-  previewable.includes(resource.file.kind);
+  previewable.includes(resource.file.fileType);
 
 /** PDF, images and MP4 show here; other types are downloaded. */
 export function ResourcePreview({ resource }: { resource: Resource }) {
@@ -42,7 +42,7 @@ export function ResourcePreview({ resource }: { resource: Resource }) {
 
   const { url } = query.data;
   const label = `Preview of ${resource.title}`;
-  switch (resource.file.kind) {
+  switch (resource.file.fileType) {
     case "pdf":
       return (
         <iframe
@@ -51,7 +51,8 @@ export function ResourcePreview({ resource }: { resource: Resource }) {
           className="h-screen w-full rounded-control border border-border-divider"
         />
       );
-    case "image":
+    case "png":
+    case "jpeg":
       return (
         // The resource title is the only description there is until uploads carry alt text.
         // eslint-disable-next-line @next/next/no-img-element

@@ -45,13 +45,13 @@ describe("resource library", () => {
   });
 
   it("filters by file type through the address", async () => {
-    nav.search = "kind=pdf";
+    nav.search = "type=pdf";
     const user = userEvent.setup();
     show();
     expect(await screen.findByText("Past paper 2025")).toBeInTheDocument();
     expect(screen.queryByText("Week 3 lecture slides")).not.toBeInTheDocument();
-    await user.selectOptions(screen.getByLabelText("File type"), "image");
-    expect(nav.replace).toHaveBeenCalledWith("/c/CS-212/resources?kind=image", { scroll: false });
+    await user.selectOptions(screen.getByLabelText("File type"), "png");
+    expect(nav.replace).toHaveBeenCalledWith("/c/CS-212/resources?type=png", { scroll: false });
   });
 
   it("invites a member to upload when there are none", async () => {
