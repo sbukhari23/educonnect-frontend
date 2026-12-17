@@ -2,6 +2,7 @@
 
 import { Button } from "@/components/ui/Button";
 import { InlineAlert } from "@/components/ui/InlineAlert";
+import { Link } from "@/components/ui/Link";
 import { Skeleton } from "@/components/ui/Skeleton";
 import type { Resource, ResourceFileType } from "@/lib/api/types";
 
@@ -45,11 +46,23 @@ export function ResourcePreview({ resource }: { resource: Resource }) {
   switch (resource.file.fileType) {
     case "pdf":
       return (
-        <iframe
-          title={label}
-          src={url}
-          className="h-screen w-full rounded-control border border-border-divider"
-        />
+        <div className="flex flex-col gap-1">
+          {/* Many phone browsers cannot draw a PDF inside a page. */}
+          <Link
+            href={url}
+            target="_blank"
+            rel="noopener noreferrer"
+            variant="standalone"
+            className="self-start"
+          >
+            Open the PDF in a new tab
+          </Link>
+          <iframe
+            title={label}
+            src={url}
+            className="h-screen w-full rounded-control border border-border-divider"
+          />
+        </div>
       );
     case "png":
     case "jpeg":
