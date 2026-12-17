@@ -21,19 +21,17 @@ export function CommunityCard({ community }: { community: CommunitySummary }) {
       <p className="text-body-sm text-content-secondary">
         {community.memberCount} {community.memberCount === 1 ? "member" : "members"}
       </p>
-      <div className="mt-auto flex">
-        {community.isMember ? (
-          <Link
-            href={routes.community(community.code)}
-            aria-label={`Open ${community.code}`}
-            variant="button"
-            className={buttonVariants({ variant: "secondary" })}
-          >
-            Open
-          </Link>
-        ) : (
-          <JoinButton community={community} />
-        )}
+      <div className="mt-auto flex flex-wrap gap-3">
+        {!community.isMember && <JoinButton community={community} />}
+        {/* Anyone signed in can read a course; only members can post in it. */}
+        <Link
+          href={routes.community(community.code)}
+          aria-label={`Open ${community.code}`}
+          variant="button"
+          className={buttonVariants({ variant: "secondary" })}
+        >
+          Open
+        </Link>
       </div>
     </Card>
   );

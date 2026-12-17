@@ -59,3 +59,4 @@ Old plan files to delete (P0.11): docs/plan/03-scaffold.md 04-ui-kit.md 05-shell
 - 2026-12-17 · An unfinished upload can be retried on its resource page (192 unit, 67 e2e pass) · next test checklist for Hassan, PQ tasks · human: unfinished uploads are not listed anywhere (backend lists published only)
 - 2026-12-17 · New landing hero; login/register use "Email" and you@email.com (192 unit, 67 e2e pass) · next test checklist for Hassan, PQ tasks · human: review the landing page
 - 2026-12-17 · Fixed uploads over 10 MB or slower than 30 s failing on a real backend (Next.js forwarding limits); 194 unit, 67 e2e pass · next Hassan retries his upload · human: landing page branch feat/landing-hero awaits review
+- 2026-12-17 · Non-members can open courses to read; upload shows "Saving the file" after sending · next Hassan checks on real backend · human: none

@@ -120,7 +120,13 @@ export function FileDropzone({
           />
         </div>
       )}
-      {uploading && <ProgressBar label="Uploading" value={progress} />}
+      {/* The percentage covers sending the file. The server then stores it, with no way to measure. */}
+      {uploading &&
+        (progress < 100 ? (
+          <ProgressBar label="Uploading" value={progress} />
+        ) : (
+          <ProgressBar label="Saving the file. Keep this page open." />
+        ))}
       <div role="alert">
         <FieldError>{message}</FieldError>
       </div>
