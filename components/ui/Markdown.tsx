@@ -4,6 +4,7 @@ import rehypeSanitize from "rehype-sanitize";
 import remarkGfm from "remark-gfm";
 
 import { cn } from "@/lib/cn";
+import { remarkBareDomains } from "@/lib/remark-bare-domains";
 
 import { focusRing } from "./styles";
 
@@ -69,7 +70,7 @@ export function Markdown({ children, className }: { children: string; className?
       {/* GFM turns a pasted address into a link. */}
       <ReactMarkdown
         skipHtml
-        remarkPlugins={[remarkGfm]}
+        remarkPlugins={[remarkGfm, remarkBareDomains]}
         rehypePlugins={[rehypeSanitize]}
         components={components}
       >
