@@ -30,12 +30,14 @@ describe("Browse courses", () => {
     expect(screen.getByRole("status")).toHaveTextContent("Loading courses");
     expect(await screen.findByText("Database Systems")).toBeInTheDocument();
     expect(screen.queryByText("Programming Fundamentals")).not.toBeInTheDocument();
-    expect(screen.getAllByRole("link", { name: /^Open/ })).toHaveLength(2);
+    expect(screen.getAllByRole("link", { name: /^Open/ })).toHaveLength(4);
     expect(await axe(container)).toHaveNoViolations();
 
     await user.click(screen.getByRole("button", { name: "Join CS-220" }));
     expect(await screen.findByText("Joined CS-220")).toBeInTheDocument();
-    await waitFor(() => expect(screen.getAllByRole("link", { name: /^Open/ })).toHaveLength(3));
+    await waitFor(() =>
+      expect(screen.queryByRole("button", { name: "Join CS-220" })).not.toBeInTheDocument(),
+    );
   });
 
   it("searches after a pause", async () => {

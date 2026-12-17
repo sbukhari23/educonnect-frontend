@@ -73,9 +73,12 @@ export function FileUpload({
       />
       <div className="flex flex-col gap-3 md:flex-row">
         {uploading ? (
-          <Button variant="secondary" onClick={() => controller.current?.abort()}>
-            Cancel upload
-          </Button>
+          // Once everything is sent the server finishes on its own, so there is nothing to cancel.
+          progress < 100 && (
+            <Button variant="secondary" onClick={() => controller.current?.abort()}>
+              Cancel upload
+            </Button>
+          )
         ) : (
           <>
             <Button onClick={send} disabled={!file}>

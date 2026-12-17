@@ -80,3 +80,4 @@ Format: date · decision · why. Close a C-/Q- line by moving it to Decisions wi
 - Q-8 · Can auth errors carry stable codes (lockout, suspended) and the remaining lockout time? Today only the HTTP status and English message
 - Q-9 (ANSWERED 7888189: resource routes and shapes built; see CONTRACT.md) · Resource routes and response shapes
 - 2026-12-17 · Added a `hero` type size (48/56) for the landing headline on wide screens, and a new S-01 layout (hero with example thread) · user asked for a stronger first impression; Figma not updated
+- 2026-12-17 · Signed-in non-members can open any course and read its questions and resources; posting, voting and uploading stay member-only · user request; matches backend 22513dd
