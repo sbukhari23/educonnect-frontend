@@ -3,7 +3,7 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Lock } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { useRef, useState } from "react";
+import { useState } from "react";
 import { useForm, useWatch } from "react-hook-form";
 
 import { QueryBoundary } from "@/components/layout/QueryBoundary";
@@ -11,24 +11,22 @@ import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { Button } from "@/components/ui/Button";
 import { buttonVariants } from "@/components/ui/button-variants";
 import { EmptyState } from "@/components/ui/EmptyState";
-import { FileDropzone } from "@/components/ui/FileDropzone";
 import { InlineAlert } from "@/components/ui/InlineAlert";
 import { Link } from "@/components/ui/Link";
 import { Textarea } from "@/components/ui/Textarea";
 import { TextField } from "@/components/ui/TextField";
-import { useToast } from "@/components/ui/Toast";
 import { useCommunityByCode } from "@/features/communities/api";
 import { JoinButton } from "@/features/communities/components/MembershipButtons";
-import { ApiError, fieldErrors, userMessage } from "@/lib/api/errors";
+import { fieldErrors, userMessage } from "@/lib/api/errors";
 import type { CommunitySummary, Resource } from "@/lib/api/types";
-import { isCancelled } from "@/lib/api/upload";
 import { draftKey, readDraft } from "@/lib/drafts";
 import { POST_BODY_MAX_LENGTH, QUESTION_TITLE_MAX_LENGTH } from "@/lib/limits";
 import { routes } from "@/lib/routes";
 import { useDraftSaver } from "@/lib/useDraft";
 
-import { useCreateResource, useDeleteResource, useUploadResourceFile } from "../api";
+import { useCreateResource, useDeleteResource } from "../api";
 import { type ResourceDetails, resourceDetailsSchema, resourceDraftSchema } from "../schemas";
+import { FileUpload } from "./FileUpload";
 
 function DetailsStep({
   community,
@@ -117,41 +115,7 @@ function FileStep({
   onFinished: () => void;
 }) {
   const router = useRouter();
-  const toast = useToast();
-  const upload = useUploadResourceFile(community.id, resource.id);
   const remove = useDeleteResource(community.id, resource.id);
-  const [file, setFile] = useState<File | null>(null);
-  const [progress, setProgress] = useState<number>();
-  const [problem, setProblem] = useState<{ message: string; retry: boolean }>();
-  const controller = useRef<AbortController>(null);
-  const uploading = progress !== undefined;
-
-  async function send() {
-    if (!file) return;
-    setProblem(undefined);
-    setProgress(0);
-    controller.current = new AbortController();
-    try {
-      await upload.mutateAsync({
-        file,
-        onProgress: setProgress,
-        signal: controller.current.signal,
-      });
-      onFinished();
-      toast({ title: "Resource published", tone: "success" });
-      router.push(routes.resource(community.code, resource.id));
-    } catch (error) {
-      setProgress(undefined);
-      if (isCancelled(error)) {
-        setProblem({ message: "Upload cancelled. Your details are saved.", retry: true });
-      } else if (error instanceof ApiError && [400, 409, 413].includes(error.status ?? 0)) {
-        // The same file would be refused again, so no retry.
-        setProblem({ message: fieldErrors(error).file ?? userMessage(error), retry: false });
-      } else {
-        setProblem({ message: "Upload failed. Your details are saved. Retry.", retry: true });
-      }
-    }
-  }
 
   async function discard() {
     // Removes the unfinished record so it does not linger without a file.
@@ -164,32 +128,19 @@ function FileStep({
       <InlineAlert tone="success" title="Details saved">
         {resource.title}. Now choose the file.
       </InlineAlert>
-      <FileDropzone
-        label="File"
-        file={file}
-        onFileChange={(next) => {
-          setFile(next);
-          setProblem(undefined);
+      <FileUpload
+        communityId={community.id}
+        resourceId={resource.id}
+        onPublished={() => {
+          onFinished();
+          router.push(routes.resource(community.code, resource.id));
         }}
-        error={problem?.message}
-        progress={progress}
-      />
-      <div className="flex flex-col gap-3 md:flex-row">
-        {uploading ? (
-          <Button variant="secondary" onClick={() => controller.current?.abort()}>
-            Cancel upload
+        secondary={
+          <Button variant="secondary" onClick={discard} loading={remove.isPending}>
+            Cancel
           </Button>
-        ) : (
-          <>
-            <Button onClick={send} disabled={!file}>
-              {problem?.retry ? "Retry upload" : "Publish resource"}
-            </Button>
-            <Button variant="secondary" onClick={discard} loading={remove.isPending}>
-              Cancel
-            </Button>
-          </>
-        )}
-      </div>
+        }
+      />
     </div>
   );
 }

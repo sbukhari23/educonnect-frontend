@@ -22,6 +22,7 @@ import { routes } from "@/lib/routes";
 import { fetchResourceUrl, useDeleteResource, useResource } from "../api";
 import { resourceKinds } from "../kinds";
 import { EditResourceForm } from "./EditResourceForm";
+import { FileUpload } from "./FileUpload";
 import { ResourcePreview } from "./ResourcePreview";
 
 function Detail({
@@ -40,6 +41,8 @@ function Detail({
   const [downloading, setDownloading] = useState(false);
   const own = resource.author.id === user.id;
   const kind = resource.file ? resourceKinds[resource.file.fileType] : null;
+  const unfinished = resource.status === "awaiting_file";
+  const canFinish = own && community.isMember && community.status === "active";
 
   async function download() {
     setDownloading(true);
@@ -83,10 +86,15 @@ function Detail({
           {resource.description && (
             <p className="whitespace-pre-line text-body">{resource.description}</p>
           )}
-          {resource.status === "awaiting_file" && (
+          {unfinished && (
             <InlineAlert tone="warning" title="This upload was not finished">
-              There is no file yet. Delete it and upload again.
+              {canFinish
+                ? "Your details are saved. Choose the file to publish it."
+                : "There is no file, and one cannot be added now."}
             </InlineAlert>
+          )}
+          {unfinished && canFinish && (
+            <FileUpload communityId={community.id} resourceId={resource.id} />
           )}
           <div className="flex flex-wrap gap-3">
             {resource.file && (
