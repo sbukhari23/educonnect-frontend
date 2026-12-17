@@ -78,12 +78,20 @@ export function MainNav({ role, courses, layout, onNavigate }: MainNavProps) {
                   variant="standalone"
                   onClick={onNavigate}
                   aria-current={within(href) ? "page" : undefined}
+                  title={course.name}
                   className={cn(
                     "w-full px-3 text-body-sm text-content-primary no-underline hover:bg-overlay-hover",
                     within(href) && "font-semibold text-primary-600",
+                    // The 80 px rail has no room for side padding; a long code wraps at its hyphen.
+                    layout === "rail" &&
+                      "justify-center px-0 text-center text-caption lg:justify-start lg:pl-8 lg:pr-3 lg:text-left lg:text-body-sm",
                   )}
                 >
-                  <span className="whitespace-nowrap">{course.code}</span>
+                  <span
+                    className={cn("lg:whitespace-nowrap", layout === "row" && "whitespace-nowrap")}
+                  >
+                    {course.code}
+                  </span>
                   <span className={cn("truncate", layout === "rail" && "hidden lg:inline")}>
                     {course.name}
                   </span>

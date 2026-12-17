@@ -17,6 +17,8 @@
 @layer base {
   body {
     @apply bg-canvas font-sans text-body text-content-primary antialiased;
+    /* A long word or link wraps instead of widening the page. */
+    overflow-wrap: anywhere;
   }
 }
 

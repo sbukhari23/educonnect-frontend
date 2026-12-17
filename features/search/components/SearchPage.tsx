@@ -18,6 +18,7 @@ import { TextField } from "@/components/ui/TextField";
 import { useMyCommunities } from "@/features/communities/api";
 import type { MyCommunitySummary, SearchResult, SearchType } from "@/lib/api/types";
 import { SEARCH_TEXT_MAX_LENGTH, SEARCH_TEXT_MIN_LENGTH } from "@/lib/limits";
+import { toPlainText } from "@/lib/plain-text";
 import { routes } from "@/lib/routes";
 import { useQueryParams } from "@/lib/useQueryParams";
 
@@ -78,7 +79,7 @@ function ResultItem({ result }: { result: SearchResult }) {
       <h2 className="text-h3">
         <Link href={hrefOf(result)}>{title}</Link>
       </h2>
-      <p className="line-clamp-2 text-body-sm">{result.snippet}</p>
+      <p className="line-clamp-2 text-body-sm">{toPlainText(result.snippet)}</p>
       <p className="flex flex-wrap gap-x-2 text-body-sm text-content-secondary">
         <span>{result.author.name}</span>
         <span aria-hidden="true">·</span>

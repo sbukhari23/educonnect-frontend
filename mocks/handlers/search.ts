@@ -13,11 +13,7 @@ import {
 import { db, personOf } from "../data/db";
 import { api, guard, invalid, ok, scenario, text } from "../http";
 
-const plain = (markdown: string) =>
-  markdown
-    .replace(/[#*_`>[\]()]/g, "")
-    .replace(/\s+/g, " ")
-    .trim();
+const plain = (markdown: string) => markdown.replace(/\s+/g, " ").trim();
 const snippet = (value: string) => plain(value).slice(0, 240);
 const communityOf = (id: string) => {
   const c = db.communities.find((item) => item.id === id);

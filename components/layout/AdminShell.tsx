@@ -26,17 +26,26 @@ function Shell({ user, children }: ShellProps) {
     <div className="flex min-h-screen flex-col">
       <SkipLink />
       <header className="border-b-4 border-primary-600 bg-surface">
-        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-2">
-          <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-2 px-4 py-2">
+          <div className="flex items-center gap-2">
             <Logo href={routes.adminCommunities} />
             <span className="rounded-full border border-primary-600 px-3 py-1 text-caption font-semibold text-primary-600">
-              Administrator
+              <span className="sm:hidden">Admin</span>
+              <span className="sm:inline hidden">Administrator</span>
             </span>
           </div>
-          <div className="flex items-center gap-4">
-            <Link href={routes.home} variant="standalone" className="text-body-sm">
+          <div className="sm:gap-4 flex items-center gap-2">
+            <Link
+              href={routes.home}
+              variant="standalone"
+              className="text-body-sm"
+              aria-label="Back to workspace"
+            >
               <ArrowLeft aria-hidden="true" className="size-4" />
-              Back to workspace
+              <span className="sm:normal-case capitalize">
+                <span className="sm:inline hidden">Back to </span>
+                workspace
+              </span>
             </Link>
             <AccountMenu user={user} onLogOut={logOut} />
           </div>

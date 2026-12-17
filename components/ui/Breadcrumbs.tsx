@@ -23,9 +23,7 @@ export function Breadcrumbs({ items, className }: { items: Crumb[]; className?: 
                   {item.label}
                 </Link>
               ) : (
-                <span aria-current={last ? "page" : undefined} className={cn("break-words")}>
-                  {item.label}
-                </span>
+                <span aria-current={last ? "page" : undefined}>{item.label}</span>
               )}
               {!last && (
                 <ChevronRight aria-hidden="true" className="size-3 text-content-secondary" />
