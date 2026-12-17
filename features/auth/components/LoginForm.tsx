@@ -73,10 +73,10 @@ export function LoginForm({ next }: { next: string }) {
         </div>
       )}
       <TextField
-        label="University email"
+        label="Email"
         type="email"
         autoComplete="email"
-        placeholder="name@university.edu"
+        placeholder="you@email.com"
         error={errors.email?.message}
         {...register("email")}
       />

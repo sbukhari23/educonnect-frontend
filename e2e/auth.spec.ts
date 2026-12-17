@@ -4,7 +4,7 @@ const password = (page: Page) => page.getByLabel(/^Password/);
 
 async function logIn(page: Page, email: string) {
   await expect(page.getByRole("button", { name: "Log in" })).toBeEnabled();
-  await page.getByLabel("University email").fill(email);
+  await page.getByLabel("Email").fill(email);
   await password(page).fill("password123");
   await page.getByRole("button", { name: "Log in" }).click();
 }
@@ -13,7 +13,7 @@ test("register, then log out and log in again", async ({ page }) => {
   await page.goto("/register");
   await expect(page.getByRole("button", { name: "Create account" })).toBeEnabled();
   await page.getByLabel(/Full name/).fill("Zara Ali");
-  await page.getByLabel(/University email/).fill("zara@university.edu");
+  await page.getByLabel(/^Email/).fill("zara@university.edu");
   await password(page).fill("password123");
   await page.getByRole("checkbox").check();
   await page.getByRole("button", { name: "Create account" }).click();

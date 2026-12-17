@@ -25,7 +25,7 @@ const failure = (status: number, message = "no") => new ApiError({ kind: "http",
 async function logIn() {
   const user = userEvent.setup();
   const view = render(<LoginForm next="/c/CS-212" />, { wrapper: queryWrapper() });
-  await user.type(screen.getByLabelText("University email"), "a@university.edu");
+  await user.type(screen.getByLabelText("Email"), "a@university.edu");
   await user.type(screen.getByLabelText("Password"), "password123");
   await user.click(screen.getByRole("button", { name: "Log in" }));
   return view;
@@ -37,7 +37,7 @@ describe("log in form", () => {
     const { container } = render(<LoginForm next="/home" />, { wrapper: queryWrapper() });
     await user.click(screen.getByRole("button", { name: "Log in" }));
     expect(await screen.findByText("Enter your password.")).toBeInTheDocument();
-    expect(screen.getByLabelText("University email")).toHaveFocus();
+    expect(screen.getByLabelText("Email")).toHaveFocus();
     expect(auth.signIn).not.toHaveBeenCalled();
     expect(await axe(container)).toHaveNoViolations();
   });
@@ -75,7 +75,7 @@ async function register() {
   const user = userEvent.setup();
   const view = render(<RegisterForm />, { wrapper: queryWrapper() });
   await user.type(screen.getByLabelText(/Full name/), "Zara Ali");
-  await user.type(screen.getByLabelText(/University email/), "zara@university.edu");
+  await user.type(screen.getByLabelText(/^Email/), "zara@university.edu");
   await user.type(screen.getByLabelText(/^Password/), "password123");
   await user.click(screen.getByLabelText("Peer Mentor"));
   await user.click(screen.getByRole("checkbox"));
@@ -114,7 +114,7 @@ describe("register form", () => {
     expect(
       await screen.findAllByText("An account with this email already exists. Log in instead."),
     ).not.toHaveLength(0);
-    expect(screen.getByLabelText(/University email/)).toHaveAttribute("aria-invalid", "true");
+    expect(screen.getByLabelText(/^Email/)).toHaveAttribute("aria-invalid", "true");
   });
 
   it("shows a server failure", async () => {
