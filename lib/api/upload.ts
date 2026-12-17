@@ -3,13 +3,13 @@
 import type { z } from "zod";
 
 import { validateFile } from "@/lib/files";
+import { UPLOAD_TIMEOUT_MS } from "@/lib/limits";
 
 import { apiUrl, notifyUnauthorized, validate } from "./client";
 import { ApiError, errorFromResponse } from "./errors";
 import { mocksReady } from "./mock-ready";
 
-/** Long enough for 25 MB on a slow connection. */
-export const UPLOAD_TIMEOUT_MS = 10 * 60 * 1000;
+export { UPLOAD_TIMEOUT_MS };
 
 export type UploadOptions<T> = {
   /** Path under /api/v1, including the resource id, so a retry reuses the same record. */

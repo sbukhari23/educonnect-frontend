@@ -46,3 +46,6 @@ export const RESOURCE_FILE_TYPES = {
 
 // SRS BR-10
 export const DAILY_AI_REQUEST_LIMIT = 50;
+
+// Frontend only: long enough for 25 MB on a slow connection (browser request and Next.js forwarding).
+export const UPLOAD_TIMEOUT_MS = 10 * 60 * 1000;
