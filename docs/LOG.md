@@ -57,3 +57,4 @@ Old plan files to delete (P0.11): docs/plan/03-scaffold.md 04-ui-kit.md 05-shell
 - 2026-12-16 · UI feedback phase 5 of 5: rich text editor (190 unit, 67 e2e pass) · next test checklist for Hassan · human: none
 - 2026-12-17 · Addresses without https (chatgpt.com) are now links in posts · next test checklist for Hassan, PQ tasks · human: Hassan to block role change via update-user
 - 2026-12-17 · An unfinished upload can be retried on its resource page (192 unit, 67 e2e pass) · next test checklist for Hassan, PQ tasks · human: unfinished uploads are not listed anywhere (backend lists published only)
+- 2026-12-17 · New landing hero; login/register use "Email" and you@email.com (192 unit, 67 e2e pass) · next test checklist for Hassan, PQ tasks · human: review the landing page

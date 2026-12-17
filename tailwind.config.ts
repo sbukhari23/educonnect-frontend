@@ -31,6 +31,8 @@ const config: Config = {
     },
     fontFamily: { sans: [v("font-sans")], mono: [v("font-mono")] },
     fontSize: {
+      // Landing headline on wide screens only.
+      hero: ["48px", { lineHeight: "56px", fontWeight: "600" }],
       display: ["32px", { lineHeight: "40px", fontWeight: "600" }],
       h1: ["24px", { lineHeight: "32px", fontWeight: "600" }],
       h2: ["20px", { lineHeight: "28px", fontWeight: "600" }],

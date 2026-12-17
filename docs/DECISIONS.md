@@ -79,3 +79,4 @@ Format: date · decision · why. Close a C-/Q- line by moving it to Decisions wi
 - Q-7 (ANSWERED 9d9127a: mode, fallbackReason, notice and aiQuota are in `data`) · Search response must say which mode ran (semantic or keyword) and why (AI unavailable or quota used), ideally with remaining quota
 - Q-8 · Can auth errors carry stable codes (lockout, suspended) and the remaining lockout time? Today only the HTTP status and English message
 - Q-9 (ANSWERED 7888189: resource routes and shapes built; see CONTRACT.md) · Resource routes and response shapes
+- 2026-12-17 · Added a `hero` type size (48/56) for the landing headline on wide screens, and a new S-01 layout (hero with example thread) · user asked for a stronger first impression; Figma not updated

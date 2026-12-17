@@ -19,11 +19,11 @@ export function FormsDemo() {
     <form className="flex max-w-md flex-col gap-4" onSubmit={(event) => event.preventDefault()}>
       <TextField label="Full name" required placeholder="Your name" autoComplete="name" />
       <TextField
-        label="University email"
+        label="Email"
         required
         type="email"
         defaultValue="ayesha@"
-        error="Enter a full email address, like name@university.edu."
+        error="Enter a full email address, like name@email.com."
       />
       <TextField label="Disabled field" disabled defaultValue="Cannot edit" />
       <PasswordField label="Password" required showStrength hint="At least 8 characters." />

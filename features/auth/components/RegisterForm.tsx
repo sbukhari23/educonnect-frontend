@@ -105,10 +105,11 @@ export function RegisterForm() {
       />
       <TextField
         id={fieldId("email")}
-        label="University email"
+        label="Email"
         type="email"
         required
         autoComplete="email"
+        placeholder="you@email.com"
         error={errors.email?.message}
         {...register("email")}
       />
