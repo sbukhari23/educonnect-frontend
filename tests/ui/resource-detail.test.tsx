@@ -65,7 +65,7 @@ describe("resource detail", () => {
     await waitFor(() => expect(router.replace).toHaveBeenCalledWith("/c/CS-212/resources"));
   });
 
-  it("explains an unfinished upload to its owner", async () => {
+  it("lets the owner retry an unfinished upload", async () => {
     const created = await (async () => {
       const { setMockSession } = await import("@/lib/auth/mock");
       setMockSession("student");
@@ -76,6 +76,15 @@ describe("resource detail", () => {
     render(<ResourceDetail code="CS-212" id={created.id} />, { wrapper: appWrapper() });
     expect(await screen.findByText("This upload was not finished")).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: /^Download/ })).not.toBeInTheDocument();
+
+    const user = userEvent.setup();
+    await user.upload(
+      document.querySelector<HTMLInputElement>("input[type=file]")!,
+      new File(["pdf"], "notes.pdf", { type: "application/pdf" }),
+    );
+    await user.click(screen.getByRole("button", { name: "Publish resource" }));
+    expect(await screen.findByRole("button", { name: /^Download/ })).toBeInTheDocument();
+    expect(screen.queryByText("This upload was not finished")).not.toBeInTheDocument();
   });
 
   it("says when the resource does not exist", async () => {

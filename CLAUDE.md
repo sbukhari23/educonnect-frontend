@@ -17,7 +17,7 @@ Next.js (App Router) + TypeScript strict + Tailwind v3 web client for EduConnect
 
 - Never read folders "for context", never re-read a file this session, never print file contents back.
 - grep/rg + line ranges. Never open node_modules, .next, lockfiles, coverage, or the backend's node_modules/dist.
-- Run only tests for files you changed; full suite at phase ends.
+- While working, run only the tests for files you changed; run the full regression before calling a major change done (see below).
 - Library docs: when first using an API of Next.js, Better Auth, TanStack Query, MSW or Tailwind v3 (or on an unexpected error), check current docs (Context7 if available). Do not rely on memory for version-specific APIs.
 - Replies: what changed, what's next, what needs a human. No recaps.
 
@@ -35,6 +35,16 @@ Next.js (App Router) + TypeScript strict + Tailwind v3 web client for EduConnect
 - Copy: no university names in UI text; label AI-derived results; plain language.
 - Conflicts between sources: follow the order in the plan header and log a `C-` line in DECISIONS.md.
 
+## Regression testing (after every major change)
+
+A major change is a feature, a bug fix in app code, a shared component or `lib/` change, a dependency change or a backend sync. Docs-only edits are not.
+
+1. Run `pnpm check` (typecheck, lint, format, unit tests) and `E2E_PORT=3199 pnpm e2e` (all browser tests; the port avoids a running dev server).
+2. Do both before committing, and stop on a failure. Piping output can hide the exit code: use `set -o pipefail`.
+3. New behaviour and every fixed bug get a test, so the next regression run covers it.
+4. A test that fails at random is still a failure: find the cause or report it. Never skip or delete it.
+5. Say in the reply what ran and the counts. Anything not run (such as the real backend) is named as not run.
+
 ## Git identity
 
 Commits and pushes carry only the repo owner's git identity (the existing `git config user.name`/`user.email`; never change it or pass `--author`). No Claude attribution anywhere: no `Co-Authored-By` trailers, no "Generated with Claude" lines, in commits, PR descriptions or code comments.
@@ -45,7 +55,7 @@ Edit the backend repo; commit secrets or `.env*` (except `.env.example`); push, 
 
 ## End of every task
 
-1. typecheck + lint + related tests pass.
+1. typecheck + lint + related tests pass; full regression for a major change.
 2. TRACKER status (`[x]`, or `[!] reason`); CONTEXT.md only if a fact changed; one LOG line.
 3. Commit on the task branch with a conventional message. Do not push; tell the user it is ready. Stop.
 

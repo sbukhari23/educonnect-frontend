@@ -49,7 +49,8 @@ export function useUploadResourceFile(communityId: string, id: string) {
         schema: resourceSchema,
         ...input,
       }),
-    onSuccess: () => invalidate(client, invalidates.resource(communityId, id)),
+    // Also after a failure: the server may hold the file although the reply was lost.
+    onSettled: () => invalidate(client, invalidates.resource(communityId, id)),
   });
 }
 
